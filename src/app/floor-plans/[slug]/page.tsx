@@ -3,6 +3,7 @@ import { ZoomableImage, LightboxGallery } from "@/components/ImageLightbox";
 import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
 import { resolveLegacyPlanSlug } from "@/lib/legacy-plan-url";
+import { isRedirectedPlanSlug } from "@/lib/redirected-plan-slugs";
 import { getApiFloorPlanBySlug, getApiFloorPlans } from "@/lib/api-content";
 import { StructuredData } from "@/lib/seo";
 import { buildPlanGraph } from "@/lib/plan-schema";
@@ -113,7 +114,7 @@ export default async function FloorPlanDetail({ params }: { params: Promise<{ sl
     // home, by Champion's model code or its own name) and 301 there; anything
     // else is a real 404 (src/lib/legacy-plan-url.ts). A catalogue read that
     // fails here simply leaves the 404 the page was about to give.
-    const current = resolveLegacyPlanSlug(slug, await getApiFloorPlans().catch(() => []));
+    const current = resolveLegacyPlanSlug(slug, await getApiFloorPlans().catch(() => []), { isRedirected: isRedirectedPlanSlug });
     if (current) permanentRedirect(`/floor-plans/${current}`);
     notFound();
   }

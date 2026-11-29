@@ -46,11 +46,32 @@ const nameOf = (slug: string): string =>
 const twinCode = (code: string): string =>
   /^\d{4}H/.test(code) ? code.replace(/^(\d{4})H/, "$1M") : code.replace(/^(\d{4})M/, "$1H");
 
+export interface ResolveOptions {
+  /**
+   * Slugs the site already redirects away from (the `/floor-plans/*` sources in
+   * next.config.ts). They are never a destination: when the catalogue falls
+   * back to the repo copy it lists `dutch-aspire-*` homes whose own redirects
+   * point at the `aspire-*` URL, so answering an `aspire-*` 404 with one would
+   * be a permanent loop.
+   */
+  isRedirected?: (slug: string) => boolean;
+  /**
+   * True when the caller is another route (the sale-detail page): there the
+   * requested slug matching a plan exactly is a redirect to that plan's page,
+   * not a redirect to itself.
+   */
+  crossRoute?: boolean;
+}
+
 /**
  * The current slug an unknown plan URL should 301 to, or null for a real 404.
  * `plans` is the published catalogue (retired homes already filtered out).
  */
-export function resolveLegacyPlanSlug(requested: string, plans: readonly PlanRef[]): string | null {
+export function resolveLegacyPlanSlug(
+  requested: string,
+  allPlans: readonly PlanRef[],
+  { isRedirected, crossRoute = false }: ResolveOptions = {},
+): string | null {
   let slug: string;
   try {
     slug = decodeURIComponent(requested).trim().toLowerCase();
@@ -59,7 +80,9 @@ export function resolveLegacyPlanSlug(requested: string, plans: readonly PlanRef
   }
   if (!slug || slug.length > 120 || !/^[a-z0-9-]+$/.test(slug)) return null;
 
-  const done = (found: PlanRef | undefined) => (found && found.slug !== requested ? found.slug : null);
+  const plans = isRedirected ? allPlans.filter((p) => !isRedirected(p.slug)) : allPlans;
+  const done = (found: PlanRef | undefined) =>
+    found && (crossRoute || found.slug !== requested) ? found.slug : null;
 
   // 1. Only the capitals were wrong.
   const sameSlug = plans.find((p) => p.slug === slug);

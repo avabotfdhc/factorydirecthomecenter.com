@@ -65,9 +65,28 @@ test("both plan routes ask the resolver before answering 404", () => {
   for (const file of ["src/app/floor-plans/[slug]/page.tsx", "src/app/homes-on-sale/details/[slug]/page.tsx"]) {
     const src = readFileSync(resolve(import.meta.dirname, "..", file), "utf8");
     const at = src.indexOf("resolveLegacyPlanSlug(slug");
+    assert.match(src.slice(at, at + 200), /isRedirected: isRedirectedPlanSlug/, `${file}: the resolver must be told which slugs already redirect`);
     assert.ok(at > 0, `${file} no longer resolves old plan URLs`);
     const after = src.slice(at, at + 400);
     assert.match(after, /permanentRedirect\(`\/floor-plans\/\$\{current\}`\)/, `${file}: the redirect must be permanent and to the plan page`);
     assert.match(after, /notFound\(\)/, `${file}: an unmatched URL must still 404`);
   }
+});
+
+test("a slug the site already redirects is never a destination, so the repo-only catalogue cannot loop", async () => {
+  const { isRedirectedPlanSlug } = await import("../src/lib/redirected-plan-slugs");
+  assert.equal(isRedirectedPlanSlug("dutch-aspire-warren-2852h32172"), true);
+  assert.equal(isRedirectedPlanSlug("aspire-warren-2852h32172"), false);
+  // Degraded catalogue: only the old alias is listed, and it redirects to the
+  // very URL being asked for. Without the filter this is a permanent loop.
+  const repoOnly = [{ slug: "dutch-aspire-warren-2852h32172", modelNumber: "2852H32172" }, { slug: "prime-ridge", modelNumber: "1676H32P01" }];
+  assert.equal(resolveLegacyPlanSlug("aspire-warren-2852h32172", repoOnly, { isRedirected: isRedirectedPlanSlug }), null);
+  assert.equal(resolveLegacyPlanSlug("warren", repoOnly, { isRedirected: isRedirectedPlanSlug }), null);
+  assert.equal(resolveLegacyPlanSlug("ridge", repoOnly, { isRedirected: isRedirectedPlanSlug }), "prime-ridge");
+});
+
+test("from the sale-detail route, a slug that is exactly a current plan goes to that plan's page", () => {
+  assert.equal(resolveLegacyPlanSlug("aspire-1676h32107", plans), null, "same route: no self-redirect");
+  assert.equal(resolveLegacyPlanSlug("aspire-1676h32107", plans, { crossRoute: true }), "aspire-1676h32107");
+  assert.equal(resolveLegacyPlanSlug("nope", plans, { crossRoute: true }), null);
 });
