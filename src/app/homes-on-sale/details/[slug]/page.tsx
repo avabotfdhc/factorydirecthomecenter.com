@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { SpecsDisclaimer } from "@/components/SpecsDisclaimer";
 import { ZoomableImage } from "@/components/ImageLightbox";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
+import { resolveLegacyPlanSlug } from "@/lib/legacy-plan-url";
+import { getApiFloorPlans } from "@/lib/api-content";
 import { generateMetadata as genMeta } from "@/lib/seo";
 import { FadeIn } from "@/components/VisualEffects";
 import { SaleClaimForm } from "@/components/SaleClaimForm";
@@ -74,6 +76,11 @@ export default async function SaleHomeDetailPage({ params }: { params: Promise<{
   const home = getSaleHome(slug);
 
   if (!home) {
+    // An old sale URL for a home that is no longer one of the featured thirty
+    // (and the target of the /special-plans/details/:slug redirect): send it to
+    // that home's own page when the URL names exactly one current home.
+    const current = resolveLegacyPlanSlug(slug, await getApiFloorPlans().catch(() => []));
+    if (current) permanentRedirect(`/floor-plans/${current}`);
     notFound();
   }
 

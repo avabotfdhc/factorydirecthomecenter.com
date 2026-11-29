@@ -2452,3 +2452,51 @@ posted first/last name, email and source and only then showed success.
 
 **Kyle's to do in GA4** (no agent tool can): Admin → Data display → Key events →
 New key event, for `generate_lead` and `phone_call_click`.
+
+# Search Console 2026-11-29: the lists are Google's memory, and unknown plan URLs get one more chance
+
+Kyle sent the Page indexing export (250 indexed, 651 not) asking for the live
+site to be fixed. Every count was measured against production before anything
+changed:
+
+- **Crawl of the live site** (234 sitemap URLs plus every internal link, 322
+  pages): all 200, no internal link to a redirect or a 404, every sitemap URL
+  self-canonical and indexable, 58 modular twins canonical to their HUD page,
+  30 sale-detail pages `noindex`. All 556 literal redirects in `next.config.ts`
+  answer 308 to a 200 in one hop.
+- **"Page with redirect" (377)** is the retired URLs doing their job (Paramount,
+  `dutch-aspire-*`, town posts, `?lang=`). All 141 examples end at a 200. It is
+  a status, not a fault, and "Validation failed" on it means only that the URLs
+  still redirect. 51 take two hops (`?lang=` on an old slug: the config
+  redirect runs before `proxy.ts`), which Google follows.
+- **"Not found (404)" (55):** 49 already redirected (last crawled before the
+  fixes), 5 are `/_next/static/…?dpl=` assets of old deployments (they cannot
+  and should not exist), and **one was live**: `/brands/…/Sectionals/pierre` →
+  `/floor-plans/pierre` → 404, because the pattern redirect hands on whatever
+  slug it is given.
+- **"Alternate page with proper canonical tag" (51)** and **"Excluded by
+  noindex" (1)** are the intended state of the modular twins and
+  `/homes-on-sale/clearance`.
+- **"Crawled / Discovered – currently not indexed" (98 + 52)** is Google
+  declining near-duplicate plan pages; no redirect or tag changes it. The lever
+  is distinct copy per plan (option C in the 2026-10-31 handoff) and prices.
+- **"Server error (5xx)" (1):** no URL was supplied. Production logged 41
+  `fetch failed` (Supabase socket) errors in seven days across catalogue
+  routes, the known intermittent failure the retry in `resilient-fetch.ts`
+  covers; one of those reaching Googlebot is the likely source. Not proven.
+
+**The fix:** `src/lib/legacy-plan-url.ts` (`resolveLegacyPlanSlug`). Before
+`/floor-plans/[slug]` or `/homes-on-sale/details/[slug]` answers 404 it asks
+whether the URL is an old name for a current home: wrong capitals, Champion's
+model code under any series word or family name (the H/M twin when that
+construction is not sold), or the home's own name, where a family sold in
+several lengths lands on its shortest HUD-code home (the `FAMILY_PAGES` rule).
+A match is a `permanentRedirect` (308, checked on `next start` for a bot and a
+browser user agent); anything else is still a 404. **Do not widen it into a
+catch-all**: sending every unknown URL to the catalogue is a soft 404. The
+literal redirect lists stay the first line (one hop, no render);
+this is the backstop for shapes nobody wrote down. `tests/legacy-plan-url.test.ts`.
+
+**For the next export:** the summary CSV has counts only. Ask for each row's
+own export (click the reason → Export), which lists the URLs; that is what
+turned "55 404s" into one real defect in a minute.
