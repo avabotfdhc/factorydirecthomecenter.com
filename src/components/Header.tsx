@@ -13,20 +13,28 @@ import { LanguageSwitcher } from "./LanguageSwitcher";
 // Nav labels come from messages/*.json (header.nav.*).
 const navLinks = [
   { href: "/floor-plans", key: "floorPlans" },
-  // Sale and clearance sit right after the catalogue and are drawn in the
-  // accent colour (Kyle, 2026-11-29): until then the only ways to either page
-  // were the announcement bar, while a sale ran, and links further down pages.
-  { href: "/homes-on-sale", key: "sale", accent: true },
-  { href: "/homes-on-sale/clearance", key: "clearance", accent: true },
+  // Sale sits right after the catalogue in the accent colour, with the homes
+  // that are built and available now nested under it (Kyle, 2026-11-29: one
+  // Sale tab, "Available Now" inside it). Until then neither page had a link
+  // in the header.
+  {
+    href: "/homes-on-sale",
+    key: "sale",
+    accent: true,
+    children: [
+      { href: "/homes-on-sale", key: "saleAll" },
+      { href: "/homes-on-sale/clearance", key: "availableNow" },
+    ],
+  },
   { href: "/design-your-home", key: "designYourHome" },
   { href: "/locations", key: "locations" },
   { href: "/showroom", key: "showroom" },
   { href: "/guides", key: "guides" },
-  // Menu only: the bar is capped at 1216px (max-w-7xl) and twelve labels do
-  // not fit in it at any screen width (measured 2026-11-29: 24px over in
-  // English, 100px in Spanish, with the phone button pushed off the edge).
-  // Blog and Resources stay in the menu and the footer on every page.
-  { href: "/blog", key: "blog", menuOnly: true },
+  { href: "/blog", key: "blog" },
+  // Menu only: the bar is capped at 1216px (max-w-7xl), so more screen does
+  // not make more room, and eleven labels push the phone button off the edge
+  // in Spanish (measured 2026-11-29). Resources stays in the menu and the
+  // footer on every page.
   { href: "/resources", key: "resources", menuOnly: true },
   { href: "/financing", key: "financing" },
   { href: "/about", key: "about" },
@@ -127,22 +135,52 @@ export function Header() {
               />
             </Link>
 
-            <nav className={`${fullNav ? "hidden xl:flex" : "hidden"} items-center gap-3.5`}>
-              {navLinks.filter((link) => !("menuOnly" in link)).map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  // Showroom stays xl-only in the desktop bar, as before the bar
-                  // itself moved to xl. The mobile menu always lists it.
-                  className={`${link.key === "showroom" ? "hidden xl:inline " : ""}whitespace-nowrap text-xs transition-colors duration-300 ${
-                    "accent" in link
-                      ? "font-bold text-[var(--color-orange-text)] hover:text-[var(--color-charcoal)]"
-                      : "font-medium text-[var(--color-charcoal)]/80 hover:text-[var(--color-teal)]"
-                  }`}
-                >
-                  {t(`nav.${link.key}`)}
-                </Link>
-              ))}
+            <nav className={`${fullNav ? "hidden xl:flex" : "hidden"} items-center gap-4`}>
+              {navLinks.filter((link) => !("menuOnly" in link)).map((link) => {
+                const linkClass = `${link.key === "showroom" ? "hidden xl:inline " : ""}whitespace-nowrap text-xs transition-colors duration-300 ${
+                  "accent" in link
+                    ? "font-bold text-[var(--color-orange-text)] hover:text-[var(--color-charcoal)]"
+                    : "font-medium text-[var(--color-charcoal)]/80 hover:text-[var(--color-teal)]"
+                }`;
+                // Showroom stays xl-only in the desktop bar, as before the bar
+                // itself moved to xl. The mobile menu always lists it.
+                if (!("children" in link)) {
+                  return (
+                    <Link key={link.href} href={link.href} className={linkClass}>
+                      {t(`nav.${link.key}`)}
+                    </Link>
+                  );
+                }
+                // A link with a panel under it. The panel opens on hover and
+                // whenever focus is inside the group, so a keyboard user tabs
+                // from "Sale" straight into its two links; the top link works
+                // by itself for anyone who never opens it. pt-3 bridges the gap
+                // so the pointer does not leave the group on the way down.
+                return (
+                  <div key={link.href} className="relative group">
+                    <Link href={link.href} className={`${linkClass} inline-flex items-center gap-1`}>
+                      {t(`nav.${link.key}`)}
+                      <svg className="w-3 h-3" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" focusable="false">
+                        <path fillRule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clipRule="evenodd" />
+                      </svg>
+                    </Link>
+                    <div className="invisible opacity-0 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 transition-opacity duration-150 absolute left-0 top-full pt-3 z-50">
+                      <ul className="min-w-[12rem] rounded-lg border border-[var(--color-charcoal)]/10 bg-white py-2 shadow-lg">
+                        {link.children.map((child) => (
+                          <li key={child.key}>
+                            <Link
+                              href={child.href}
+                              className="block whitespace-nowrap px-4 py-2 text-sm font-medium text-[var(--color-charcoal)] hover:bg-[var(--color-cream)] hover:text-[var(--color-teal)]"
+                            >
+                              {t(`nav.${child.key}`)}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                );
+              })}
               <button
                 type="button"
                 onClick={openSearch}
@@ -211,18 +249,33 @@ export function Header() {
           >
             <div className="px-6 py-6 flex flex-col gap-4">
               {navLinks.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  onClick={closeMenu}
-                  className={`text-base transition-colors py-1 ${
-                    "accent" in link
-                      ? "font-bold text-[var(--color-orange-text)]"
-                      : "font-medium text-[var(--color-charcoal)]/80 hover:text-[var(--color-teal)]"
-                  }`}
-                >
-                  {t(`nav.${link.key}`)}
-                </Link>
+                <div key={link.href} className="flex flex-col gap-3">
+                  <Link
+                    href={link.href}
+                    onClick={closeMenu}
+                    className={`text-base transition-colors py-1 ${
+                      "accent" in link
+                        ? "font-bold text-[var(--color-orange-text)]"
+                        : "font-medium text-[var(--color-charcoal)]/80 hover:text-[var(--color-teal)]"
+                    }`}
+                  >
+                    {t(`nav.${link.key}`)}
+                  </Link>
+                  {"children" in link &&
+                    link.children
+                      // The parent row above already goes to the first child's page.
+                      .filter((child) => child.href !== link.href)
+                      .map((child) => (
+                        <Link
+                          key={child.key}
+                          href={child.href}
+                          onClick={closeMenu}
+                          className="ml-4 border-l-2 border-[var(--color-orange)] pl-3 py-1 text-base font-medium text-[var(--color-charcoal)]/80 hover:text-[var(--color-teal)]"
+                        >
+                          {t(`nav.${child.key}`)}
+                        </Link>
+                      ))}
+                </div>
               ))}
               <LanguageSwitcher className="mt-2" />
               <a

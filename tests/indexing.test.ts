@@ -71,18 +71,21 @@ test("every Areas We Serve link points at a registered page", () => {
   assert.deepEqual(missing, [], "these service-area links are not in the page registry");
 });
 
-test("the header links the sale and clearance pages, and its desktop bar stays within what fits", () => {
+test("the header has one Sale tab with Available Now nested under it, and its desktop bar stays within what fits", () => {
   const header = readFileSync(join(import.meta.dirname, "../src/components/Header.tsx"), "utf8");
-  assert.match(header, /\{ href: "\/homes-on-sale", key: "sale", accent: true \}/);
-  assert.match(header, /\{ href: "\/homes-on-sale\/clearance", key: "clearance", accent: true \}/);
-  // Twelve labels overflow the 1216px bar and push the phone button off the
-  // edge (measured 2026-11-29). Adding a desktop link means moving one to the
-  // menu, not just appending it.
-  const links = [...header.matchAll(/\{ href: "[^"]+", key: "\w+"([^}]*)\}/g)];
-  const desktop = links.filter((m) => !m[1].includes("menuOnly"));
-  assert.ok(desktop.length <= 10, `${desktop.length} links in the desktop bar; ten is what fits in Spanish at 1280px`);
+  const start = header.indexOf("const navLinks = [");
+  const list = header.slice(start, header.indexOf("] as const;", start));
+  assert.match(list, /href: "\/homes-on-sale",\s*key: "sale",\s*accent: true,\s*children: \[/);
+  assert.match(list, /\{ href: "\/homes-on-sale\/clearance", key: "availableNow" \}/, "Available Now must sit under Sale");
+  // Top-level entries are the ones indented two spaces. Eleven labels push the
+  // phone button off the 1216px bar in Spanish (measured 2026-11-29), so a new
+  // desktop link has to replace one or go under an existing tab.
+  const top = list.split("\n").filter((l) => /^  \{/.test(l));
+  assert.ok(!top.some((l) => l.includes("clearance")), "clearance is nested, not a tab of its own");
+  const desktop = top.filter((l) => !l.includes("menuOnly"));
+  assert.ok(desktop.length <= 10, `${desktop.length} tabs in the desktop bar; ten is what fits in Spanish at 1280px`);
   for (const locale of ["en", "es", "my"]) {
     const nav = JSON.parse(readFileSync(join(import.meta.dirname, `../messages/${locale}.json`), "utf8")).header.nav;
-    assert.ok(nav.sale && nav.clearance, `${locale}: header.nav.sale / clearance labels missing`);
+    assert.ok(nav.sale && nav.saleAll && nav.availableNow, `${locale}: header.nav.sale / saleAll / availableNow labels missing`);
   }
 });
