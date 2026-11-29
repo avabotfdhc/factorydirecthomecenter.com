@@ -13,12 +13,21 @@ import { LanguageSwitcher } from "./LanguageSwitcher";
 // Nav labels come from messages/*.json (header.nav.*).
 const navLinks = [
   { href: "/floor-plans", key: "floorPlans" },
+  // Sale and clearance sit right after the catalogue and are drawn in the
+  // accent colour (Kyle, 2026-11-29): until then the only ways to either page
+  // were the announcement bar, while a sale ran, and links further down pages.
+  { href: "/homes-on-sale", key: "sale", accent: true },
+  { href: "/homes-on-sale/clearance", key: "clearance", accent: true },
   { href: "/design-your-home", key: "designYourHome" },
   { href: "/locations", key: "locations" },
   { href: "/showroom", key: "showroom" },
   { href: "/guides", key: "guides" },
-  { href: "/blog", key: "blog" },
-  { href: "/resources", key: "resources" },
+  // Menu only: the bar is capped at 1216px (max-w-7xl) and twelve labels do
+  // not fit in it at any screen width (measured 2026-11-29: 24px over in
+  // English, 100px in Spanish, with the phone button pushed off the edge).
+  // Blog and Resources stay in the menu and the footer on every page.
+  { href: "/blog", key: "blog", menuOnly: true },
+  { href: "/resources", key: "resources", menuOnly: true },
   { href: "/financing", key: "financing" },
   { href: "/about", key: "about" },
   { href: "/contact-us", key: "contact" },
@@ -118,14 +127,18 @@ export function Header() {
               />
             </Link>
 
-            <nav className={`${fullNav ? "hidden xl:flex" : "hidden"} items-center gap-4`}>
-              {navLinks.map((link) => (
+            <nav className={`${fullNav ? "hidden xl:flex" : "hidden"} items-center gap-3.5`}>
+              {navLinks.filter((link) => !("menuOnly" in link)).map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}
                   // Showroom stays xl-only in the desktop bar, as before the bar
                   // itself moved to xl. The mobile menu always lists it.
-                  className={`${link.key === "showroom" ? "hidden xl:inline " : ""}whitespace-nowrap text-xs font-medium text-[var(--color-charcoal)]/80 hover:text-[var(--color-teal)] transition-colors duration-300`}
+                  className={`${link.key === "showroom" ? "hidden xl:inline " : ""}whitespace-nowrap text-xs transition-colors duration-300 ${
+                    "accent" in link
+                      ? "font-bold text-[var(--color-orange-text)] hover:text-[var(--color-charcoal)]"
+                      : "font-medium text-[var(--color-charcoal)]/80 hover:text-[var(--color-teal)]"
+                  }`}
                 >
                   {t(`nav.${link.key}`)}
                 </Link>
@@ -202,7 +215,11 @@ export function Header() {
                   key={link.href}
                   href={link.href}
                   onClick={closeMenu}
-                  className="text-base font-medium text-[var(--color-charcoal)]/80 hover:text-[var(--color-teal)] transition-colors py-1"
+                  className={`text-base transition-colors py-1 ${
+                    "accent" in link
+                      ? "font-bold text-[var(--color-orange-text)]"
+                      : "font-medium text-[var(--color-charcoal)]/80 hover:text-[var(--color-teal)]"
+                  }`}
                 >
                   {t(`nav.${link.key}`)}
                 </Link>

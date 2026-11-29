@@ -70,3 +70,19 @@ test("every Areas We Serve link points at a registered page", () => {
   const missing = [...SERVICE_AREA_LINKS, ...MORE_SERVICE_AREA_LINKS].map((l) => l.href).filter((h) => !registered.has(h));
   assert.deepEqual(missing, [], "these service-area links are not in the page registry");
 });
+
+test("the header links the sale and clearance pages, and its desktop bar stays within what fits", () => {
+  const header = readFileSync(join(import.meta.dirname, "../src/components/Header.tsx"), "utf8");
+  assert.match(header, /\{ href: "\/homes-on-sale", key: "sale", accent: true \}/);
+  assert.match(header, /\{ href: "\/homes-on-sale\/clearance", key: "clearance", accent: true \}/);
+  // Twelve labels overflow the 1216px bar and push the phone button off the
+  // edge (measured 2026-11-29). Adding a desktop link means moving one to the
+  // menu, not just appending it.
+  const links = [...header.matchAll(/\{ href: "[^"]+", key: "\w+"([^}]*)\}/g)];
+  const desktop = links.filter((m) => !m[1].includes("menuOnly"));
+  assert.ok(desktop.length <= 10, `${desktop.length} links in the desktop bar; ten is what fits in Spanish at 1280px`);
+  for (const locale of ["en", "es", "my"]) {
+    const nav = JSON.parse(readFileSync(join(import.meta.dirname, `../messages/${locale}.json`), "utf8")).header.nav;
+    assert.ok(nav.sale && nav.clearance, `${locale}: header.nav.sale / clearance labels missing`);
+  }
+});

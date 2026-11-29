@@ -2452,3 +2452,18 @@ posted first/last name, email and source and only then showed success.
 
 **Kyle's to do in GA4** (no agent tool can): Admin → Data display → Key events →
 New key event, for `generate_lead` and `phone_call_click`.
+
+# The header links Sale and Clearance, and ten links is what its bar holds (2026-11-29)
+
+Kyle: "add the sale tab and clearance tab to the banner so clients can find
+them." `/homes-on-sale` and `/homes-on-sale/clearance` are the second and third
+links in the header and the mobile menu, bold in `--color-orange-text`
+(`accent: true` in `navLinks`, labels `header.nav.sale` / `clearance`).
+
+The bar is capped at 1216px (`max-w-7xl`), so more screen does not make more
+room. Measured in Chromium with all twelve links: 24px past the edge in
+English and 100px in Spanish at 1280, with the phone button pushed out of
+view. **Blog and Resources are `menuOnly`**: they are in the mobile menu and
+the footer on every page but not the desktop bar. With ten links and
+`gap-3.5`, English has 100px to spare at 1280 and Spanish 14px. A new desktop
+link has to replace one; `tests/indexing.test.ts` fails at eleven.
