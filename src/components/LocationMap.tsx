@@ -18,6 +18,9 @@
  * consent banner that the page works around is worse than no banner, because
  * it tells the visitor something untrue.
  *
+ * (The embed has since become Kyle's Locator Plus map, see LOCATOR_EMBED_SRC;
+ * it is still Google's iframe and the same gate holds.)
+ *
  * So the iframe mounts only when one of two things is true:
  *   1. the visitor has accepted cookies — the map appears with no extra click;
  *   2. the visitor presses "Show map" — an explicit action for this one embed,
@@ -42,8 +45,22 @@ import {
   getServerConsentSnapshot,
 } from "@/lib/consent";
 
-const MAP_QUERY = `${BUSINESS.name}, ${BUSINESS.streetAddress}, ${BUSINESS.city}, ${BUSINESS.region} ${BUSINESS.postalCode}`;
-const EMBED_SRC = `https://www.google.com/maps?q=${encodeURIComponent(MAP_QUERY)}&output=embed`;
+/**
+ * Kyle's Google "Locator Plus" map (supplied 2026-11-30), built in Google's
+ * Quick Builder and hosted by Google. It replaces the plain `?output=embed`
+ * pin: besides the showroom marker it has an address search box with
+ * autocomplete, the drive distance from the address typed in, and directions,
+ * which is what a buyer in Ohio or Michigan wants to know first.
+ *
+ * It is still a Google iframe that loads the Maps JavaScript API, so the
+ * consent gate below applies to it exactly as it did to the old embed.
+ * The pin, the address text and the search options are edited in Quick
+ * Builder (Google Cloud console), not here; this is only the address of the
+ * finished map. `tests/consent-banner.test.ts` keeps this the only file that
+ * embeds it.
+ */
+export const LOCATOR_EMBED_SRC =
+  "https://storage.googleapis.com/maps-solutions-86e112y08x/locator-plus/bi1o/locator-plus.html";
 
 export function LocationMap({
   title,
@@ -71,7 +88,7 @@ export function LocationMap({
     return (
       <iframe
         title={title}
-        src={EMBED_SRC}
+        src={LOCATOR_EMBED_SRC}
         className={`border-0 ${className}`}
         loading="lazy"
         referrerPolicy="no-referrer-when-downgrade"

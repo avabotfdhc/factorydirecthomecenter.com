@@ -99,6 +99,11 @@ test("only LocationMap embeds the Google Maps iframe", () => {
       if (/<iframe[^>]*google\.com\/maps/s.test(source) || /google\.com\/maps[^"'`]*output=embed/.test(source)) {
         offenders.push(rel);
       }
+      // The Locator Plus map (2026-11-30) is the same thing from another
+      // host: a Google-served page that loads the Maps JavaScript API.
+      if (/maps-solutions-[^"'`\s]*\/locator-plus|locator-plus\.html/.test(source)) {
+        offenders.push(rel);
+      }
     }
   };
   walk(resolve(process.cwd(), "src"));

@@ -386,7 +386,7 @@ export function AnimatedHomeSections({ planCount }: { planCount?: number }) {
               </div>
             </div>
 
-            <div className="aspect-square lg:aspect-[4/3] bg-gray-100 rounded-lg border border-[var(--color-charcoal)]/5 overflow-hidden">
+            <div className="h-[30rem] lg:h-auto lg:aspect-[4/3] bg-gray-100 rounded-lg border border-[var(--color-charcoal)]/5 overflow-hidden">
               <LocationMap title="Factory Direct Homes Center location on Google Maps" className="h-full w-full" />
             </div>
           </div>

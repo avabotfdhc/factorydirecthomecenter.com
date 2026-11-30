@@ -154,7 +154,7 @@ export default function ShowroomPage() {
         <div className="rounded-lg overflow-hidden border border-[var(--color-charcoal)]/10 self-start">
           <LocationMap
             title={`${BUSINESS.name} — ${BUSINESS.streetAddress}, ${BUSINESS.city}, ${BUSINESS.region} ${BUSINESS.postalCode} on Google Maps`}
-            className="w-full h-80"
+            className="w-full h-[30rem]"
           />
         </div>
       </div>

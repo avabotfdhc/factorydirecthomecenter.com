@@ -1562,6 +1562,15 @@ requests says "no Google requests" whether the element is in the DOM or not.
 Assert on the **DOM** — is the iframe there — not on request counts. That is
 what caught the no-op.
 
+**The embed is Kyle's Locator Plus map since 2026-11-30** (`LOCATOR_EMBED_SRC`
+in `LocationMap.tsx`): a Google-hosted Quick Builder page with the showroom pin,
+an address search box, drive distance and directions. Same gate, same component,
+now also on `/locations`. Its pin and address text are edited in Quick Builder,
+not in this repo; on the day it was added the locator's own listing read
+"1211 SR-8", not the canonical `1211 IN-8`, which is Kyle's to correct there.
+The locator's side panel needs height, so its boxes are 30rem or taller; at
+18rem the map shrinks to a strip on a phone.
+
 `tests/consent-banner.test.ts` guards it: only `LocationMap.tsx` may embed the
 Maps iframe, `LocationMap` must not read the opt-out snapshot, and
 `getConsentGrantedSnapshot` must require stored `"granted"` and honour GPC.
