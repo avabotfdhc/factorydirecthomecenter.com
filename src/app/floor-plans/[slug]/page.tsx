@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { ZoomableImage, LightboxGallery } from "@/components/ImageLightbox";
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
+import { resolveLegacyPlanSlug } from "@/lib/legacy-plan-url";
+import { isRedirectedPlanSlug } from "@/lib/redirected-plan-slugs";
 import { getApiFloorPlanBySlug, getApiFloorPlans } from "@/lib/api-content";
 import { StructuredData } from "@/lib/seo";
 import { buildPlanGraph } from "@/lib/plan-schema";
@@ -106,7 +108,16 @@ export default async function FloorPlanDetail({ params }: { params: Promise<{ sl
   // means Supabase was unreachable for several seconds with nothing cached —
   // an error page that heals on refresh, not a wrong 404.
   const plan = await getApiFloorPlanBySlug(slug);
-  if (!plan) notFound();
+  if (!plan) {
+    // Not in the catalogue under this slug. Before answering 404, see whether
+    // the URL is an old name for a home that is still for sale (one current
+    // home, by Champion's model code or its own name) and 301 there; anything
+    // else is a real 404 (src/lib/legacy-plan-url.ts). A catalogue read that
+    // fails here simply leaves the 404 the page was about to give.
+    const current = resolveLegacyPlanSlug(slug, await getApiFloorPlans().catch(() => []), { isRedirected: isRedirectedPlanSlug });
+    if (current) permanentRedirect(`/floor-plans/${current}`);
+    notFound();
+  }
 
   // The rest of the catalogue, for the HUD/modular twin, the same box in
   // another series, and comparable homes (same 5-minute cache as the page).
