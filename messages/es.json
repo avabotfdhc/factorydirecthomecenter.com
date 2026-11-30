@@ -2,6 +2,9 @@
   "header": {
     "nav": {
       "floorPlans": "Planos",
+      "sale": "Ofertas",
+      "saleAll": "Casas en oferta",
+      "availableNow": "Disponibles ahora",
       "designYourHome": "Diseña tu casa",
       "locations": "Ubicaciones",
       "showroom": "Sala de exhibición",

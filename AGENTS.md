@@ -2500,3 +2500,22 @@ this is the backstop for shapes nobody wrote down. `tests/legacy-plan-url.test.t
 **For the next export:** the summary CSV has counts only. Ask for each row's
 own export (click the reason → Export), which lists the URLs; that is what
 turned "55 404s" into one real defect in a minute.
+
+# The header has one Sale tab with Available Now under it, and ten tabs is what its bar holds (2026-11-29)
+
+Kyle asked for the sale and clearance pages in the header, then chose the
+shape: **one "Sale" tab, with "Available Now" nested under it.** `navLinks` in
+`Header.tsx` gives the Sale entry `children` (`saleAll` → `/homes-on-sale`,
+`availableNow` → `/homes-on-sale/clearance`); labels are `header.nav.*` in
+`messages/*.json`. Sale is the second tab, bold in `--color-orange-text`.
+
+- **Desktop:** the panel opens on hover and on `focus-within`, so a keyboard
+  user tabs from "Sale" into its two links, and the tab itself is a plain link
+  to `/homes-on-sale` for anyone who never opens it. No JavaScript state.
+- **Phone menu:** "Available Now" is indented under "Sale".
+- **Ten tabs is the limit.** The bar is capped at 1216px (`max-w-7xl`), so more
+  screen does not make more room. Measured in Chromium: ten tabs leave 92px in
+  English and 15px in Spanish at 1280; an eleventh pushes the phone button off
+  the edge in Spanish. **Resources is `menuOnly`** (phone menu and footer, not
+  the desktop bar). A new desktop link replaces a tab or goes under one;
+  `tests/indexing.test.ts` fails at eleven and if clearance becomes its own tab.

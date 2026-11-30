@@ -2,6 +2,9 @@
   "header": {
     "nav": {
       "floorPlans": "Floor Plans",
+      "sale": "Sale",
+      "saleAll": "Homes on Sale",
+      "availableNow": "Available Now",
       "designYourHome": "Design Your Home",
       "locations": "Locations",
       "showroom": "Showroom",
