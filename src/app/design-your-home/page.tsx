@@ -4,12 +4,10 @@ import { SpecsDisclaimer } from "@/components/SpecsDisclaimer";
 import { forBrowser, getDesignerPlans } from "@/lib/designer-plans";
 import { designCopyConfigured } from "@/lib/design-summary-send";
 import { HomeDesigner } from "@/components/HomeDesigner";
-import { generateMetadata as genMeta } from "@/lib/seo";
+import { StructuredData, structuredData, generateMetadata as genMeta } from "@/lib/seo";
 import { exteriorCatalog } from "@/lib/exterior-options";
 import { sidingByLabel } from "@/lib/elevation-defaults";
 import type { DesignerSource } from "@/lib/designer-link";
-import { SITE_URL, businessRef } from "@/lib/business";
-import { jsonLdScript } from "@/lib/json-ld";
 
 const DESIGN_PAGE_DESCRIPTION =
   "Design a Champion manufactured home online: pick a floor plan, see it full screen in your siding, shingle and shutter colors, and get a line-item quote.";
@@ -114,32 +112,18 @@ export default async function DesignYourHomePage({
 
   return (
     <div className="bg-[var(--color-cream)] text-[var(--color-charcoal)]">
-      {/* The designer itself, as a free web app the dealership provides. */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: jsonLdScript({
-            "@context": "https://schema.org",
-            "@type": "WebApplication",
-            "@id": `${SITE_URL}/design-your-home#designer`,
-            name: "Design Your Home — Champion manufactured home designer",
-            url: `${SITE_URL}/design-your-home`,
-            description: DESIGN_PAGE_DESCRIPTION,
-            applicationCategory: "DesignApplication",
-            operatingSystem: "Any",
-            browserRequirements: "Requires JavaScript",
-            isAccessibleForFree: true,
-            featureList: [
-              "Every Champion floor plan we sell",
-              "Exterior drawn from Champion's floor plan sheets in your siding, shingle, shutter and door choices",
-              "Front, rear and end views",
-              "Full-screen view",
-              "Line-item factory-direct quote request",
-              ...(offersCopy ? ["A copy of your design, with its floor plan, by email or text"] : []),
-            ],
-            provider: businessRef(),
-          }),
-        }}
+      {/* A plain WebPage node, like every other landing page. Until 2026-12-01
+          this was a `WebApplication`, which Google reads as a Software App
+          rich result and requires `offers` plus `aggregateRating` or `review`
+          for; Search Console flagged both missing. We publish no rating we do
+          not have (src/lib/reviews.ts) and no price, so the app type can never
+          qualify and only ever reported errors. */}
+      <StructuredData
+        data={structuredData.webPage({
+          url: "/design-your-home",
+          name: "Design Your Home — Champion manufactured home designer",
+          description: DESIGN_PAGE_DESCRIPTION,
+        })}
       />
       <section className="relative pt-28 pb-14 lg:pt-36 lg:pb-16 bg-[var(--color-charcoal)] grain-overlay text-white">
         <div className="relative max-w-4xl mx-auto px-6 lg:px-8">
