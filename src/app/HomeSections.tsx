@@ -8,7 +8,7 @@ import {
 } from "@/components/VisualEffects";
 import { H2, H3 } from "@/components/Heading";
 import { GetPricingButton, TrackedPhoneLink } from "./HomeSectionIslands";
-import { REVIEWS as reviews, GOOGLE_REVIEWS_URL } from "@/lib/reviews";
+import { REVIEWS as reviews, GOOGLE_REVIEWS_URL, featuredReviews, reviewStats } from "@/lib/reviews";
 import { NoRecommendationNotice } from "@/components/NoRecommendationNotice";
 import { LocationMap } from "@/components/LocationMap";
 
@@ -48,8 +48,8 @@ const homeTypes = [
   },
 ];
 
-// Reviews come from src/lib/reviews.ts and nowhere else. Until a real customer
-// has written one we show what a buyer can verify instead of quotes they
+// Reviews come from src/lib/reviews.ts and nowhere else. Should that list ever
+// be empty again we show what a buyer can verify instead of quotes they
 // cannot — see the note at the top of that file.
 const checkable = [
   {
@@ -215,8 +215,9 @@ export function AnimatedHomeSections({ planCount }: { planCount?: number }) {
         </div>
       </section>
 
-      {/* What a buyer can verify. Real reviews replace this block the moment
-          src/lib/reviews.ts has any — see REVIEWS there. */}
+      {/* Real Google reviews from src/lib/reviews.ts, with the aggregate over
+          ALL of them stated in text and a link to every review. Display only:
+          no Review/AggregateRating schema — see the note in that file. */}
       <section className="py-20 lg:py-28">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <FadeIn direction="up">
@@ -225,6 +226,16 @@ export function AnimatedHomeSections({ planCount }: { planCount?: number }) {
                 {reviews.length > 0 ? "What Our Homeowners Say" : "Don\u2019t Take Our Word For It"}
               </H2>
               <div className="w-16 h-1 bg-[var(--color-lime)] mx-auto" />
+              {reviews.length > 0 && (() => {
+                const stats = reviewStats();
+                return stats ? (
+                  <p className="text-sm text-[var(--color-gray)] max-w-2xl mx-auto mt-5 leading-relaxed">
+                    Rated {stats.ratingValue} out of 5 across {stats.reviewCount} Google{" "}
+                    {stats.reviewCount === 1 ? "review" : "reviews"}. Every word below is quoted as the
+                    customer wrote it on Google.
+                  </p>
+                ) : null;
+              })()}
               {reviews.length === 0 && (
                 <p className="text-sm text-[var(--color-gray)] max-w-2xl mx-auto mt-5 leading-relaxed">
                   We opened in November 2024, so our review history is still short. Rather than
@@ -237,7 +248,7 @@ export function AnimatedHomeSections({ planCount }: { planCount?: number }) {
 
           {reviews.length > 0 ? (
             <StaggerContainer staggerDelay={200} className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {reviews.map((t, idx) => (
+              {featuredReviews().map((t, idx) => (
                 <FadeIn key={`${t.name}-${t.date}`} direction="up" delay={idx * 200}>
                   <div className="relative bg-white rounded-lg border border-[var(--color-charcoal)]/5 p-8 hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
                     <div className="mb-3">

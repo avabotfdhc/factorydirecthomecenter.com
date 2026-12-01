@@ -186,8 +186,8 @@ Vercel's functions intermittently fail to reach Supabase — production logs for
 
 # Reviews are real or they are absent, and the owner is a named person
 
-- `src/lib/reviews.ts` is the only place customer reviews may live. It is empty on purpose: the three homepage testimonials ("David B.", "Sarah M.", "James T.") and the "4.8 Star rating from verified customers" badge were placeholder copy from the original build, confirmed by Kyle on 2026-09-14 and removed. Invented reviews breach Google's fake-engagement policy and the FTC endorsement rule. Add a row only by copying a real review verbatim, with the reviewer's own name, the date and a link. `reviewStats()` computes the rating from those rows and returns null when there are none — no `AggregateRating` is published unless real reviews back it, and a hand-typed rating never goes in.
-- With no reviews, the homepage shows what a buyer can verify instead (Champion dealer status, line-item pricing, the showroom) and links to the Google listing. Real rows switch that section back to quotes automatically.
+- `src/lib/reviews.ts` is the only place customer reviews may live. It was empty on purpose from 2026-09-14 (the three homepage testimonials "David B.", "Sarah M.", "James T." and the "4.8 Star rating from verified customers" badge were placeholder copy from the original build, confirmed by Kyle and removed) until **2026-12-01, when Kyle asked for the Google reviews to be used**: all five reviews on the Google Business Profile (4.6 stars) were copied in verbatim, including the 3-star one and the rating-only one, so `reviewStats()` matches the listing. Invented reviews breach Google's fake-engagement policy and the FTC endorsement rule. Add a row only by copying a real review verbatim, with the reviewer's own name, the date and a link, and never drop a low one — see "Google reviews on the homepage" below for the display and the no-schema rule.
+- With no reviews, the homepage shows what a buyer can verify instead (Champion dealer status, line-item pricing, the showroom) and links to the Google listing. Real rows switch that section to quotes automatically.
 - `src/app/design-system/page.tsx` keeps a testimonial card as a layout specimen; it is labelled "not a real customer". Never copy it onto a public page.
 - The owner lives in `BUSINESS.owner` (`src/lib/business.ts`) and is published as a `Person` node by `ownerJsonLd()` — cited as the business `founder`, rendered by `src/components/OwnerIntro.tsx` on `/` and `/about`, and defined once on `/about` under the `OWNER_ID` `@id`. `BUSINESS.foundingDate` ("2024-11") is the one answer for how long the dealership has traded in prose; the JSON-LD `foundingDate` comes from `BUSINESS.foundingDay`, which needs a full calendar day and is empty until Kyle supplies one (see "Semrush 2026-10-09" below). Kyle's bio in `OwnerIntro.tsx` is a draft written from claims the site already made — he should rewrite it in his own words. Setting `BUSINESS.owner.image` to a real photograph makes both the section and the schema use it.
 - Post bylines: a post whose `author` equals `BUSINESS.owner.name` publishes the owner `Person` as its schema author; anything else stays an Organization byline (`structuredData.article({ authorIsOwner })`). Never attribute a post to a person who did not write it.
@@ -2538,3 +2538,36 @@ like every other landing page (the FAQPage from `FAQSection` is unchanged).
 `tests/structured-data.test.ts` fails on any `SoftwareApplication`,
 `WebApplication`, `MobileApplication` or `VideoGame` type under `src/`. The
 report clears on Google's next crawl; there is nothing to validate by hand.
+
+
+# Google reviews on the homepage, and why they are not schema (Kyle, 2026-12-01)
+
+Kyle: *"We have Google reviews on our Google my business listing. Please use
+those."* The listing (place id `ChIJydZ_aYcRFogR5S-0uEBbno8`) carried **5
+reviews, 4.6 stars**, read through the OpenSEO connector's business-reviews
+tool that day: four 5-star (one rating-only, no text) and one 3-star ("Only had
+1 model on display. Easy to find."). All five are in `src/lib/reviews.ts`
+verbatim — names as published, ISO dates from the review timestamps, no
+location (none stated one), each linked to the listing's reviews page.
+
+- **The homepage quotes three, states the aggregate over all five.**
+  `featuredReviews()` picks the reviews with text, highest rating first then
+  newest, capped at three — a deterministic rule, not a hand-picked list — and
+  the section's subtitle says "Rated 4.6 out of 5 across 5 Google reviews"
+  from `reviewStats()`, with "Read every review on Google" under the cards.
+  So the 3-star review is not quoted but it is counted and one click away.
+  Quotes are kept exactly as written, emoji included.
+- **No `Review` or `AggregateRating` markup, and not because the reviews
+  are fake.** Google's review-snippet guidelines call a review of a business
+  published on that business's own site "self-serving" and make
+  LocalBusiness/Organization ineligible for the star feature on that basis,
+  whatever the review's source; they also want ratings collected from users
+  directly, not copied from another site. Markup here would earn nothing and
+  read as gaming. `tests/reviews.test.ts` fails if any file under `src/` calls
+  the review or aggregate-rating generators or types such a node; the
+  generators themselves stay in `seo.ts`, uncalled. (The 2026-10-29 sweep's
+  rule that a Product needs offers/review/rating is about plan pages and is
+  unchanged.)
+- **Adding a review:** copy it from the listing exactly, keep every review the
+  listing shows (a dropped low review makes the stated aggregate a lie), and
+  rerun `npm test`. The test also refuses the three placeholder names.
