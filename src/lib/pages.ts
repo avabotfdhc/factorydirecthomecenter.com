@@ -1,6 +1,8 @@
 // Central Page Registry — single source of truth for all site pages
 // Used by: sitemap.ts, PageFooter (related pages, breadcrumbs), /llms.txt (src/app/llms.txt/route.ts)
 
+import { OVERSTOCK_HOMES } from "./overstock-homes";
+
 export interface SitePage {
   url: string;
   title: string;
@@ -14,6 +16,11 @@ export interface SitePage {
   pillar?: string;
   priority: number;
   changeFrequency: "weekly" | "monthly" | "yearly";
+  /**
+   * The day the page's own content last changed (YYYY-MM-DD), when we know
+   * it. The sitemap publishes it as lastmod; leave it out rather than guess.
+   */
+  updated?: string;
 }
 
 export const sitePages: SitePage[] = [
@@ -67,6 +74,23 @@ export const sitePages: SitePage[] = [
     priority: 0.9,
     changeFrequency: "weekly",
   },
+  // Registered only while an overstock home is listed; the page is noindex
+  // and tests/indexing.test.ts exempts it when the list is empty.
+  ...(OVERSTOCK_HOMES.length > 0
+    ? [
+        {
+          url: "/homes-on-sale/clearance",
+          title: "Overstock & Clearance Homes",
+          shortTitle: "Overstock",
+          description:
+            "Champion homes already on the line at the plant with their options included, delivered in Indiana, Ohio and Michigan.",
+          topics: ["sale", "homes-on-sale", "overstock", "manufactured-homes", "champion-homes"],
+          cluster: "products" as const,
+          priority: 0.8,
+          changeFrequency: "weekly" as const,
+        },
+      ]
+    : []),
   {
     url: "/financing",
     title: "Manufactured Home Financing",
@@ -98,11 +122,13 @@ export const sitePages: SitePage[] = [
   {
     url: "/design-your-home",
     title: "Design Your Home",
-    description: "Pick a Champion floor plan, see it drawn in your siding, shingle, shutter and door choices, and request a line-item quote.",
+    description: "Pick a Champion floor plan, see it full screen in your siding, shingle, shutter and door choices, and request a line-item quote.",
     topics: ["design", "options", "floor-plans", "quote"],
     cluster: "products",
     priority: 0.6,
     changeFrequency: "monthly",
+    // full-screen view and the emailed/texted design copy
+    updated: "2026-11-25",
   },
   {
     url: "/showroom",

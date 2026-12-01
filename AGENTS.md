@@ -54,6 +54,7 @@ only whether the *env vars* are set, which for these two is `false` by design.
 - `LEAD_WEBHOOK_SECRET` (+ optional `LEAD_ALERT_EMAIL_TO`, default sales@) — Supabase Database Webhook on `leads` INSERT posts to `/api/webhooks/new-lead` with header `x-webhook-secret`; the route emails the lead via Resend.
 - `ANTHROPIC_API_KEY` (optional `ANTHROPIC_CHAT_MODEL`, default `claude-haiku-5-5`; `ANTHROPIC_BASE_URL` only for the local mock) — powers Ava (`/api/chat`). `OPENAI_API_KEY` (optional `OPENAI_CHAT_MODEL`, default `gpt-4o-mini`; `OPENAI_BASE_URL` for the mock) is the fallback, used only when the Anthropic key is unset. Neither set → the chat widget uses its scripted replies. See "Ava" below.
 - `RESEND_API_KEY`, `LEAD_EMAIL_TO`, `GOOGLE_SHEETS_ID`, `GOOGLE_SERVICE_ACCOUNT_KEY`, DealerTide keys — lead fan-out channels in `/api/leads`; each is skipped when unset. When `RESEND_API_KEY` is set the route also emails `LEAD_EMAIL_TO` whenever DealerTide rejects a lead, skips it as a duplicate (202), or the Supabase copy fails.
+- `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN` and `TWILIO_MESSAGING_SERVICE_SID` (or `TWILIO_FROM_NUMBER`), plus optional `DESIGN_COPY_FROM` — the Home Designer's emailed/texted design copy (see "Design Your Home: full screen and the buyer's copy"). Email uses `RESEND_API_KEY`. `/api/health` → `configured.resend` / `configured.twilio`.
 - `LEGACY_CMS_LEADS=1` — re-enables the legacy CMS enquiry channel in `/api/leads`. Off by default since 2026-09-11: that API has answered 5xx since 2026-08-29 and `/admin` reads leads from Supabase.
 - `/api/leads` drops submissions with the hidden `website` honeypot filled or submitted under 2.5s after the form mounted (`src/lib/anti-spam.ts`, `src/lib/use-anti-spam.tsx`), answering 200 so bots learn nothing. Platform-level rate limiting is a Vercel Firewall rule, not code.
 
@@ -316,9 +317,31 @@ overlap. Rules for the remaining batches:
   18–21%. Every programmatic county page except Allen now carries sections,
   facts, contacts and its own meta description; the residual overlap is the
   route's shared copy (`FOOTINGS`, `PER_ROUTE`, the zoning-guide line, the CTA).
-- Next batch, by measured overlap: the `CityLocationTemplate` towns
-  (Kendallville, New Haven, Columbia City, Albion, Churubusco, Huntertown,
-  Ligonier, Angola — 44–55% unique, ~25% overlap with each other).
+- **Batch 4 (2026-11-17):** the eight `CityLocationTemplate` towns —
+  Kendallville, New Haven, Columbia City, Albion, Churubusco, Huntertown,
+  Ligonier, Angola — 44–55% unique → 65–71%, overlap ~25% → 13–16%. The
+  template now takes `facts`, `sections` and `contacts` like the other two,
+  and its info bar says "Line-Item / Quotes on Every Home" instead of
+  "Direct / Factory Pricing" (which read as no dealer margin). The rewrite
+  removed what the old copy got wrong: "we deliver and set up your home"
+  (four pages), "Noble County's zoning-friendly rules" (unsourced, and the
+  county ordinance does not even apply inside its towns), "lowest-cost
+  delivery" claims, an unvetted Topeka mileage on Angola, and Kendallville's
+  "20 miles east" (it is west of Auburn). Facts worth knowing for the next
+  edit: Albion, Avilla, Kendallville, Ligonier and Rome City issue their own
+  permits (Noble County Building Dept.); Allen County DPS staffs Huntertown's
+  planning while New Haven has its own; the Whitley joint department staffs
+  both Columbia City and Churubusco; Ligonier's code is being revised (Plan
+  Commission minutes, January 2026), so re-check its R5 rule before quoting
+  it again. Electric providers in Kendallville, Albion, Angola, Huntertown and
+  Churubusco are left out on purpose: no official source settles them.
+  `tests/location-pages.test.ts` holds the sources comment, sections, facts,
+  contacts, FAQs and description length for all eight, and fails on a dollar
+  figure, "we set up", "zoning-friendly" or a low-freight claim.
+- Not touched by batches 1–4: `/locations/allen-county` and the hand-built
+  pages (Auburn, Fort Wayne, Garrett, DeKalb County, Noble County,
+  Indianapolis, Rural Indiana, Toledo, Kalamazoo). Measure them before
+  deciding they need a batch of their own.
 - **Scheduling a post:** give it `publishAt` (an ISO instant; 13:00Z = 9 am Eastern) and set `date` to that day. Scheduled posts live in `allLocalBlogPosts`; everything that lists or serves posts reads `localBlogPosts`, which drops any post whose `publishAt` is after `SITE_BUILT_AT` — the **build** time, inlined by `next.config.ts` into server and client alike, so a deployment publishes a post everywhere (index, route, sitemap, registry, related cards) or nowhere. Consequence: **a post only appears after a production build made at or after its `publishAt`** — merge or redeploy on the day; the clock passing is not enough. `tests/scheduled-posts.test.ts` holds the cut-off, the date/`publishAt` match and the registry agreement; `tests/page-title.test.ts` checks scheduled titles too.
 - `title` and `excerpt` are rendered as **text, not HTML** — put real Unicode characters in them (’ – —), never `&rsquo;`-style entities, which render literally. Entities are fine inside `html`.
 - The usual claim rules apply: no home dollar figures, contractor ranges only from `/guides/pricing`, and never say FDHC performs site work or setup.
@@ -2081,7 +2104,9 @@ page above still carries its entry point.
 
 The funnel is measured: every step fires a GA4 `designer_step` event with
 `step` (`plan_selected` with `source`, `preview_loaded`, `exterior_pick` with
-`field`/`value`, `view`, `cta_quote`, `submitted`) next to the existing
+`field`/`value`, `view`, `cta_quote`, `submitted`, and since 2026-11-25
+`full_screen` with `from` (`button`/`picture`) and `design_copy` with the
+`email`/`sms` result) next to the existing
 `lead_form_start` / `lead_form_submit` events, so the path from plan to quote
 can be read in Analytics. The page also
 carries server-rendered "how it works" copy and a three-question FAQ (FAQPage
@@ -2340,3 +2365,157 @@ unresolved. Do not write a cause down as fact.
 - The second project (`factorydirecthomescenter-com`) is not watched: it
   serves no domain.
 
+# Design Your Home: full screen and the buyer's copy
+
+Added 2026-11-25 at Kyle's request: the designer opens full screen on click,
+and a buyer can have their design emailed and/or texted to them, but only once
+the whole lead form is answered (name, email, phone, cash or finance, land or
+community, time frame — all now required in the designer).
+
+- **Full screen** is a frame, not a route: `HomeDesigner`'s `shell()` lays the
+  same form over the page (`fixed inset-0 z-[55]`: above the header, mobile bar
+  and chat at z-50, below the consent banner at z-60 and the lot-visit dialog at
+  z-100). "Open full screen" above step 1 or a click on the picture opens it;
+  Close, Escape and Back close it (a history entry is pushed). Nothing remounts.
+- **The copy** is sent by `/api/leads` itself, after the spam and Turnstile
+  checks, when `source` is "Home Designer" and `sendCopy` asks for it
+  (`src/lib/design-summary-send.ts`). It goes only to that submission's own
+  email and phone, only when `missingForCopy()` is empty, and a text also needs
+  `smsConsent` (the never-pre-ticked box worded by `SMS_CONSENT_TEXT`). The
+  response carries `designCopy: { email, sms }` (`sent`, `not-requested`,
+  `not-configured`, `incomplete`, `failed`); the lead itself is never affected.
+- **What is in it** is rebuilt from the catalogue, never taken from the
+  request: the home by slug (`src/lib/designer-plans.ts`), every pick checked
+  against that home's board (`sanitizePicks` in `src/lib/design-summary.ts`),
+  the same `designLines()` the sales team's lead message uses, the dealership's
+  name, address, phone, email, site and hours from `BUSINESS`. The buyer's first
+  name is the only request text in it (escaped); their notes are left out.
+- **Pictures** are rasters because email clients do not show SVG:
+  `/api/design-summary/image?d=<encodeDesign>` (PNG of the elevation, same
+  `HomeElevation` drawing) and `/api/design-summary/floor-plan?home=<slug>` (the
+  plan's drawing as JPEG; most are WebP). Both use `@napi-rs/canvas`
+  (`serverExternalPackages`). Site-relative drawings are fetched from the live
+  site, because a preview deployment's own URL is behind Vercel's login.
+- **Offered only when it can be sent:** the page passes `copyChannels` from
+  `designCopyConfigured()`; preview deployments always show both so the form can
+  be reviewed. Production shows nothing until `RESEND_API_KEY` (email; the
+  sender `DESIGN_COPY_FROM` defaults to sales@ and must be on a Resend-verified
+  domain) and the Twilio variables (text; needs A2P 10DLC registration) are set.
+- SEO: the page publishes a `WebApplication` node (provider `businessRef()`),
+  a full-screen FAQ, and a "copy of my design" FAQ only where a channel is
+  offered, so neither the copy nor its FAQPage schema promises a send the
+  deployment cannot make. Its registry entry carries `updated`, which the
+  sitemap now publishes as lastmod for any registry page that sets it.
+- Tests: `tests/design-summary.test.ts` and the "Home Designer copy" cases in
+  `tests/leads.test.ts`.
+
+# Conversion events: every phone link, Ava's leads, and an exit pop-up that used to discard its leads (2026-11-25)
+
+GA4 (property 477174469) was collecting `generate_lead` and `phone_call_click`
+but neither was marked a key event, and three lead paths were unmeasured — one
+of them was not a lead path at all:
+
+- **`ExitIntentPopup` never sent anything.** Its submit handler waited one
+  second ("Simulate API call"), showed "You're In! A home specialist will
+  contact you within 24 hours" and discarded the address: no request, no row in
+  `leads`, nothing in DealerTide. It now posts to `/api/leads` (source
+  "Exit Pop-up") with `useAntiSpam()`, asks for a name because the route
+  rejects a lead without one, and shows success and fires
+  `trackLeadFormSubmit("exit_intent")` only after the route accepts it.
+- **A lead or visit Ava saved in chat fired no event.** `AvaChatWidget` now
+  calls `trackLeadFormSubmit("ava_chat" | "ava_visit")` once per session each
+  (a ref, not state, guards it), plus `chat_open` (once per page load) and
+  `chat_message`.
+- **Only hand-labelled `tel:` links counted.** `usePhoneClickTracking()` (in
+  `useTracking`, so site-wide) listens on `document` in the **bubble** phase.
+  React delegates onClick to the root, so a component's own
+  `trackPhoneClick("header_nav")` runs first and marks the gate in
+  `src/lib/phone-click.ts`; the listener then stands down. One tap, one event,
+  and the specific label wins. A capture-phase listener would invert that. A
+  phone click also sends Meta's standard `Contact` next to the custom
+  `PhoneCall`. Label a link with `data-track-location` if the landmark default
+  (header / footer / dialog / aside / page_body) is not enough.
+- **Page views:** the landing view comes from the bootstrap
+  (`send_page_view:true`); `usePageTracking` skips its first run and reports
+  navigations only. It used to fire on mount as well and was a no-op only
+  because gtag.js had not loaded yet. **Do not set `send_page_view:false`** (an
+  outside suggestion that day): the hook cannot send the landing view, so every
+  landing page view would disappear. **Do not commit `debug_mode: true`** either;
+  test with Tag Assistant, which turns DebugView on for one session.
+
+Measured in Chromium on the dev server with Google and Meta stubbed, reading
+`window.dataLayer`: one `config` on load, one more per client navigation; one
+`phone_call_click` per tap for a labelled and an unlabelled link; Ava's lead
+and visit once each across two replies that both carried the flags; the pop-up
+posted first/last name, email and source and only then showed success.
+`tests/conversion-tracking.test.ts` holds all of it.
+
+**Kyle's to do in GA4** (no agent tool can): Admin → Data display → Key events →
+New key event, for `generate_lead` and `phone_call_click`.
+
+# Search Console 2026-11-29: the lists are Google's memory, and unknown plan URLs get one more chance
+
+Kyle sent the Page indexing export (250 indexed, 651 not) asking for the live
+site to be fixed. Every count was measured against production before anything
+changed:
+
+- **Crawl of the live site** (234 sitemap URLs plus every internal link, 322
+  pages): all 200, no internal link to a redirect or a 404, every sitemap URL
+  self-canonical and indexable, 58 modular twins canonical to their HUD page,
+  30 sale-detail pages `noindex`. All 556 literal redirects in `next.config.ts`
+  answer 308 to a 200 in one hop.
+- **"Page with redirect" (377)** is the retired URLs doing their job (Paramount,
+  `dutch-aspire-*`, town posts, `?lang=`). All 141 examples end at a 200. It is
+  a status, not a fault, and "Validation failed" on it means only that the URLs
+  still redirect. 51 take two hops (`?lang=` on an old slug: the config
+  redirect runs before `proxy.ts`), which Google follows.
+- **"Not found (404)" (55):** 49 already redirected (last crawled before the
+  fixes), 5 are `/_next/static/…?dpl=` assets of old deployments (they cannot
+  and should not exist), and **one was live**: `/brands/…/Sectionals/pierre` →
+  `/floor-plans/pierre` → 404, because the pattern redirect hands on whatever
+  slug it is given.
+- **"Alternate page with proper canonical tag" (51)** and **"Excluded by
+  noindex" (1)** are the intended state of the modular twins and
+  `/homes-on-sale/clearance`.
+- **"Crawled / Discovered – currently not indexed" (98 + 52)** is Google
+  declining near-duplicate plan pages; no redirect or tag changes it. The lever
+  is distinct copy per plan (option C in the 2026-10-31 handoff) and prices.
+- **"Server error (5xx)" (1):** no URL was supplied. Production logged 41
+  `fetch failed` (Supabase socket) errors in seven days across catalogue
+  routes, the known intermittent failure the retry in `resilient-fetch.ts`
+  covers; one of those reaching Googlebot is the likely source. Not proven.
+
+**The fix:** `src/lib/legacy-plan-url.ts` (`resolveLegacyPlanSlug`). Before
+`/floor-plans/[slug]` or `/homes-on-sale/details/[slug]` answers 404 it asks
+whether the URL is an old name for a current home: wrong capitals, Champion's
+model code under any series word or family name (the H/M twin when that
+construction is not sold), or the home's own name, where a family sold in
+several lengths lands on its shortest HUD-code home (the `FAMILY_PAGES` rule).
+A match is a `permanentRedirect` (308, checked on `next start` for a bot and a
+browser user agent); anything else is still a 404. **Do not widen it into a
+catch-all**: sending every unknown URL to the catalogue is a soft 404. The
+literal redirect lists stay the first line (one hop, no render);
+this is the backstop for shapes nobody wrote down. `tests/legacy-plan-url.test.ts`.
+
+**For the next export:** the summary CSV has counts only. Ask for each row's
+own export (click the reason → Export), which lists the URLs; that is what
+turned "55 404s" into one real defect in a minute.
+
+# The header has one Sale tab with Available Now under it, and ten tabs is what its bar holds (2026-11-29)
+
+Kyle asked for the sale and clearance pages in the header, then chose the
+shape: **one "Sale" tab, with "Available Now" nested under it.** `navLinks` in
+`Header.tsx` gives the Sale entry `children` (`saleAll` → `/homes-on-sale`,
+`availableNow` → `/homes-on-sale/clearance`); labels are `header.nav.*` in
+`messages/*.json`. Sale is the second tab, bold in `--color-orange-text`.
+
+- **Desktop:** the panel opens on hover and on `focus-within`, so a keyboard
+  user tabs from "Sale" into its two links, and the tab itself is a plain link
+  to `/homes-on-sale` for anyone who never opens it. No JavaScript state.
+- **Phone menu:** "Available Now" is indented under "Sale".
+- **Ten tabs is the limit.** The bar is capped at 1216px (`max-w-7xl`), so more
+  screen does not make more room. Measured in Chromium: ten tabs leave 92px in
+  English and 15px in Spanish at 1280; an eleventh pushes the phone button off
+  the edge in Spanish. **Resources is `menuOnly`** (phone menu and footer, not
+  the desktop bar). A new desktop link replaces a tab or goes under one;
+  `tests/indexing.test.ts` fails at eleven and if clearance becomes its own tab.

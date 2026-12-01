@@ -16,6 +16,7 @@ import assert from "node:assert/strict";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 import { getAllPages } from "../src/lib/pages";
+import { OVERSTOCK_HOMES } from "../src/lib/overstock-homes";
 import { MORE_SERVICE_AREA_LINKS, SERVICE_AREA_LINKS } from "../src/lib/service-area-links";
 
 const APP = "src/app";
@@ -39,8 +40,13 @@ test("no page publishes hreflang alternates", () => {
 
 // Routes that are deliberately not in the sitemap: noindex or disallowed in
 // robots.txt.
-// /homes-on-sale/clearance is noindex while it lists no homes (2026-10-29).
-const NOT_INDEXED = new Set(["/search", "/design-system", "/homes-on-sale/clearance"]);
+// /homes-on-sale/clearance is noindex while it lists no homes (2026-10-29),
+// and indexable and registered while src/lib/overstock-homes.ts has an entry.
+const NOT_INDEXED = new Set([
+  "/search",
+  "/design-system",
+  ...(OVERSTOCK_HOMES.length === 0 ? ["/homes-on-sale/clearance"] : []),
+]);
 
 test("every static, indexable page route is in the page registry (and so the sitemap)", () => {
   const registered = new Set(getAllPages().map((p) => p.url));
@@ -63,4 +69,23 @@ test("every Areas We Serve link points at a registered page", () => {
   const registered = new Set(getAllPages().map((p) => p.url));
   const missing = [...SERVICE_AREA_LINKS, ...MORE_SERVICE_AREA_LINKS].map((l) => l.href).filter((h) => !registered.has(h));
   assert.deepEqual(missing, [], "these service-area links are not in the page registry");
+});
+
+test("the header has one Sale tab with Available Now nested under it, and its desktop bar stays within what fits", () => {
+  const header = readFileSync(join(import.meta.dirname, "../src/components/Header.tsx"), "utf8");
+  const start = header.indexOf("const navLinks = [");
+  const list = header.slice(start, header.indexOf("] as const;", start));
+  assert.match(list, /href: "\/homes-on-sale",\s*key: "sale",\s*accent: true,\s*children: \[/);
+  assert.match(list, /\{ href: "\/homes-on-sale\/clearance", key: "availableNow" \}/, "Available Now must sit under Sale");
+  // Top-level entries are the ones indented two spaces. Eleven labels push the
+  // phone button off the 1216px bar in Spanish (measured 2026-11-29), so a new
+  // desktop link has to replace one or go under an existing tab.
+  const top = list.split("\n").filter((l) => /^  \{/.test(l));
+  assert.ok(!top.some((l) => l.includes("clearance")), "clearance is nested, not a tab of its own");
+  const desktop = top.filter((l) => !l.includes("menuOnly"));
+  assert.ok(desktop.length <= 10, `${desktop.length} tabs in the desktop bar; ten is what fits in Spanish at 1280px`);
+  for (const locale of ["en", "es", "my"]) {
+    const nav = JSON.parse(readFileSync(join(import.meta.dirname, `../messages/${locale}.json`), "utf8")).header.nav;
+    assert.ok(nav.sale && nav.saleAll && nav.availableNow, `${locale}: header.nav.sale / saleAll / availableNow labels missing`);
+  }
 });
