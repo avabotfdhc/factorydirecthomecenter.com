@@ -6,6 +6,7 @@ import { getApiBlogBySlug } from "@/lib/api-content";
 import { StructuredData, structuredData } from "@/lib/seo";
 import { PostImage } from "@/components/PostImage";
 import { absoluteImageUrl } from "@/lib/image-alt";
+import { extractPostFaqs } from "@/lib/post-faq";
 
 const SITE = "https://factorydirecthomescenter.com";
 
@@ -71,9 +72,15 @@ export default async function BlogDetail({ params }: { params: Promise<{ slug: s
     url: `/blog/${post.slug}`,
   });
 
+  // The post's own FAQ section, published as a FAQPage node: answer engines
+  // quote question-and-answer pairs. Read from the visible HTML, so the
+  // markup never says anything the page does not.
+  const faqs = extractPostFaqs(post.html);
+
   return (
     <div className="bg-[var(--color-cream)] text-[var(--color-charcoal)]">
-      {published ? <StructuredData data={articleLd} /> : null}      <div className="border-b border-[var(--color-charcoal)]/5 bg-white">
+      {published ? <StructuredData data={articleLd} /> : null}
+      {faqs.length > 0 ? <StructuredData data={structuredData.faqPage(faqs)} /> : null}      <div className="border-b border-[var(--color-charcoal)]/5 bg-white">
         <div className="max-w-4xl mx-auto px-6 lg:px-8 py-4 text-sm text-[var(--color-gray)]">
           <Link href="/blog" className="hover:text-[var(--color-teal)]">Blog</Link>
           <span className="mx-2 text-[var(--color-gray-light)]">/</span>
