@@ -239,6 +239,7 @@ export const allLocalBlogPosts: LocalBlogPost[] = [
     date: "December 1, 2026",
     publishAt: "2026-12-01T13:00:00Z",
     html: `
+<p><strong>Short answer:</strong> Yes. In northeast Indiana, winter is a good time to order a manufactured home. Every Champion home is built to order and typically takes 8 to 12 weeks from order to move-in, so a home ordered in December or January can be ready for a spring move-in. Use the winter for the quote, financing, permits and booking contractors; the foundation work waits for the ground and the weather.</p>
 <p>Most people start shopping for a home when the weather turns warm. That is also when everyone else does. Because every Champion home is built to order, the months before spring are the best time to get the slow parts out of the way, so the home, the land and the paperwork are ready together.</p>
 
 <h2>Why winter is a good time to order</h2>
@@ -284,6 +285,7 @@ export const allLocalBlogPosts: LocalBlogPost[] = [
     date: "December 2, 2026",
     publishAt: "2026-12-02T13:00:00Z",
     html: `
+<p><strong>Short answer:</strong> Before a new manufactured home goes on land in northeast Indiana, check three lines on its data plate and heating certificate: the thermal zone, the wind zone and the roof load (snow) zone. Under HUD&rsquo;s standards a home may not be installed in a thermal zone colder than the one it was built for, so the map on its certificate must cover your county.</p>
 <p>Every new HUD-code manufactured home carries a <strong>data plate</strong>, usually inside a kitchen cabinet, near the electrical panel or in a bedroom closet. It is the home&rsquo;s birth certificate: who built it, where, to which version of the code, and for what conditions. In a northeast Indiana winter, three lines on it matter more than any brochure.</p>
 
 <h2>The thermal zone: built for the cold where it will stand</h2>
@@ -317,18 +319,20 @@ export const allLocalBlogPosts: LocalBlogPost[] = [
 `,
   },
   {
-    slug: "what-to-check-when-touring-a-model-home",
-    title: "Touring a Model Home: What to Look At Before You Order",
+    slug: "touring-manufactured-model-home-northeast-indiana",
+    title: "Touring a Model Home in Northeast Indiana: What to Check Before You Order",
     excerpt:
       "A model home is the one chance to judge a floor plan with your own feet. A room-by-room list of what to check on the lot, and the questions to ask so the home you order matches the one you walked.",
     image: "/images/options/islands-2.webp",
     date: "December 3, 2026",
     publishAt: "2026-12-03T13:00:00Z",
     html: `
+<p><strong>Short answer:</strong> On a model-home tour, walk every room with your furniture sizes in mind, ask which features are standard and which are options, and get your quote written for the home you want. In northeast Indiana you can walk Champion model homes on our lot at 1211 IN-8 in Auburn, just off I-69 north of Fort Wayne. Book a time so someone is free to show you around.</p>
 <p>Photos and floor plans only go so far. The walk-through Champion model homes on our Auburn lot are the one place to judge a layout with your own feet before you order. Here is what to look at, room by room, so you leave knowing which plan fits and which options you actually want.</p>
 
 <h2>Before you go</h2>
 <ul>
+  <li><strong>Plan the drive.</strong> The lot is in Auburn, on State Road 8 just off I-69. Coming from <a href="/locations/fort-wayne">Fort Wayne</a>, <a href="/locations/kendallville">Kendallville</a> or <a href="/locations/angola">Angola</a>, our location pages list the permit offices for your area too.</li>
   <li><strong>Book a time.</strong> Walk-ins are welcome, but an appointment means someone is free to show you around and answer questions. Call or use the <a href="/showroom">showroom page</a>.</li>
   <li><strong>Bring your measurements:</strong> the size of your lot, and of the furniture you are keeping (the couch, the bed, the dining table).</li>
   <li><strong>Shortlist two or three plans</strong> from the <a href="/floor-plans">floor plans</a> so you know which models to compare.</li>
@@ -362,14 +366,15 @@ export const allLocalBlogPosts: LocalBlogPost[] = [
 `,
   },
   {
-    slug: "buying-land-for-manufactured-home-questions",
-    title: "Buying Land for a Manufactured Home: Questions Beyond Zoning",
+    slug: "buying-land-for-manufactured-home-indiana",
+    title: "Buying Land for a Manufactured Home in Indiana: Questions Beyond Zoning",
     excerpt:
       "Zoning is only the first question. Before you buy a lot for a new home, find out who issues the permits, how the home gets sewer or septic, water and power, whether the ground floods, and how a long load reaches it.",
     image: "/images/homepage/feature-find-land.webp",
     date: "December 4, 2026",
     publishAt: "2026-12-04T13:00:00Z",
     html: `
+<p><strong>Short answer:</strong> Before you buy land for a manufactured home in Indiana, find out who issues the permits for that parcel (a town or the county), whether covenants restrict the home, how it gets sewer or a septic system the county health department approves, where water and power come from, whether it sits in a mapped flood zone, and whether a long delivery load can reach it.</p>
 <p>Most land advice for manufactured homes stops at zoning. Zoning matters, and our <a href="/guides/zoning">zoning guide</a> covers it. But a parcel can be zoned right and still be a hard place to put a home. Ask these questions before you sign for the land, and ask the offices that answer them, because we can tell you who they are but we don&rsquo;t answer for them.</p>
 
 <h2>1. Who issues the permits for this parcel?</h2>
@@ -401,13 +406,14 @@ export const allLocalBlogPosts: LocalBlogPost[] = [
   },
   {
     slug: "champion-aspire-vs-prime",
-    title: "Champion Aspire vs. Prime: Two Series, Two Plants, Two Ways to Buy",
+    title: "Champion Aspire vs. Prime: Two Indiana-Built Series Compared",
     excerpt:
       "Aspire and Prime are both Champion homes, built in Indiana, but they are put together differently. One has a long list of options; the other a fixed, value-focused package. How to tell which fits you.",
     image: "/images/options/aspire-color-board.webp",
     date: "December 5, 2026",
     publishAt: "2026-12-05T13:00:00Z",
     html: `
+<p><strong>Short answer:</strong> Both are Champion homes built in Indiana. Aspire is built in Topeka and comes with a long list of options; Prime is built in Decatur as a value series with a fixed feature package and no optional upgrades. Choose Aspire to customise the details, Prime for a simpler package with fewer decisions.</p>
 <p>We sell three Champion series: <a href="/series/aspire">Aspire</a>, <a href="/series/prime">Prime</a> and <a href="/series/redman">Redman</a>. Aspire and Prime are the two most buyers compare, and the difference isn&rsquo;t quality, it&rsquo;s approach. One is built to be customized; the other is built to a set package.</p>
 
 <h2>Where they are built</h2>
@@ -452,13 +458,14 @@ export const allLocalBlogPosts: LocalBlogPost[] = [
   },
   {
     slug: "design-your-manufactured-home-exterior-online",
-    title: "Design Your Home’s Exterior Online Before You Visit",
+    title: "Design Your Champion Home’s Exterior Online Before You Visit",
     excerpt:
       "Our Design Your Home tool draws your chosen Champion floor plan from its sales sheet and repaints it as you pick siding, shingles, shutters and doors. What it shows, what it doesn’t, and how to use it to get a better quote.",
     image: "/images/options/hud-exteriors-3.webp",
     date: "December 6, 2026",
     publishAt: "2026-12-06T13:00:00Z",
     html: `
+<p><strong>Short answer:</strong> Our free Design Your Home tool draws the Champion floor plan you choose from its sales sheet and repaints it as you pick siding, shingles, shutters and doors, offering only the options your series has. Send the design and the quote comes back for that exact home; then see a similar model on our lot in Auburn, Indiana.</p>
 <p>Picking a siding colour from a swatch the size of a stamp is hard. That&rsquo;s why we built <a href="/design-your-home">Design Your Home</a>: choose a Champion floor plan, and the tool draws that home and repaints it as you choose siding, shingles, shutters, doors and more. Here is how to get the most out of it.</p>
 
 <h2>It draws your actual floor plan</h2>
