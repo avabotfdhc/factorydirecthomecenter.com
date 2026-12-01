@@ -213,7 +213,7 @@ const oneOffs: Redirect[] = [
   to("/brands", "/champion-homes"),
   to("/series", "/floor-plans"),
   to("/gallery", "/floor-plans"),
-  // There is no reviews page (src/lib/reviews.ts is empty on purpose).
+  // There is no reviews page (the reviews in src/lib/reviews.ts are shown on the homepage).
   to("/review", "/about"),
 
   // Posts from the old blog that were not carried over.
