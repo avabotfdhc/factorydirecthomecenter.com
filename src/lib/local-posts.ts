@@ -22,12 +22,13 @@ export type LocalBlogPost = ApiBlogDetail & { publishAt?: string };
 export const allLocalBlogPosts: LocalBlogPost[] = [
   {
     slug: "champion-vs-clayton-homes",
-    title: "Champion vs. Clayton Homes: How to Choose in 2026",
+    title: "Clayton vs. Champion Homes: Which Is Better? (2026 Guide)",
     excerpt:
       "Both build quality homes to the same HUD code. The real differences are what you can compare, who you buy from and how the deal is put together. An honest side-by-side guide for northeast Indiana buyers weighing Champion and Clayton.",
     image: "/images/homepage/double-wide-exterior.webp",
     date: "August 17, 2026",
     html: `
+<p><strong>Short answer:</strong> Neither brand is simply better. Champion and Clayton both build new homes to the same federal HUD code (or the state code for modular homes), inspected during construction. The differences that matter are the specific model you compare, who sells it to you, and whether the quote is itemized and leaves you free to pick your own lender and contractors.</p>
 <p>If you&rsquo;re shopping for a new manufactured home (most people still call it a mobile home) in northeast Indiana, two names come up fast: <strong>Clayton</strong> and <strong>Champion</strong>. Both build homes to the same federal HUD code, and both are big, established builders. The real differences are in <em>what you can compare, who you buy from, and how the deal is put together.</em> Here&rsquo;s an honest breakdown, written by a Champion dealer, so read it with that in mind and check every point against the quotes you get.</p>
 
 <h2>Who they are</h2>
@@ -177,6 +178,7 @@ export const allLocalBlogPosts: LocalBlogPost[] = [
     image: "/images/homepage/hero-banner.webp",
     date: "August 12, 2026",
     html: `
+<p><strong>Short answer:</strong> The cost of a new manufactured home in Indiana depends on its size and series, the options you choose, delivery to your site, and the site work you contract yourself: foundation, set-up, utilities and driveway. The surest way to know is a line-item quote for the exact home and options you want; ours lists each of those on its own line.</p>
 <p>If you've searched for manufactured home prices in Indiana, you've probably noticed something frustrating: almost nobody publishes real numbers. Dealers advertise "affordable homes" and then make you sit through a sales pitch to learn what anything costs. We think you deserve better context before you ever pick up the phone — so here is an honest look at what manufactured and modular homes actually cost in Indiana in 2026, what drives the price up or down, and how to read a quote so you know exactly what you're paying for.</p>
 
 <h2>What drives manufactured home prices in Indiana in 2026</h2>

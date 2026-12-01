@@ -22,8 +22,8 @@ import { businessAreaRef } from "@/lib/business";
 // ============================================
 
 export const metadata = genMeta({
-  title: "Factory Direct Mobile & Manufactured Homes, Fort Wayne IN",
-  description: "Champion manufactured & modular homes delivered to Fort Wayne, Indiana. 30 miles from Auburn showroom. Serving Allen, Whitley, Noble counties. Factory-direct pricing, line-item transparency.",
+  title: "Mobile & Manufactured Homes for Sale near Fort Wayne, IN",
+  description: "Champion mobile, manufactured and modular homes for Fort Wayne buyers: walk the models on our Auburn lot, 30 miles away, and get a line-item quote.",
   keywords: [
     "manufactured homes fort wayne",
     "modular homes fort wayne indiana",
@@ -39,49 +39,49 @@ export const metadata = genMeta({
 // AEO Content - 40-60 word answers with hyperlocal context
 const aeoContent = [
   {
-    question: "Where can I buy a manufactured home in Fort Wayne, Indiana?",
-    directAnswer: "Factory Direct Homes Center delivers manufactured and modular homes throughout Fort Wayne and Allen County from our Auburn showroom, just 30 miles away.",
+    question: "Where can I buy a manufactured home near Fort Wayne, Indiana?",
+    directAnswer: "Factory Direct Homes Center, an authorized Champion Homes dealer at 1211 IN-8 in Auburn, sells Champion mobile, manufactured and modular homes and delivers them to Fort Wayne and Allen County.",
     supportingDetails: [
-      "We serve all Fort Wayne neighborhoods including Aboite, Southwest Allen, and New Haven.",
-      "Our central location means short delivery times and low freight costs on every Fort Wayne delivery."
+      "Our lot, 30 miles from Fort Wayne just off I-69, has walk-through Champion model homes; book a time so someone is free to show you around.",
+      "Every home is built to order and quoted line by line: the home, each option and delivery."
+    ],
+    wordCount: 52
+  },
+  {
+    question: "How is delivery to Fort Wayne priced?",
+    directAnswer: "Freight is quoted per route, as its own line on your quote, so you see exactly what delivery to your Fort Wayne-area site costs before you order.",
+    supportingDetails: [
+      "Delivery covers moving the home to your site; the foundation, set-up and utility hook-ups are done by the licensed contractors you hire.",
+      "Our pricing guide explains each line of a quote."
+    ],
+    wordCount: 50
+  },
+  {
+    question: "Are manufactured homes allowed in Fort Wayne and Allen County?",
+    directAnswer: "It depends on the zoning of your parcel. Ask the Allen County Department of Planning Services, the joint Fort Wayne–Allen County planning office, which rules apply before you buy land or order a home.",
+    supportingDetails: [
+      "New Haven runs its own planning department and issues its own location permits.",
+      "Many subdivisions also record covenants that limit home type, so read the plat as well."
+    ],
+    wordCount: 54
+  },
+  {
+    question: "Is Factory Direct Homes Center a Champion dealer?",
+    directAnswer: "Yes. We are an authorized, owner-operated Champion Homes dealer in Auburn, Indiana, open since November 2024, selling Champion's Aspire, Prime and Redman series.",
+    supportingDetails: [
+      "You choose your own lender and contractors; we hand you lists of ones past customers have used and recommend none of them.",
+      "Champion is the only builder we sell."
     ],
     wordCount: 48
   },
   {
-    question: "How much does it cost to deliver a manufactured home to Fort Wayne?",
-    directAnswer: "Delivery to Fort Wayne costs approximately $2,800 due to our proximity—just 30 miles from our Auburn showroom.",
+    question: "How long does it take to get a manufactured home in Fort Wayne?",
+    directAnswer: "From order to move-in typically takes 8 to 12 weeks.",
     supportingDetails: [
-      "That short 30-mile haul from our Auburn showroom keeps your freight cost low.",
-      "Total cost covers transportation of the home to your site; setup on your foundation is handled by the contractor you hire."
-    ],
-    wordCount: 45
-  },
-  {
-    question: "Are manufactured homes allowed in Fort Wayne and Allen County?",
-    directAnswer: "Manufactured homes are permitted in many areas of Allen County, though Fort Wayne city limits have specific zoning restrictions.",
-    supportingDetails: [
-      "Rural areas and townships like Aboite and Perry typically have more permissive zoning.",
-      "You or your contractor confirms zoning for the parcel before purchase; we can point you to the right office."
-    ],
-    wordCount: 47
-  },
-  {
-    question: "What is the best manufactured home dealer near Fort Wayne?",
-    directAnswer: "Factory Direct Homes Center is the closest Champion dealer to Fort Wayne, located just 30 miles away in Auburn.",
-    supportingDetails: [
-      "We're a family-owned, authorized Champion dealer serving Indiana, Ohio, and Michigan.",
-      "Our line-item pricing and contractor freedom mean real transparency and savings on every home."
+      "Aspire and Redman homes are built at Champion's Topeka, Indiana plant, 30 miles from our lot; Prime homes at Champion's Decatur, Indiana plant.",
+      "Your site work runs alongside the build, so the home ships to a finished foundation."
     ],
     wordCount: 46
-  },
-  {
-    question: "How long does it take to get a manufactured home delivered to Fort Wayne?",
-    directAnswer: "From order to move-in typically takes 8-12 weeks for Fort Wayne deliveries.",
-    supportingDetails: [
-      "Manufacturing takes 6-8 weeks at the Topeka factory, just 30 miles from our showroom.",
-      "Our proximity means fast delivery — the home travels a short distance to your site."
-    ],
-    wordCount: 45
   }
 ];
 
@@ -89,27 +89,27 @@ const aeoContent = [
 const locationFAQs = [
   {
     question: "Does Factory Direct Homes Center deliver to Fort Wayne city limits?",
-    answer: "Yes, we deliver throughout Fort Wayne and the surrounding areas. However, Fort Wayne city limits have specific zoning requirements for manufactured homes. We recommend checking with the Fort Wayne Planning and Zoning Department before purchasing. Many of our Fort Wayne customers choose locations in surrounding townships like Aboite, Perry, or Washington townships where zoning is more permissive."
+    answer: "Yes, we deliver throughout Fort Wayne and the surrounding areas. Zoning decides where a manufactured home may go, so before you buy land, ask the Allen County Department of Planning Services, the joint Fort Wayne–Allen County planning office, which rules apply to your parcel."
   },
   {
     question: "What areas near Fort Wayne do you serve?",
-    answer: "We serve all of Allen County including Fort Wayne, New Haven, Huntertown, Leo-Cedarville, Grabill, and Monroeville. We also deliver to adjacent counties including Whitley (Columbia City), Noble (Kendallville), DeKalb (Auburn), and Huntington. Our 30-mile radius from Auburn covers most of Northeast Indiana."
+    answer: "We serve all of Allen County including Fort Wayne, New Haven, Huntertown, Leo-Cedarville, Grabill, and Monroeville. We also deliver to adjacent counties including Whitley (Columbia City), Noble (Kendallville), DeKalb (Auburn), and Huntington."
   },
   {
     question: "Can I put a manufactured home on my land in Allen County?",
-    answer: "Manufactured homes are permitted on private land in many parts of Allen County, particularly in rural townships. Fort Wayne city limits have more restrictions. Agricultural zones and rural residential districts typically welcome manufactured homes. You or your contractor verify your specific property's zoning and pull permits through the Allen County Building Department — we can point you in the right direction."
+    answer: "It depends on your parcel's zoning, any recorded covenants, and how the lot gets sewer or septic and water. The Allen County Department of Planning Services answers zoning for unincorporated Allen County and towns such as Huntertown; New Haven has its own planning department. You or your contractor confirm the rules and pull the permits; we can tell you which office to call."
   },
   {
     question: "How does Fort Wayne's climate affect manufactured homes?",
-    answer: "Fort Wayne's four-season climate with cold winters and humid summers is well-suited for modern manufactured homes. Champion homes built for Indiana include enhanced insulation, energy-efficient windows, and HVAC systems designed for our climate. The homes exceed HUD energy standards, making them comfortable year-round while keeping utility costs manageable."
+    answer: "Check the home's data plate and heating certificate. Under HUD's construction standards a manufactured home may not be installed in a thermal zone colder than the one it was built for, so the zone map on the certificate must cover Allen County. Compare the wall, floor and ceiling insulation on the spec sheet too."
   },
   {
     question: "Are there manufactured home communities near Fort Wayne?",
-    answer: "Yes, several manufactured home communities exist in and around Fort Wayne. These range from age-restricted 55+ communities to family-friendly parks. We can deliver to leased lots in these communities using chattel financing, or help you place a home on your own land. We work with community managers to ensure smooth delivery, and the setup crew you hire handles the rest."
+    answer: "Yes, several manufactured home communities exist in and around Fort Wayne. These range from age-restricted 55+ communities to family-friendly parks. We can deliver a home to a leased lot in a community that accepts it; ask the community for its rules on home size, age and set-up first. A home on a leased lot is usually financed with a home-only (chattel) loan from the lender you choose."
   },
   {
     question: "What financing options are available for Fort Wayne buyers?",
-    answer: "Fort Wayne buyers use the same routes as everyone else — chattel loans, land-home packages and conventional financing for modular homes. We are not a lender and do not arrange financing; you choose your own. Our list includes local credit unions and national lenders. Many Fort Wayne customers appreciate our line-item pricing that lets them use their own contractors for site work."
+    answer: "Fort Wayne buyers use the same routes as everyone else — chattel loans, land-home packages and conventional financing for modular homes. We are not a lender and do not arrange financing; you choose your own. Our list includes local credit unions and national lenders. Our line-item quotes list the home, each option and delivery separately."
   },
   {
     question: "Do you offer site work and foundation services in Fort Wayne?",
@@ -117,7 +117,7 @@ const locationFAQs = [
   },
   {
     question: "How do I get started buying a manufactured home in Fort Wayne?",
-    answer: "Start by browsing our floor plans online or visiting our Auburn showroom, just 30 minutes from Fort Wayne. Get pre-qualified for financing so you know your budget. We'll help you choose a home, and you or your contractor verify zoning for your property and handle the permitting. From order to move-in typically takes 8-12 weeks."
+    answer: "Start by browsing our floor plans online or visiting our Auburn lot, 30 miles from Fort Wayne. Get pre-qualified for financing so you know your budget. We'll help you choose a home, and you or your contractor verify zoning for your property and handle the permitting. From order to move-in typically takes 8-12 weeks."
   }
 ];
 
@@ -136,13 +136,13 @@ const localLandmarks = [
 ];
 
 // Nearby cities
+// Distances are from our Auburn showroom, from the vetted table in ../page.tsx.
 const nearbyCities = [
-  { name: "New Haven", distance: "15 miles" },
-  { name: "Huntertown", distance: "20 miles" },
-  { name: "Leo-Cedarville", distance: "22 miles" },
-  { name: "Columbia City", distance: "35 miles" },
-  { name: "Kendallville", distance: "40 miles" },
-  { name: "Auburn", distance: "30 miles" }
+  { name: "Huntertown", href: "/locations/huntertown", distance: "18 miles from our showroom" },
+  { name: "New Haven", href: "/locations/new-haven", distance: "28 miles from our showroom" },
+  { name: "Columbia City", href: "/locations/columbia-city", distance: "30 miles from our showroom" },
+  { name: "Kendallville", href: "/locations/kendallville", distance: "20 miles from our showroom" },
+  { name: "Auburn", href: "/locations/auburn", distance: "Our showroom" }
 ];
 
 // Counties served
@@ -177,8 +177,8 @@ const relatedPages = [
   },
   {
     title: "Our Showroom",
-    url: "/about",
-    description: "Visit us in Auburn, just 30 minutes away"
+    url: "/showroom",
+    description: "Walk the model homes in Auburn, 30 miles away"
   }
 ];
 
@@ -216,8 +216,8 @@ export default function FortWaynePage() {
       {/* 4. Article */}
       <StructuredData data={structuredData.webPage({
         url: "/locations/fort-wayne",
-        name: "Manufactured Homes Fort Wayne IN | Champion Homes Dealer",
-        description: "Champion manufactured and modular homes delivered to Fort Wayne, Indiana. 30 miles from Auburn showroom.",
+        name: "Mobile & Manufactured Homes for Sale near Fort Wayne, IN",
+        description: "Champion mobile, manufactured and modular homes for Fort Wayne buyers, from our Auburn lot 30 miles away.",
         image: "/images/homepage/double-wide-exterior.webp",
       })} />
       
@@ -299,7 +299,7 @@ export default function FortWaynePage() {
               <p className="text-lg text-white/60 leading-relaxed max-w-xl">
                 Champion manufactured & modular homes delivered to Fort Wayne 
                 and Allen County. Just 30 miles from our Auburn showroom. 
-                Factory-direct pricing with local service.
+                Walk-through model homes and line-item quotes.
               </p>
             </div>
           </FadeIn>
@@ -319,14 +319,14 @@ export default function FortWaynePage() {
               <div className="text-sm text-white/90">From Our Showroom</div>
             </FadeIn>
             <FadeIn direction="up" delay={150}>
-              <div className="font-serif text-3xl font-bold">$2,800</div>
-              <div className="text-sm text-white/90">Est. Delivery Cost</div>
+              <div className="font-serif text-3xl font-bold">Line-Item</div>
+              <div className="text-sm text-white/90">Quotes on Every Home</div>
             </FadeIn>
             <FadeIn direction="up" delay={300}>
               <div className="font-serif text-3xl font-bold">
                 <AnimatedCounter end={8} suffix="-12" />
               </div>
-              <div className="text-sm text-white/90">Weeks Delivery</div>
+              <div className="text-sm text-white/90">Weeks, Order to Move-in</div>
             </FadeIn>
             <FadeIn direction="up" delay={450}>
               <div className="font-serif text-3xl font-bold">
@@ -386,8 +386,8 @@ export default function FortWaynePage() {
                 </H2>
                 
                 <p className="text-[var(--color-gray)] leading-relaxed mb-8">
-                  Fort Wayne is Indiana’s second-largest city with over 270,000 residents 
-                  in the city and 400,000+ in the metro area. From the vibrant downtown 
+                  Fort Wayne is Indiana’s second-largest city, with about 264,000
+                  residents at the 2020 census. From the vibrant downtown 
                   near Parkview Field to the growing suburbs of Aboite and Southwest Allen, 
                   we deliver Champion homes throughout the region.
                 </p>
@@ -431,7 +431,7 @@ export default function FortWaynePage() {
                 <div className="space-y-4">
                   {nearbyCities.map((city) => (
                     <div key={city.name} className="flex justify-between items-center py-3 border-b border-[var(--color-charcoal)]/5 last:border-0">
-                      <span className="font-medium">{city.name}</span>
+                      <Link href={city.href} className="font-medium text-[var(--color-teal)] underline underline-offset-4">{city.name}</Link>
                       <span className="text-sm text-[var(--color-gray)]">{city.distance}</span>
                     </div>
                   ))}
@@ -439,8 +439,8 @@ export default function FortWaynePage() {
                 
                 <div className="mt-8 p-4 bg-[var(--color-cream-dark)] rounded-lg">
                   <p className="text-sm text-[var(--color-gray)]">
-                    <strong>Local advantage:</strong> Being just 30 miles from Fort Wayne
-                    means low delivery costs and fast, local service you can count on.
+                    <strong>Close by:</strong> our Auburn lot is 30 miles from Fort Wayne,
+                    just off I-69, with walk-through Champion model homes.
                   </p>
                 </div>
               </div>
@@ -566,7 +566,7 @@ export default function FortWaynePage() {
               </span>
             </H2>
             <p className="text-lg text-white/60 leading-relaxed mb-10 max-w-2xl mx-auto">
-              Browse our floor plans or visit our Auburn showroom, just 30 minutes 
+              Browse our floor plans or visit our Auburn lot, 30 miles
               from Fort Wayne. We&apos;ll help you find the perfect home for your 
               Allen County property.
             </p>

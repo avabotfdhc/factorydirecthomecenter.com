@@ -12,14 +12,14 @@ import { PricingDisclaimer } from "@/components/Pricing";
 const SITE = "https://factorydirecthomescenter.com";
 
 export const metadata: Metadata = {
-  title: "Champion Floor Plans & Home Models",
+  title: "Champion Homes Floor Plans: Single Wide, Double Wide & Modular",
   description:
-    "Every Champion single wide, double wide and modular floor plan we sell, with sizes, photos and drawings. Auburn, IN showroom serving Indiana, Ohio and Michigan.",
+    "Every Champion single wide, double wide and modular floor plan we sell, with sizes, photos and drawings, from our Auburn, Indiana lot near Fort Wayne.",
   alternates: { canonical: `${SITE}/floor-plans` },
   openGraph: {
-    title: "Champion Floor Plans & Home Models | Factory Direct Homes Center",
+    title: "Champion Homes Floor Plans | Factory Direct Homes Center",
     description:
-      "Browse Champion single wide, double wide, and modular home floor plans with factory-direct pricing from Auburn, Indiana.",
+      "Browse Champion single wide, double wide and modular floor plans, quoted line by line from our lot in Auburn, Indiana.",
     url: `${SITE}/floor-plans`,
     type: "website",
     images: [{ url: `${SITE}/images/hero-home.jpg`, width: 1920, height: 1071, alt: "Factory Direct Homes Center - Champion Manufactured Homes in Auburn, Indiana" }],

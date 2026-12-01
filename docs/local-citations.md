@@ -39,6 +39,35 @@ written to those rules — prefer them over writing fresh copy.
 
 ---
 
+## Northeast Indiana push (measured 2026-12-01) — the order to work in
+
+Measured with Search Console (Nov 2026), Semrush and Google Maps results:
+
+- **Map pack:** #1 for "manufactured home dealer" searched from Auburn; **absent
+  from every Fort Wayne, Huntertown and Kendallville map result** checked.
+  Competitors there carry 58–538 Google reviews; we carry 5.
+- **AI answers** to "manufactured home dealer near Fort Wayne", "Champion
+  dealer in northeast Indiana" and "dealers in Auburn" (WebSearch proxy) named
+  Fahl, Clayton Garrett and Champion Homes Center Topeka, citing **MHVillage,
+  manufacturedhomes.com, modularhomes.com, the BBB and Champion's retailer
+  pages**. A search on our own name returned "no such business found".
+- **Search Console:** about 6 clicks a month from place-name searches across
+  northeast Indiana; /locations/fort-wayne showed 1,365 times for 9 clicks.
+
+Kyle's order of work (owner-only steps; the site side shipped 2026-12-01):
+
+1. **Reviews.** Ask every buyer and every lot visitor for a Google review,
+   with the review link. The listing is the lever for the Fort Wayne map pack.
+2. **Google Business Profile.** Remove "Mobile home supply store" (it reads as
+   a parts shop); keep Mobile home dealer, Modular home dealer, Home builder.
+   Add photos of every model on the lot (14 now; competitors 60–118). Post
+   weekly.
+3. **MHVillage dealer profile, manufacturedhomes.com and modularhomes.com
+   retailer pages, BBB.** These are the sources AI answers cite for this area.
+   Paste the NAP and descriptions from `npm run citation-nap` exactly.
+4. **Champion retailer locator:** already live (row 16 below); confirm it shows
+   1211 IN-8 and the voice line, and add photos if the page allows.
+
 ## Wrong listings found 2026-10-14 — fix these first
 
 A search for the business name turned up listings with the **wrong address**.

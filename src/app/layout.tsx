@@ -74,9 +74,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Factory Direct Homes Center | Manufactured Homes in Auburn, IN",
+    title: "Factory Direct Homes Center | Mobile & Manufactured Homes Indiana",
     description:
-      "Factory-direct Champion mobile & manufactured homes: an authorized dealer orders yours from Champion’s Indiana plants and it ships straight to your land.",
+      "Authorized Champion dealer in Auburn, Indiana, near Fort Wayne: mobile, manufactured and modular homes built in Indiana and quoted line by line.",
     images: [
       {
         url: "/images/hero-home.jpg",
