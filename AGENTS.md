@@ -2519,3 +2519,22 @@ shape: **one "Sale" tab, with "Available Now" nested under it.** `navLinks` in
   the edge in Spanish. **Resources is `menuOnly`** (phone menu and footer, not
   the desktop bar). A new desktop link replaces a tab or goes under one;
   `tests/indexing.test.ts` fails at eleven and if clearance becomes its own tab.
+
+# The designer page is a WebPage, not a Software App (Search Console, 2026-12-01)
+
+Search Console's "Software App" report flagged `/design-your-home` with two
+errors: "A value for the aggregateRating or review field is required" and "A
+value for the offers field is required". The page had published a
+`WebApplication` node (a `SoftwareApplication` subtype) describing the designer
+as a free tool. Google treats any such node as a candidate Software App rich
+result, and that result requires both an `offers` entry and a rating or review.
+Neither can be supplied honestly here: reviews are real or absent
+(`src/lib/reviews.ts`), the tool has no price, and a `$0` offer invented to
+satisfy a validator is still an invented figure. So the app typing could only
+ever report errors and never earn the rich result.
+
+`src/app/design-your-home/page.tsx` now publishes `structuredData.webPage()`
+like every other landing page (the FAQPage from `FAQSection` is unchanged).
+`tests/structured-data.test.ts` fails on any `SoftwareApplication`,
+`WebApplication`, `MobileApplication` or `VideoGame` type under `src/`. The
+report clears on Google's next crawl; there is nothing to validate by hand.

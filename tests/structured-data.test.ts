@@ -543,3 +543,26 @@ test("webPage() nodes are anchored on the page URL and part of the site node", (
   assert.equal(about["@type"], "AboutPage");
   assert.equal((about.about as Record<string, unknown>)["@id"], "https://factorydirecthomescenter.com/#business");
 });
+
+test("no page publishes a SoftwareApplication node: Google requires offers and a rating we do not have", () => {
+  // Search Console's "Software App" report flagged /design-your-home on
+  // 2026-12-01: its `WebApplication` node lacked `offers` and
+  // `aggregateRating`/`review`, both required for that rich result. Reviews
+  // are real or absent (src/lib/reviews.ts) and the tool has no price, so any
+  // SoftwareApplication subtype on this site can only ever report errors.
+  const offenders: string[] = [];
+  const walk = (dir: string) => {
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      const full = join(dir, entry.name);
+      if (entry.isDirectory()) walk(full);
+      else if (/\.tsx?$/.test(entry.name)) {
+        const source = readFileSync(full, "utf8").replace(/\/\/.*$/gm, "").replace(/\/\*[\s\S]*?\*\//g, "").replace(/\{\/\*[\s\S]*?\*\/\}/g, "");
+        if (/"@type":\s*"(SoftwareApplication|WebApplication|MobileApplication|VideoGame)"/.test(source)) {
+          offenders.push(relative(process.cwd(), full).split(sep).join("/"));
+        }
+      }
+    }
+  };
+  walk(resolve(process.cwd(), "src"));
+  assert.deepEqual(offenders, [], "a SoftwareApplication-typed node needs offers and a real rating; publish a WebPage instead");
+});
