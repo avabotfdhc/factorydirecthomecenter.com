@@ -59,8 +59,8 @@ const DESCRIPTIONS: Array<{ cap: number; text: string }> = [
     cap: 250,
     text:
       "Factory Direct Homes Center is an authorized Champion Homes dealer in Auburn, Indiana. " +
-      "We order each home from Champion's Topeka, IN plant, quote it line by line, and arrange delivery " +
-      "across northeast Indiana, northwest Ohio and southern Michigan.",
+      "We order each home from Champion's Topeka or Decatur, IN plant, quote it line by line, and " +
+      "arrange delivery across northeast Indiana, Ohio and Michigan.",
   },
   {
     cap: 750,
@@ -69,7 +69,7 @@ const DESCRIPTIONS: Array<{ cap: number; text: string }> = [
       `${BUSINESS.streetAddress} in ${BUSINESS.city}, ${BUSINESS.region}. We sell new HUD-code manufactured ` +
       "homes and IRC modular homes in single- and multi-section layouts from the Aspire, Dutch, Prime and " +
       "Redman series. Every quote is itemised: the home, the options and the freight as separate lines " +
-      "rather than one number. We order the home from Champion's Topeka, Indiana plant and arrange " +
+      "rather than one number. We order the home from Champion's Topeka or Decatur, Indiana plant and arrange " +
       "delivery. Buyers hire and pay their own licensed contractors for site work, foundation and setup, " +
       "and choose their own lender; we hand over a list of lenders our customers have used and recommend " +
       "none in particular. " +

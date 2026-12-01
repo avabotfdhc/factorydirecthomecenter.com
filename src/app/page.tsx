@@ -30,9 +30,9 @@ export const revalidate = 300;
 // flagged them missing on 2026-08-20; see `htmlLimitedBots` in next.config.ts
 // for the crawler-side cause). `absolute` skips the layout's "%s | …" template.
 export const metadata: Metadata = {
-  title: { absolute: "Factory Direct Homes Center | Manufactured Homes in Auburn, IN" },
+  title: { absolute: "Factory Direct Homes Center | Mobile & Manufactured Homes Indiana" },
   description:
-    "Factory-direct Champion mobile & manufactured homes: an authorized dealer orders yours from Champion’s Indiana plants and it ships straight to your land.",
+    "Authorized Champion dealer in Auburn, Indiana, near Fort Wayne: mobile, manufactured and modular homes built in Indiana and quoted line by line.",
   keywords: [
     "factory direct homes",
     "factory direct mobile homes",
