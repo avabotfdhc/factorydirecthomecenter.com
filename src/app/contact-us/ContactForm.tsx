@@ -246,7 +246,7 @@ export default function ContactForm() {
               <div className="rounded-lg overflow-hidden border border-[var(--color-charcoal)]/10">
                 <LocationMap
                   title="Factory Direct Homes Center — 1211 IN-8, Auburn, IN 46706 on Google Maps"
-                  className="w-full h-72"
+                  className="w-full h-[30rem]"
                 />
               </div>
               <div className="flex flex-wrap gap-3 mt-4">

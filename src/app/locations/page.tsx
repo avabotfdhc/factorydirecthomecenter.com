@@ -2,6 +2,8 @@ import { generateMetadata as genMeta } from "@/lib/seo";
 import Link from "next/link";
 import { H2, H3 } from "@/components/Heading";
 import { DeliveryChecker } from "@/components/DeliveryChecker";
+import { LocationMap } from "@/components/LocationMap";
+import { BUSINESS, DIRECTIONS_URL } from "@/lib/business";
 
 export const metadata = genMeta({
   title: "Locations We Serve — Delivery Areas & Zones",
@@ -230,6 +232,41 @@ export default function LocationsPage() {
           {/* Zip check */}
           <div className="mt-12 max-w-2xl">
             <DeliveryChecker />
+          </div>
+        </div>
+      </section>
+
+      {/* Showroom locator: search an address, see the drive to the Auburn lot */}
+      <section className="py-20 lg:py-24 bg-white" aria-labelledby="locator-heading">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+          <H2 id="locator-heading" className="font-serif text-4xl lg:text-5xl font-light tracking-tight mb-4">
+            How Far Is the Showroom From You?
+          </H2>
+          <p className="text-lg text-[var(--color-gray)] leading-relaxed max-w-3xl mb-8">
+            Type your address into the map to see the drive to our lot at {BUSINESS.streetAddress},{" "}
+            {BUSINESS.city}, {BUSINESS.region} {BUSINESS.postalCode}, and get directions from your door.
+          </p>
+          <div className="rounded-lg overflow-hidden border border-[var(--color-charcoal)]/10">
+            <LocationMap
+              title={`${BUSINESS.name} showroom locator: ${BUSINESS.streetAddress}, ${BUSINESS.city}, ${BUSINESS.region} ${BUSINESS.postalCode} on Google Maps`}
+              className="w-full h-[32rem]"
+            />
+          </div>
+          <div className="flex flex-wrap gap-3 mt-6">
+            <a
+              href={DIRECTIONS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center bg-[var(--color-teal)] text-white px-6 py-3 text-sm font-bold tracking-wider uppercase rounded-lg hover:bg-[var(--color-teal-dark)] transition-colors"
+            >
+              Get Directions
+            </a>
+            <Link
+              href="/showroom"
+              className="inline-flex items-center justify-center border-2 border-[var(--color-charcoal)]/15 text-[var(--color-charcoal)] px-6 py-3 text-sm font-bold tracking-wider uppercase rounded-lg hover:bg-[var(--color-charcoal)]/5 transition-colors"
+            >
+              Plan a Showroom Visit
+            </Link>
           </div>
         </div>
       </section>
