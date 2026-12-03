@@ -20,6 +20,9 @@ import {
 // (the garland is an inline SVG background and the trees are inline SVG), and
 // no plan renderings, so the specs disclaimer rule does not apply to it. The
 // drawings are our own: a generic tree and garland, no known character.
+//
+// Colours (Kyle, 2026-12-03): white and green, with red only on the bows and
+// ornaments. "Red means stop and green means go."
 
 const GARLAND =
   "data:image/svg+xml," +
@@ -42,7 +45,7 @@ export function HolidayGarland({ className = "" }: { className?: string }) {
   return (
     <div
       aria-hidden="true"
-      className={`h-[52px] w-full bg-[#7f1d1d] ${className}`}
+      className={`h-[52px] w-full bg-white ${className}`}
       style={{
         backgroundImage: `url("${GARLAND}")`,
         backgroundRepeat: "repeat-x",
@@ -111,7 +114,7 @@ export function HolidaySaleBand({ sale }: { sale: SaleStatus }) {
   return (
     <section
       aria-label="Christmas sales event"
-      className="relative overflow-hidden bg-[#7f1d1d] text-white"
+      className="relative overflow-hidden border-b-4 border-[#15803d] bg-white text-[#14532d]"
     >
       <HolidayGarland />
       <CartoonTree className="hidden lg:block absolute left-4 xl:left-10 top-20 w-40 xl:w-52" />
@@ -119,7 +122,7 @@ export function HolidaySaleBand({ sale }: { sale: SaleStatus }) {
       <div className="relative max-w-4xl mx-auto px-4 lg:px-8 pt-5 pb-8 md:pb-10 text-center">
         <div className="flex items-center justify-center gap-3 mb-2">
           <CartoonTree className="lg:hidden w-12 shrink-0" />
-          <p className="text-sm md:text-base font-bold tracking-[0.18em] uppercase text-[#fde68a]">
+          <p className="text-sm md:text-base font-bold tracking-[0.18em] uppercase text-[#166534]">
             Merry Christmas from Factory Direct Homes Center
           </p>
           <CartoonTree className="lg:hidden w-12 shrink-0 -scale-x-100" />
@@ -128,8 +131,8 @@ export function HolidaySaleBand({ sale }: { sale: SaleStatus }) {
         <p className="text-5xl md:text-7xl font-bold tracking-tight mb-2">
           {saleAmount(sale)} off retail
         </p>
-        <p className="text-lg md:text-2xl font-semibold mb-2">on {saleScope(sale)}</p>
-        <p className="text-[#fde68a] font-bold text-base md:text-lg mb-6">
+        <p className="text-lg md:text-2xl font-semibold mb-2 text-[#1f2937]">on {saleScope(sale)}</p>
+        <p className="text-[#166534] font-bold text-base md:text-lg mb-6">
           {saleDeadlineLabel(sale)}
         </p>
 
@@ -138,7 +141,7 @@ export function HolidaySaleBand({ sale }: { sale: SaleStatus }) {
         </h2>
         <ol className="grid grid-cols-1 md:grid-cols-3 gap-3 text-left mb-6">
           {steps.map((s) => (
-            <li key={s.n} className="flex md:flex-col gap-3 rounded-lg bg-white text-[#1f2937] p-4">
+            <li key={s.n} className="flex md:flex-col gap-3 rounded-lg border border-[#bbf7d0] bg-[#f0fdf4] text-[#1f2937] p-4">
               <span
                 aria-hidden="true"
                 className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#14532d] text-white text-lg font-bold"
@@ -158,23 +161,23 @@ export function HolidaySaleBand({ sale }: { sale: SaleStatus }) {
         <div className="flex flex-col sm:flex-row flex-wrap gap-3 justify-center mb-4">
           <GetPricingButton
             modelName={sale.name}
-            className="inline-flex items-center justify-center min-h-[48px] px-7 py-3 bg-[#fde047] text-[#1f2937] font-bold rounded-lg hover:bg-[#facc15] transition-colors text-base"
+            className="inline-flex items-center justify-center min-h-[48px] px-7 py-3 bg-[#15803d] text-white font-bold rounded-lg hover:bg-[#166534] transition-colors text-base"
           />
           <Link
             href="/homes-on-sale"
-            className="inline-flex items-center justify-center min-h-[48px] px-7 py-3 bg-white text-[#7f1d1d] font-bold rounded-lg hover:bg-[#fef3c7] transition-colors text-base"
+            className="inline-flex items-center justify-center min-h-[48px] px-7 py-3 bg-white text-[#14532d] font-bold rounded-lg border-2 border-[#15803d] hover:bg-[#f0fdf4] transition-colors text-base"
           >
             See the Christmas Sale
           </Link>
           <a
             href={`tel:${dialable(BUSINESS.phoneDisplay)}`}
             data-track-location="holiday_sale_band"
-            className="inline-flex items-center justify-center min-h-[48px] px-7 py-3 bg-[#14532d] text-white font-bold rounded-lg border border-white/40 hover:bg-[#166534] transition-colors text-base"
+            className="inline-flex items-center justify-center min-h-[48px] px-7 py-3 bg-[#14532d] text-white font-bold rounded-lg hover:bg-[#166534] transition-colors text-base"
           >
             Call {BUSINESS.phoneDisplay}
           </a>
         </div>
-        <p className="text-xs text-white/90 max-w-2xl mx-auto">
+        <p className="text-xs text-[#374151] max-w-2xl mx-auto">
           {SALE_SUBJECT_TO} The discount applies to the retail base price of the home only;
           options, delivery, set-up, taxes and fees are extra.{" "}
           <Link href="/homes-on-sale" className="underline">

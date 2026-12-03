@@ -2673,3 +2673,35 @@ accessibility 97 to 100, best practices and SEO 100 on `/` and
 `next-server`), and a rebuild without `rm -rf .next` served the old prerender,
 so the first "after" run measured the old page.
 
+# The Christmas event is white and green, twelve homes carry prices, and the long terms fold away (Kyle, 2026-12-03)
+
+Three requests after the first Christmas version went live:
+
+- **Colour.** "Red means stop and green means go." The homepage band, the
+  garland strip, the announcement bar, the sale hero overlay and the share
+  image are white and evergreen now; red survives only on the garland bows and
+  the ornaments. Do not bring the red background back.
+- **Twelve homes with prices and photos on the main page.** `SaleSpotlight`
+  (`src/components/SaleSpotlight.tsx`, data in `src/lib/sale-spotlight.ts`)
+  sits under the homepage hero while a sale runs: three Aspire singles, three
+  Aspire doubles, three Prime singles, three Prime doubles, each with a photo,
+  the sale price, "25% off our retail price of $X", a quote button and a link
+  to its plan page. Retail comes from the price sheet and the sale price is
+  computed from the running phase; nothing is typed. **This is the one place
+  the site publishes home prices.** `SHOW_PRICES` and `SHOW_SALE_PRICES` are
+  still off, Ava still quotes no dollar figure, and no price goes into
+  structured data. Whether to widen that is Kyle's call.
+- **Photos.** Each card leads with `pickSpotlightPhoto(gallery)` from the live
+  catalogue: an exterior, else a named room, else the first image, never a
+  drawing. Match on the **file name**: every catalogue URL contains the bucket
+  name `floor-plans`, so a pattern over the whole URL calls every photo a
+  drawing (the first version did, and picked nothing). Champion has no
+  photograph of 1452H21081, the 40' Monroe or the Fillmore, so those three
+  show their floor plan until Kyle supplies photos.
+- **Terms.** The qualifier that changes what a price means (base home only,
+  what is extra, the dates, subject to change) stays in plain sight beside the
+  offer, as the FTC's .com Disclosures guidance asks. The long terms moved to
+  the bottom of `/homes-on-sale` and of the spotlight section inside a
+  `<details>`: collapsed, but in the page for readers and crawlers. Do not
+  collapse the short qualifier too.
+

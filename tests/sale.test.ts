@@ -186,3 +186,31 @@ test("llms.txt names the running sale and drops the section when none is running
   assert.match(during, /25% off the retail base price/);
   assert.doesNotMatch(buildLlmsText(saleStatusForDay("2027-02-15")), /## Current sales event/);
 });
+
+// ---- The twelve spotlight homes and their prices (Kyle, 2026-12-03) ----
+
+test("the spotlight is twelve homes whose sale price is the sheet's retail less the running discount", async () => {
+  const { spotlightHomes, pickSpotlightPhoto } = await import("../src/lib/sale-spotlight");
+  const { saleStatusForDay } = await import("../src/lib/sale");
+  const homes = spotlightHomes(saleStatusForDay("2026-12-10"));
+  assert.equal(homes.length, 12);
+  assert.equal(homes.filter((h) => h.listing.series === "Aspire").length, 6);
+  assert.equal(homes.filter((h) => h.listing.series === "Prime").length, 6);
+  for (const h of homes) {
+    assert.equal(h.salePrice, Math.round(h.retail * 0.75), h.title);
+    assert.ok(h.listing.slug, h.title);
+  }
+  const brighton = homes.find((h) => h.title === "Aspire Brighton");
+  assert.deepEqual([brighton?.retail, brighton?.salePrice, brighton?.size], [115069, 86302, "28 x 52"]);
+  assert.equal(homes[0].title, "Aspire 14x52 Single Wide");
+  assert.deepEqual(spotlightHomes(saleStatusForDay("2027-02-15")), []);
+  // an exterior wins, a drawing never does
+  assert.equal(pickSpotlightPhoto(["a/x-floorplan.webp", "a/x-kitchen.jpg", "a/x-exterior-1.webp"]), "a/x-exterior-1.webp");
+  assert.equal(pickSpotlightPhoto(["a/x-opt2.webp", "a/x-kitchen.jpg"]), "a/x-kitchen.jpg");
+  assert.equal(pickSpotlightPhoto(["a/previews/112AP-X-SALES.jpg"]), "");
+  // Champion's "main image" is often a drawing; a named room beats it
+  assert.equal(pickSpotlightPhoto(["a/legacy/x-1676h32091.webp", "a/x-main-image.jpg", "a/x-kitchen-1.jpg"]), "a/x-kitchen-1.jpg");
+  // the bucket is called floor-plans; that must not make every photo a drawing
+  const bucket = "https://x.supabase.co/storage/v1/object/public/floor-plans/";
+  assert.equal(pickSpotlightPhoto([`${bucket}aspire/M/plans/m-floorplan.webp`, `${bucket}legacy/monroe-2840h32024.webp`]), `${bucket}legacy/monroe-2840h32024.webp`);
+});

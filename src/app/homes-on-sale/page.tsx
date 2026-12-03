@@ -95,7 +95,7 @@ export default function HomesOnSalePage() {
           <div
             className={
               sale.theme === "christmas"
-                ? "absolute inset-0 bg-gradient-to-r from-[#7f1d1d]/95 via-[#7f1d1d]/85 to-[#14532d]/80"
+                ? "absolute inset-0 bg-gradient-to-r from-[#14532d]/95 via-[#14532d]/85 to-[#166534]/75"
                 : "absolute inset-0 bg-gradient-to-r from-[#1a365d]/95 via-[#1a365d]/80 to-[#2c7a7b]/70"
             }
           />
@@ -295,17 +295,6 @@ export default function HomesOnSalePage() {
         </div>
       </section>
 
-      {/* Terms */}
-      <section className="bg-gray-100 py-12">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <FadeIn>
-            <div className="space-y-6">
-              <SaleDisclaimer variant="full" />
-              <PricingDisclaimer variant="full" />
-            </div>
-          </FadeIn>
-        </div>
-      </section>
 
       {/* The offer's own questions, with FAQPage markup from FAQSection. */}
       {faqs.length > 0 && <FAQSection title="Sale Questions" faqs={faqs} />}
@@ -323,6 +312,23 @@ export default function HomesOnSalePage() {
             </p>
             <SalesAlertForm />
           </FadeIn>
+        </div>
+      </section>
+
+      {/* Full terms, at the bottom and collapsed (Kyle, 2026-12-03), so they do
+          not crowd the page. The short qualifier stays beside the offer in the
+          hero; everything here is still in the page for readers and crawlers. */}
+      <section className="bg-gray-100 py-8" aria-label="Sale terms">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <details className="rounded-xl border border-gray-200 bg-white">
+            <summary className="cursor-pointer select-none px-5 py-4 text-base font-bold text-gray-900">
+              Sale terms, conditions and pricing details
+            </summary>
+            <div className="space-y-6 border-t border-gray-200 p-5">
+              <SaleDisclaimer variant="full" />
+              <PricingDisclaimer variant="full" />
+            </div>
+          </details>
         </div>
       </section>
     </div>
