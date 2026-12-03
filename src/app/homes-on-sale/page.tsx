@@ -14,6 +14,7 @@ import { SaleHomesGrid } from "./SaleHomesGrid";
 import { AllSaleHomesTable } from "./AllSaleHomesTable";
 import { saleHomes, saleListings } from "@/lib/sale-homes";
 import { getSaleStatus, saleAmount, saleDeadlineLabel, saleScope, SALE_SUBJECT_TO } from "@/lib/sale";
+import { HolidayLights } from "@/components/HolidaySale";
 import { SHOW_SALE_PRICES } from "@/lib/price-visibility";
 
 // ============================================
@@ -65,6 +66,7 @@ export default function HomesOnSalePage() {
 
   return (
     <div className="min-h-screen bg-white">      {/* Hero */}
+      {sale.theme === "christmas" && <HolidayLights />}
       <section className="relative w-full min-h-[400px] md:min-h-[450px] flex items-center">
         <div className="absolute inset-0">
           <Image
@@ -76,7 +78,13 @@ export default function HomesOnSalePage() {
             className="object-cover"
             sizes="100vw"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#1a365d]/95 via-[#1a365d]/80 to-[#2c7a7b]/70" />
+          <div
+            className={
+              sale.theme === "christmas"
+                ? "absolute inset-0 bg-gradient-to-r from-[#7f1d1d]/95 via-[#7f1d1d]/85 to-[#14532d]/80"
+                : "absolute inset-0 bg-gradient-to-r from-[#1a365d]/95 via-[#1a365d]/80 to-[#2c7a7b]/70"
+            }
+          />
         </div>
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
@@ -85,7 +93,7 @@ export default function HomesOnSalePage() {
               {sale.active ? (
                 <>
                   <div className="inline-flex items-center gap-2 bg-yellow-400 text-[#1a365d] px-4 py-1.5 rounded-full font-bold text-sm mb-4">
-                    <span>SALES EVENT</span>
+                    <span>{sale.theme === "christmas" ? "MERRY CHRISTMAS" : "SALES EVENT"}</span>
                   </div>
 
                   <p className="text-lg md:text-xl text-white font-semibold mb-1">{sale.name}</p>

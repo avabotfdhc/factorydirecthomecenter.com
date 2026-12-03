@@ -32,25 +32,50 @@ export function AnnouncementBar() {
   // flashing an expired offer and retracting it.
   if (isDismissed || !sale.active) return null;
 
+  // A themed phase (src/lib/sale.ts) gets a taller, louder bar in its own colours.
+  const christmas = sale.theme === "christmas";
+
   return (
-    <aside aria-label="Current promotion" className="bg-gradient-to-r from-[#1a365d] via-[#2c7a7b] to-[#1a365d] text-white relative overflow-hidden">
+    <aside
+      aria-label="Current promotion"
+      className={`${christmas ? "bg-gradient-to-r from-[#7f1d1d] via-[#b91c1c] to-[#7f1d1d]" : "bg-gradient-to-r from-[#1a365d] via-[#2c7a7b] to-[#1a365d]"} text-white relative overflow-hidden`}
+      // The header is fixed over the top of the page (h-16 plus its 1px border
+      // and the notch inset). Without this offset the bar rendered underneath
+      // it: measured 2026-12-02, the bar sat at y 0 to 52 behind a 65px header,
+      // so no visitor on a desktop ever saw it.
+      style={{ marginTop: "calc(4rem + 1px + env(safe-area-inset-top, 0px))" }}
+    >
       {/* Animated background effect */}
       <div className="absolute inset-0 opacity-20">
         <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmZmZmYiIGZpbGwtb3BhY2l0eT0iMC4xIj48cGF0aCBkPSJNMzYgMzRoLTJ2LTRoMnY0em0wLTZ2LTRoLTJ2NGgyem0tNiA2aC00djJoNHYtMnptMC02di00aC00djRoNHptLTYgNmgtNHYyaDR2LTJ6bTAtNnYtNGgtNHY0aDR6Ii8+PC9nPjwvZz48L3N2Zz4=')]" />
       </div>
       
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-center py-2.5">
+        <div className={`flex items-center justify-center ${christmas ? "py-3.5 pr-8" : "py-2.5"}`}>
           <Link 
             href="/homes-on-sale" 
-            className="flex items-center gap-2 text-sm font-medium hover:underline transition-all"
+            className={`flex items-center gap-2 ${christmas ? "text-sm sm:text-base font-semibold" : "text-sm font-medium"} hover:underline transition-all`}
           >
-            <span className="animate-pulse" aria-hidden="true">🎉</span>
+            <span className={christmas ? "" : "animate-pulse"} aria-hidden="true">{christmas ? "🎄" : "🎉"}</span>
             <span className="hidden sm:inline">
-              <strong>Save {saleAmount(sale)} off</strong> {saleScope(sale)}!
+              {christmas ? (
+                <>
+                  <strong>{sale.name}:</strong> {saleAmount(sale)} off retail on {saleScope(sale)}
+                </>
+              ) : (
+                <>
+                  <strong>Save {saleAmount(sale)} off</strong> {saleScope(sale)}!
+                </>
+              )}
             </span>
             <span className="sm:hidden">
-              <strong>{sale.allHomes ? "" : "Up to "}{sale.discountPercent}% off</strong> Champion homes!
+              {christmas ? (
+                <strong>{saleAmount(sale)} off retail</strong>
+              ) : (
+                <>
+                  <strong>{sale.allHomes ? "" : "Up to "}{sale.discountPercent}% off</strong> Champion homes!
+                </>
+              )}
             </span>
             <span className="text-yellow-300 font-semibold whitespace-nowrap">
               {saleDeadlineLabel(sale)}
@@ -65,7 +90,7 @@ export function AnnouncementBar() {
           
           <button
             onClick={() => setIsDismissed(true)}
-            className="absolute right-4 p-1 text-white/60 hover:text-white transition-colors"
+            className="absolute right-4 p-1 text-white/80 hover:text-white transition-colors"
             aria-label="Dismiss announcement"
           >
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">

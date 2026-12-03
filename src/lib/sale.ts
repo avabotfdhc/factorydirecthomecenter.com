@@ -34,6 +34,11 @@ export interface SalePhase {
    * about which homes the offer covers.
    */
   allHomes?: boolean;
+  /**
+   * A seasonal look for the announcement bar, the homepage band and the sale
+   * page while this phase runs. Omitted = the standard look.
+   */
+  theme?: "christmas";
 }
 
 // ── The campaign calendar ───────────────────────────────────────────────────
@@ -122,6 +127,7 @@ export const SALE_PHASES: SalePhase[] = [
     startDate: "2026-12-01",
     endDate: "2026-12-31",
     allHomes: true,
+    theme: "christmas",
   },
 ];
 
@@ -177,6 +183,8 @@ export interface SaleStatus {
   productionMonth: string;
   /** True when the discount covers every new floor plan at the full rate. */
   allHomes: boolean;
+  /** The running phase's seasonal look, or null (always null when inactive). */
+  theme: "christmas" | null;
   /** "September 15, 2026" — the running phase's last day (or the last one that ran). */
   endDateLabel: string;
   /** Days remaining in the running phase, counting today. 0 when inactive. */
@@ -230,6 +238,7 @@ export function saleStatusForDay(today: string): SaleStatus {
       discountPercent: 0,
       productionMonth: "",
       allHomes: false,
+      theme: null,
       endDateLabel: "",
       daysLeft: 0,
       endingSoon: false,
@@ -258,6 +267,7 @@ export function saleStatusForDay(today: string): SaleStatus {
     discountPercent: reference.discountPercent,
     productionMonth: reference.productionMonth ?? "",
     allHomes: Boolean(reference.allHomes),
+    theme: phase?.theme ?? null,
     endDateLabel: formatSaleDate(phase ? runEnd.endDate : reference.endDate),
     daysLeft,
     endingSoon: Boolean(phase) && daysLeft <= 3,

@@ -78,7 +78,12 @@ test("December 2026 runs the Home for the Holidays event at 25% through Dec 31",
     assert.equal(s.allHomes, true);
     assert.equal(s.productionMonth, "");
     assert.equal(s.endDateLabel, "December 31, 2026");
+    // Christmas look on the bar, the homepage band and the sale page (Kyle, 2026-12-02).
+    assert.equal(s.theme, "christmas");
   }
+  // The look belongs to the phase: no theme before it or once it has ended.
+  assert.equal(saleStatusForDay("2026-11-30").theme, null);
+  assert.equal(saleStatusForDay("2027-01-01").theme, null);
   const terms = saleTerms(saleStatusForDay("2026-12-10")).join(" ");
   assert.match(terms, /deposit received by December 31, 2026\. Production/);
   assert.doesNotMatch(terms, /authorized for production/);
@@ -116,6 +121,7 @@ test("public sale copy carries no MSRP, limited-time or last-chance wording", ()
     "src/components/SaleDisclaimer.tsx",
     "src/components/ExitIntentPopup.tsx",
     "src/components/AnnouncementBar.tsx",
+    "src/components/HolidaySale.tsx",
     "src/components/AvaChatWidget.tsx",
     "src/components/Pricing.tsx",
     "src/app/homes-on-sale/page.tsx",

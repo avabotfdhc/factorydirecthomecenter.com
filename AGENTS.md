@@ -2611,3 +2611,27 @@ miss out", "days left" and "ends today/tomorrow". Not touched: `src/lib/blog.ts`
 published), the admin campaigns page, and `docs/`. Whether the wording is
 sufficient under 16 CFR 233 and Indiana's Deceptive Consumer Sales Act is for
 Kyle's attorney, not for this file.
+
+# A sale phase can carry a seasonal theme, and the announcement bar was hidden (2026-12-02)
+
+Kyle asked for the December campaign to be Christmas themed on the site and
+more prominent. `SalePhase.theme` (`"christmas"` on the December row) drives
+three things, all of which stop when the phase ends:
+
+- `HolidaySaleBand` (`src/components/HolidaySale.tsx`) above the homepage hero,
+  replacing the small sale badge: the offer, its scope and dates, a link to
+  `/homes-on-sale`, a call button and the subject-to line.
+- `HolidayLights`, a decorative strip, on the band and above the sale page
+  hero, whose overlay turns red and green.
+- A taller red `AnnouncementBar` that names the event.
+
+No animation and no image request. `tests/sale.test.ts` pins the theme to the
+phase and scans the new file for the banned wording.
+
+**Found on the way: the announcement bar rendered underneath the fixed
+header.** Measured in Chromium at 1280px: the bar sat at y 0 to 52 behind a
+65px header, so desktop visitors never saw it and phones saw a sliver. It now
+has a top margin equal to the header's height. That moves page content down by
+the header's height while a sale runs, which is what the bar was always meant
+to do. Checked by screenshot on `/` and `/homes-on-sale` at 1280px and on `/`
+at 390px.
