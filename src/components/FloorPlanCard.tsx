@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { CatalogueImage } from "@/components/CatalogueImage";
 import { shortImageSrc } from "@/lib/image-src";
+import { describeImageFile, isDrawingImage } from "@/lib/image-alt";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import type { ApiFloorPlan } from "@/lib/api-content";
@@ -34,9 +35,9 @@ export function FloorPlanCard({ plan: p, bedsLabel, bedsFlex, compareSlot }: Pro
   const [quoteOpen, setQuoteOpen] = useState(false);
   const showingPlan = hasDrawing && view === "plan";
   const src = showingPlan ? p.floorPlanImage : p.image;
-  // A plan with no photo carries its rendered sales sheet as its only image;
-  // show a sheet whole (contain) rather than cover-cropping it like a photo.
-  const isSheet = showingPlan || (Boolean(p.floorPlanImage) && p.image === p.floorPlanImage);
+  // A drawing or sales sheet is shown whole (contain); only an image named for
+  // a room or the exterior is cropped to fill the card (src/lib/image-alt.ts).
+  const isSheet = showingPlan || isDrawingImage(p.image);
   const hidePrice = /call for pricing/i.test(p.priceFrom || p.price || "") || !(p.priceFrom || p.price);
 
   return (
@@ -49,7 +50,9 @@ export function FloorPlanCard({ plan: p, bedsLabel, bedsFlex, compareSlot }: Pro
               alt={
                 showingPlan
                   ? `${p.name} floor plan drawing — ${bedsLabel} bed ${p.baths} bath`
-                  : `${p.name} — ${bedsLabel} bed ${p.baths} bath manufactured home floor plan`
+                  : isSheet
+                    ? `${p.name} — ${bedsLabel} bed ${p.baths} bath manufactured home floor plan`
+                    : `${p.name} ${(p.homeType || "manufactured home").toLowerCase()}, ${describeImageFile(p.image) || "photo"} — ${bedsLabel} bed ${p.baths} bath`
               }
               className={isSheet ? "fp-card-img-sheet" : "fp-card-img-cover"}
               sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"

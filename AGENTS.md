@@ -2875,3 +2875,77 @@ need it to come over to the dealertide correctly to keep on file."*
   carriers not liable, mobile opt-in data never shared for third-party
   marketing, 10-business-day opt-out, five-year consent records). Those
   promises are operational: DealerTide/Twilio must honor them. Not legal advice.
+
+
+# Floor-plan photos follow the home, and a drawing is never mistaken for a photo (Kyle, 2026-12-03)
+
+Kyle: *"find all of the photos back to all of the floor plans you can find
+photos for. Make sure you add all the seo aio and proper photo data for seo."*
+On 2026-12-03, 85 of the 216 cards on `/floor-plans` opened on a floor-plan
+drawing. Two causes, one in the data and one in the code.
+
+**Data: the photo shoots stayed behind on the retired Paramount rows.**
+Retiring Paramount (2026-09-26, above) 301'd every Paramount URL to the Aspire
+page for the same model, but Champion's Box photo sets and the DealerTide photos
+were attached to the Paramount rows, which are now unpublished. Westbrook
+(1676H32107) had 98 photos on a page nobody can reach and 14 on the one buyers
+land on. `supabase/migrations/20261203_restore_floor_plan_photos.sql` copies
+them (678 rows, nothing uploaded: every path is already in the bucket) and sets
+30 card images from a drawing to the home's own exterior photo. It is generated,
+not hand-written; the rules it follows are the rules for any future copy:
+
+- **Match by the model in the photo's filename**, falling back to its storage
+  folder only when the filename has no model. DealerTide filed
+  `112-aspire-2860h32047-kitchen-staged.jpg` under the 2864 Woodward's folder,
+  and a Paramount 2860 row carried the 2856 shoot; neither moves to another
+  length. The HUD/modular twin (2856H32392 ↔ 2856M32392) is the same home and
+  shares.
+- **Skip near-duplicates** by normalised filename (the same shot is often in
+  the bucket twice, once under Box's name and once under DealerTide's).
+- **Order the new rows** exterior, aerial/rear, kitchen, living, dining,
+  primary bedroom, primary bath, bedrooms, baths, utility, the rest; appended
+  after the plan's existing rows so the drawing pick (`drawingFrom`) is
+  unchanged.
+- **A banner changes only** when the current one is a drawing, a sheet or a
+  legacy image named by model number alone, and every `update` is guarded by
+  the old value, so an `/admin` edit made since wins. `_LR` renderings are not
+  used as banners (`describeImageFile` deliberately leaves `_LR` unnamed).
+- **Run `npm run image-audit` after applying it**, as for any catalogue imagery.
+
+**Code: the drawing detector matched the bucket's name.** `pickDrawing()`
+tested the whole URL against `/floor-?plan/`, and the storage bucket is called
+`floor-plans`, so every stored image was "a drawing". The card decided
+photo-vs-sheet by comparing its image with that drawing, so stored photos were
+shrunk into a sheet frame, while model-numbered drawings in the repo
+(`/images/paramount/1668h22259.webp` — all twelve checked are drawings) were
+cropped like photos. Now:
+
+- `pickDrawing()` tests only the part after the bucket, and also knows sales
+  sheets (`-SALES`, `/previews/`).
+- `isDrawingImage()` (`src/lib/image-alt.ts`) decides how an image is drawn: a
+  file named for a room or the exterior is a photo (cropped to fill); a sheet,
+  a drawing or a bare model number is shown whole. The card, the plan hero and
+  the plan gallery all use it.
+- The plan gallery puts photos before drawings, renders 12 tiles and a
+  "Show all N images" button (the lightbox still pages through every image),
+  and is headed "<home> photos & floor plan" when it has photos.
+- Alt text and the hero's structured data carry the footprint
+  ("Westbrook 16×76 single wide home — kitchen (photo 3 of 40)").
+  `primaryImageOfPage` is an `ImageObject` with that caption,
+  `representativeOfPage`, and `creditText`/`creator` naming Champion Home
+  Builders (credit, not a licence claim). `Product.image` is capped at 20.
+- The image sitemap lists every photo of a home (up to 60), from
+  `getSupabasePlanImages()`, which reuses the catalogue list read; before, the
+  list carried no gallery and each home was listed with its card image only.
+
+**Still drawing-only on 2026-12-03** (Champion's photo library has no photo of
+the model): most 14' and 16' Aspire singles, Casper, Jackson, Pierre, Henderson,
+Madison, Monroe, Bayfield, Sheridan, Sundance, Ventura, Thornton, Shelby,
+Warren, Appleton, Georgetown, Baldwin, Broomfield, Berkley, the Prime reverse
+aisles and several Prime singles. Some of these families have photos of a
+sister length (the Lincoln 28×52 for the 28×48 and 28×56); using one as the
+card needs a "shown: the 28×52" label and Kyle's say-so, so it is not done.
+
+`tests/floor-plan-photos.test.ts` pins the bucket-name case, the photo/drawing
+split, the footprint in alt text, and the migration's rules (only stored
+photos, filename model = plan model, guarded banner updates).
