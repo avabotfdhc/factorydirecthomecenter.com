@@ -38,7 +38,7 @@ export function AnnouncementBar() {
   return (
     <aside
       aria-label="Current promotion"
-      className={`${christmas ? "bg-gradient-to-r from-[#7f1d1d] via-[#b91c1c] to-[#7f1d1d]" : "bg-gradient-to-r from-[#1a365d] via-[#2c7a7b] to-[#1a365d]"} text-white relative overflow-hidden`}
+      className={`${christmas ? "bg-gradient-to-r from-[#14532d] via-[#166534] to-[#14532d]" : "bg-gradient-to-r from-[#1a365d] via-[#2c7a7b] to-[#1a365d]"} text-white relative overflow-hidden`}
       // The header is fixed over the top of the page (h-16 plus its 1px border
       // and the notch inset). Without this offset the bar rendered underneath
       // it: measured 2026-12-02, the bar sat at y 0 to 52 behind a 65px header,
