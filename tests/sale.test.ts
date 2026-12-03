@@ -1,6 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { saleAmount, saleScope, saleStatusForDay, saleTerms } from "../src/lib/sale";
+import { readFileSync } from "node:fs";
+import { saleAmount, saleDeadlineLabel, saleScope, saleStatusForDay, saleTerms } from "../src/lib/sale";
+import { saleSection } from "../src/lib/ava-knowledge";
 
 // October 2026 (Kyle): 20% off MSRP base price on every new Champion home
 // as advertised Oct 1–3, raised to 25% from Oct 4 (2026-10-04). Signed and
@@ -43,13 +45,12 @@ test("November 2026 continues at 25% off every home through Nov 30, then ends", 
   const terms = saleTerms(saleStatusForDay("2026-11-10")).join(" ");
   assert.match(terms, /deposit received by November 30, 2026/);
   assert.match(terms, /authorized for production in November 2026/);
-  assert.equal(saleStatusForDay("2026-12-01").active, false);
 });
 
 test("an every-home offer is not worded as 'up to' or 'select'", () => {
   const oct = saleStatusForDay("2026-10-10");
   assert.equal(saleAmount(oct), "25%");
-  assert.equal(saleScope(oct), "every new Champion floor plan");
+  assert.equal(saleScope(oct), "every Champion floor plan we carry");
   const sep = saleStatusForDay("2026-09-20");
   assert.equal(saleAmount(sep), "up to 25%");
   assert.equal(saleScope(sep), "select new Champion floor plans");
@@ -57,10 +58,82 @@ test("an every-home offer is not worded as 'up to' or 'select'", () => {
 
 test("the terms carry the deadline, production month and the no-financing line", () => {
   const terms = saleTerms(saleStatusForDay("2026-10-10")).join(" ");
-  assert.match(terms, /25% off the MSRP base price on every new Champion/);
+  assert.match(terms, /25% off the retail base price on every Champion Home Builders/);
   assert.match(terms, /deposit received by October 31, 2026/);
   assert.match(terms, /authorized for production in October 2026/);
   assert.match(terms, /does not provide, arrange or broker financing/);
   assert.match(terms, /signed purchase agreement governs/);
   assert.doesNotMatch(terms, /credit approval/i);
+});
+
+// December 2026 (Kyle, 2026-12-02): "Home for the Holidays Sales Event", 25%
+// off the retail base price of every Champion floor plan we carry. A signed
+// order and deposit lock it in; he named no production-month condition.
+test("December 2026 runs the Home for the Holidays event at 25% through Dec 31", () => {
+  for (const day of ["2026-12-01", "2026-12-15", "2026-12-31"]) {
+    const s = saleStatusForDay(day);
+    assert.equal(s.active, true, day);
+    assert.equal(s.name, "Home for the Holidays Sales Event");
+    assert.equal(s.discountPercent, 25, day);
+    assert.equal(s.allHomes, true);
+    assert.equal(s.productionMonth, "");
+    assert.equal(s.endDateLabel, "December 31, 2026");
+  }
+  const terms = saleTerms(saleStatusForDay("2026-12-10")).join(" ");
+  assert.match(terms, /deposit received by December 31, 2026\. Production/);
+  assert.doesNotMatch(terms, /authorized for production/);
+  assert.equal(saleStatusForDay("2027-01-01").active, false);
+});
+
+// Kyle, 2026-12-02: Champion does not set a suggested retail price, so the
+// reference figure is our own retail price and must be named that way; the
+// offer covers every Champion Home Builders floor plan we carry and is
+// subject to change and availability; and because the same discount may run
+// again next month, nothing may read as a last chance.
+test("the offer is worded as retail, never MSRP, and carries the subject-to line", () => {
+  for (const day of ["2026-10-10", "2026-12-10"]) {
+    const status = saleStatusForDay(day);
+    const terms = saleTerms(status).join(" ");
+    assert.doesNotMatch(terms, /MSRP|Manufacturer's Suggested/i, day);
+    assert.match(terms, /own list price for the base home/);
+    assert.match(terms, /set by the dealership, not by the manufacturer/);
+    assert.match(terms, /every Champion Home Builders manufactured and modular floor plan we carry/);
+    assert.match(terms, /subject to change and subject to availability/);
+    const ava = saleSection(status);
+    assert.doesNotMatch(ava.replace(/Never say "MSRP" or "manufacturer's suggested retail price"\./, ""), /MSRP|suggested retail/i, day);
+    assert.doesNotMatch(ava, /days? left|ending soon —|Ends /);
+  }
+});
+
+test("the deadline label states the dates and never counts down", () => {
+  assert.equal(saleDeadlineLabel(saleStatusForDay("2026-12-10")), "Through December 31, 2026");
+  assert.equal(saleDeadlineLabel(saleStatusForDay("2026-12-31")), "Through December 31, 2026");
+  assert.equal(saleDeadlineLabel(saleStatusForDay("2027-01-05")), "Ended December 31, 2026");
+});
+
+test("public sale copy carries no MSRP, limited-time or last-chance wording", () => {
+  const files = [
+    "src/components/SaleDisclaimer.tsx",
+    "src/components/ExitIntentPopup.tsx",
+    "src/components/AnnouncementBar.tsx",
+    "src/components/AvaChatWidget.tsx",
+    "src/components/Pricing.tsx",
+    "src/app/homes-on-sale/page.tsx",
+    "src/app/homes-on-sale/AllSaleHomesTable.tsx",
+    "src/app/homes-on-sale/SaleHomesGrid.tsx",
+    "src/app/homes-on-sale/clearance/page.tsx",
+    "src/app/homes-on-sale/details/[slug]/page.tsx",
+    "src/app/terms/page.tsx",
+    "src/app/page.tsx",
+  ];
+  for (const file of files) {
+    const text = readFileSync(file, "utf8")
+      .split("\n")
+      .filter((line) => !/^\s*(\/\/|\*|\/\*|\{\/\*)/.test(line))
+      .join("\n");
+    // Case-sensitive: `msrp` is still the field name in the price data.
+    assert.doesNotMatch(text, /\bMSRP\b/, file);
+    assert.doesNotMatch(text, /suggested retail/i, file);
+    assert.doesNotMatch(text, /limited[- ]time|last chance|don.t miss out|days left|ends (today|tomorrow)/i, file);
+  }
 });

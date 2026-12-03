@@ -80,9 +80,10 @@ export default function TermsPage() {
             with any other offer, discount, rebate, or prior sale, and all homes are subject to prior sale.
           </p>
           <p className="text-[var(--color-gray)] mb-8 leading-relaxed">
-            <strong className="text-[var(--color-charcoal)]">MSRP and savings.</strong> MSRP means the
-            manufacturer&rsquo;s suggested retail price and is a reference figure; it is not necessarily a price at which
-            homes have been sold. Any advertised savings are calculated against MSRP. Financing, where mentioned, is
+            <strong className="text-[var(--color-charcoal)]">Retail price and savings.</strong> Retail price means Factory Direct
+            Homes Center&rsquo;s own list price for the base home, set by the dealership and not by the manufacturer. It
+            is a reference figure and is not necessarily a price at which homes have been sold. Any advertised savings
+            are calculated against that retail price, and every offer is subject to change and subject to availability. Financing, where mentioned, is
             subject to credit approval by a third-party lender; we do not guarantee approval, rates, or terms. Pricing
             applies only within our normal Indiana, Ohio, and Michigan market area.
           </p>

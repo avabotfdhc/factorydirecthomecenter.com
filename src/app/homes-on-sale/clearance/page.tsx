@@ -22,7 +22,7 @@ export const metadata = genMeta({
   title: HAS_HOMES ? "Overstock & Clearance Homes" : "Clearance Homes",
   description: HAS_HOMES
     ? "Overstock Champion homes at Factory Direct Homes Center in Auburn, IN: on the line at the plant with options included and no build wait, delivered in Indiana, Ohio and Michigan."
-    : "Shop clearance manufactured homes at Factory Direct Homes Center. Last chance pricing on select inventory. Single wide, double wide, and modular homes.",
+    : "Shop clearance manufactured homes at Factory Direct Homes Center. Homes available for quick delivery are listed here when we have them. Subject to availability.",
   url: "/homes-on-sale/clearance",
   // With no home listed the page says "No Clearance Inventory at This Time",
   // so it stays out of the index. It is indexable only while
@@ -194,7 +194,7 @@ export default function ClearancePage() {
             <p className="text-xl text-gray-300 max-w-2xl mx-auto">
               {HAS_HOMES
                 ? "Homes already on the line at the plant with their options included. No build wait."
-                : "Last chance pricing on select homes. Once they’re gone, they’re gone!"}
+                : "Homes available for quick delivery are listed here when we have them."}
             </p>
           </FadeIn>
         </div>

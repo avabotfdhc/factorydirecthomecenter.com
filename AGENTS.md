@@ -2580,3 +2580,34 @@ location (none stated one), each linked to the listing's reviews page.
 - **Adding a review:** copy it from the listing exactly, keep every review the
   listing shows (a dropped low review makes the stated aggregate a lie), and
   rerun `npm test`. The test also refuses the three placeholder names.
+
+# "Retail", not "MSRP", and no last-chance wording (Kyle, 2026-12-02)
+
+Kyle: Champion does not set or mandate a suggested retail price, so the site
+must not call our reference figure "MSRP" or "Manufacturer's Suggested Retail
+Price". It is **our own retail (list) price**, set by the dealership, and
+`RETAIL_PRICE_DEFINITION` in `src/lib/sale.ts` is the one wording (sale terms,
+`/terms`, the pricing disclaimer and Ava all say the same thing). The `msrp`
+field name in the price data is unchanged; only what a visitor reads changed.
+
+Same day, because the same 25% may run again in January:
+
+- **No limited-time, last-chance, countdown or "ends today" wording.**
+  `saleDeadlineLabel()` now reads "Through December 31, 2026" and never counts
+  down; "LIMITED TIME OFFER", "Don't Miss Out", "only N days left" and the
+  clearance page's "Last chance pricing" are gone. Ava is told the same.
+- **Every offer carries `SALE_SUBJECT_TO`** ("subject to change and subject to
+  availability") and covers "every Champion Home Builders floor plan we carry".
+- The strike-through on the retail figure was removed (was/now styling says
+  homes normally sell at the higher number).
+- December's phase ("Home for the Holidays Sales Event", 25%, Dec 1 to 31) has
+  **no production-month condition**: Kyle said a signed order and deposit lock
+  the savings in. `productionMonth` is optional on a phase for that reason.
+
+`tests/sale.test.ts` holds all of it, including a source scan of the public
+sale files for "MSRP" (case-sensitive), "limited time", "last chance", "don't
+miss out", "days left" and "ends today/tomorrow". Not touched: `src/lib/blog.ts`
+(not served; its two MSRP posts would need rewriting before they are ever
+published), the admin campaigns page, and `docs/`. Whether the wording is
+sufficient under 16 CFR 233 and Indiana's Deceptive Consumer Sales Act is for
+Kyle's attorney, not for this file.

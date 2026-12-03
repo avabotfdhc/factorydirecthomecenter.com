@@ -13,7 +13,7 @@ import { SalesAlertForm } from "@/components/SalesAlertForm";
 import { SaleHomesGrid } from "./SaleHomesGrid";
 import { AllSaleHomesTable } from "./AllSaleHomesTable";
 import { saleHomes, saleListings } from "@/lib/sale-homes";
-import { getSaleStatus, saleAmount, saleDeadlineLabel, saleScope } from "@/lib/sale";
+import { getSaleStatus, saleAmount, saleDeadlineLabel, saleScope, SALE_SUBJECT_TO } from "@/lib/sale";
 import { SHOW_SALE_PRICES } from "@/lib/price-visibility";
 
 // ============================================
@@ -45,7 +45,7 @@ export function generateMetadata() {
       ? `${sale.name}: ${sale.allHomes ? "" : "Up to "}${sale.discountPercent}% Off`
       : "Champion Floor Plans on Sale",
     description: sale.active
-      ? `${sale.name}: save ${saleAmount(sale)} off MSRP base price on ${saleScope(sale)}. Single wide, double wide, and modular homes on sale through ${sale.endDateLabel} from Factory Direct Homes Center in Auburn, Indiana.`
+      ? `${sale.name}: save ${saleAmount(sale)} off retail base price on ${saleScope(sale)}, through ${sale.endDateLabel}. Factory Direct Homes Center, Auburn, Indiana. Subject to change and availability.`
       : "Featured Champion manufactured and modular homes at factory-direct pricing from Factory Direct Homes Center in Auburn, Indiana. Call for the discounts running right now.",
     keywords: [
       "manufactured homes sale",
@@ -85,9 +85,7 @@ export default function HomesOnSalePage() {
               {sale.active ? (
                 <>
                   <div className="inline-flex items-center gap-2 bg-yellow-400 text-[#1a365d] px-4 py-1.5 rounded-full font-bold text-sm mb-4">
-                    <span aria-hidden="true">🔥</span>
-                    <span>LIMITED TIME OFFER</span>
-                    <span aria-hidden="true">🔥</span>
+                    <span>SALES EVENT</span>
                   </div>
 
                   <p className="text-lg md:text-xl text-white font-semibold mb-1">{sale.name}</p>
@@ -99,17 +97,16 @@ export default function HomesOnSalePage() {
                       {saleAmount(sale).toUpperCase()} OFF
                     </span>
                     <span className="block text-xl md:text-2xl text-white/90 font-semibold">
-                      {sale.allHomes ? "Every New Champion Floor Plan" : "Select New Champion Floor Plans"}
+                      {sale.allHomes ? "Every Champion Floor Plan We Carry" : "Select New Champion Floor Plans"}
                       <span className="sr-only"> in Auburn, Indiana</span>
                     </span>
                   </h1>
                   <p className="text-base text-white/80 max-w-xl mx-auto mb-3">
-                    Save thousands on your new Champion manufactured home. Factory-direct pricing
-                    just got better.
+                    {saleAmount(sale)} off the retail base price of your new Champion home.{" "}
+                    {SALE_SUBJECT_TO}
                   </p>
                   <p className="text-yellow-300 font-bold mb-2 text-sm md:text-base">
-                    ⏰ {saleDeadlineLabel(sale)}
-                    {sale.endingSoon && sale.daysLeft > 2 ? ` — only ${sale.daysLeft} days left` : ""}
+                    {saleDeadlineLabel(sale)}
                   </p>
                   {/* A stepped campaign should say what comes next, so the first
                       tier ending doesn't read as the whole event ending. */}
@@ -202,8 +199,8 @@ export default function HomesOnSalePage() {
                 {!sale.active
                   ? `A shortlist of ${saleHomes.length} — twenty from Aspire and ten from Prime. All ${saleListings.length} floor plans are available to order at factory-direct pricing; the full list is below.`
                   : SHOW_SALE_PRICES
-                    ? `The ${saleHomes.length} homes we publish a price on — twenty from Aspire and ten from Prime, half single-section and half multi-section in each, picked to span both ranges. All ${saleListings.length} of our floor plans are on sale at the same ${sale.discountPercent}% off MSRP; call for a price on any of the others.`
-                    : `A shortlist of ${saleHomes.length} — twenty from Aspire and ten from Prime, half single-section and half multi-section in each, picked to span both ranges. All ${saleListings.length} of our floor plans are on sale at the same ${sale.discountPercent}% off MSRP; call for the price on any of them.`}
+                    ? `The ${saleHomes.length} homes we publish a price on — twenty from Aspire and ten from Prime, half single-section and half multi-section in each, picked to span both ranges. All ${saleListings.length} of our floor plans are on sale at the same ${sale.discountPercent}% off retail; call for a price on any of the others.`
+                    : `A shortlist of ${saleHomes.length} — twenty from Aspire and ten from Prime, half single-section and half multi-section in each, picked to span both ranges. All ${saleListings.length} of our floor plans are on sale at the same ${sale.discountPercent}% off retail; call for the price on any of them.`}
               </p>
             </div>
           </FadeIn>
@@ -220,10 +217,10 @@ export default function HomesOnSalePage() {
           </H2>
           <p className="text-lg text-gray-600 max-w-3xl mb-8">
             All {saleListings.length} Champion floor plans we sell
-            {sale.active ? `, every one of them ${sale.discountPercent}% off MSRP` : ""}.{" "}
+            {sale.active ? `, every one of them ${sale.discountPercent}% off retail` : ""}.{" "}
             {SHOW_SALE_PRICES ? (
               <>
-                The {saleHomes.length} featured homes above show MSRP, sale price and savings —
+                The {saleHomes.length} featured homes above show retail price, sale price and savings —
                 every one straight from our master price sheet. Call{" "}
               </>
             ) : (
@@ -232,7 +229,7 @@ export default function HomesOnSalePage() {
             <a href="tel:+12603081457" className="text-[#2c7a7b] font-semibold hover:underline">
               (260) 308-1457
             </a>{" "}
-            for a price on any plan and we&rsquo;ll quote it in writing: MSRP, the sale price and
+            for a price on any plan and we&rsquo;ll quote it in writing: retail price, the sale price and
             what you save.
           </p>
           <AllSaleHomesTable
@@ -287,7 +284,7 @@ export default function HomesOnSalePage() {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <FadeIn>
             <h2 className="text-3xl font-bold text-white mb-4">
-              {sale.active ? "Don’t Miss Out on These Savings" : "Be First to Hear About the Next Sale"}
+              {sale.active ? "Get Our Sales Alerts" : "Be First to Hear About the Next Sale"}
             </h2>
             <p className="text-white/80 mb-8 max-w-2xl mx-auto">
               Sign up for our Sales Alert and we&rsquo;ll email you when new promotions, clearance

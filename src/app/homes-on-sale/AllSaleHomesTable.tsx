@@ -136,7 +136,7 @@ export function AllSaleHomesTable({
       <div className="overflow-x-auto border border-gray-200 rounded-xl bg-white">
         <table className="w-full min-w-[720px] text-sm border-collapse">
           <caption className="sr-only">
-            Every Champion floor plan on sale. Featured homes show MSRP, sale price and
+            Every Champion floor plan on sale. Featured homes show retail price, sale price and
             savings; the rest are quoted by phone.
           </caption>
           <thead className="bg-gray-50 text-left">
@@ -149,7 +149,7 @@ export function AllSaleHomesTable({
               <th scope="col" className="px-4 py-3 font-semibold text-gray-900 text-right">Sq ft</th>
               {anyPriced ? (
                 <>
-                  <th scope="col" className="px-4 py-3 font-semibold text-gray-900 text-right">MSRP</th>
+                  <th scope="col" className="px-4 py-3 font-semibold text-gray-900 text-right">Retail price</th>
                   <th scope="col" className="px-4 py-3 font-semibold text-gray-900 text-right">Sale price</th>
                   <th scope="col" className="px-4 py-3 font-semibold text-gray-900 text-right">You save</th>
                 </>
@@ -210,8 +210,8 @@ export function AllSaleHomesTable({
                 {anyPriced && saleActive && l.featured ? (
                   <>
                     <td className="px-4 py-3 text-right whitespace-nowrap text-gray-500">
-                      <span className="sr-only">MSRP </span>
-                      <s>{formatUsd(l.msrp)}</s>
+                      <span className="sr-only">Retail price </span>
+                      {formatUsd(l.msrp)}
                     </td>
                     <td className="px-4 py-3 text-right font-bold text-[#2c7a7b] whitespace-nowrap">
                       <span className="sr-only">Sale price </span>

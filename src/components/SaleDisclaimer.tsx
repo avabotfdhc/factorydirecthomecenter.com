@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { getSaleStatus, saleAmount, saleScope, saleTerms } from "@/lib/sale";
+import { getSaleStatus, saleAmount, saleProductionClause, saleScope, saleTerms, SALE_SUBJECT_TO } from "@/lib/sale";
 
 interface SaleDisclaimerProps {
   variant?: "compact" | "full" | "inline";
@@ -17,13 +17,14 @@ export function SaleDisclaimer({ variant = "full", className = "" }: SaleDisclai
   // Terms follow whichever campaign phase is running, so a stepped campaign's
   // second tier never inherits the first tier's percentage or production month.
   const sale = getSaleStatus();
-  const { active, endDateLabel, productionMonth } = sale;
-  const headline = `*Save ${saleAmount(sale)} off MSRP base price on ${saleScope(sale)}.`;
+  const { active, endDateLabel } = sale;
+  const production = saleProductionClause(sale);
+  const headline = `*Save ${saleAmount(sale)} off retail base price on ${saleScope(sale)}. ${SALE_SUBJECT_TO}`;
   // Past tense once the offer is over, so an archived page doesn't read as a
   // live offer to a visitor who lands on it later.
   const expiry = active
-    ? `Offer expires ${endDateLabel}`
-    : `Offer expired ${endDateLabel}`;
+    ? `Event runs through ${endDateLabel}`
+    : `Event ended ${endDateLabel}`;
 
   if (variant === "compact") {
     return (
@@ -39,8 +40,8 @@ export function SaleDisclaimer({ variant = "full", className = "" }: SaleDisclai
         </p>
         {isExpanded && (
           <div className="mt-2 text-amber-700 space-y-1 border-t border-amber-200 pt-2">
-            <p>New purchases only. Purchase agreement and deposit required by {endDateLabel}; order must be authorized for production in {productionMonth}. {expiry}.</p>
-            <p>MSRP = Manufacturer&rsquo;s Suggested Retail Price. We do not provide financing; any loan is between you and a lender of your choosing.</p>
+            <p>New purchases only. Purchase agreement and deposit required by {endDateLabel}{production}. {expiry}.</p>
+            <p>Retail price is our own list price for the base home, set by the dealership and not by the manufacturer. We do not provide financing; any loan is between you and a lender of your choosing.</p>
             <p>Not valid with any other specials or discounts and cannot be used in combination with other specials or discounts. The signed purchase agreement governs. See dealer for complete details.</p>
           </div>
         )}
@@ -53,7 +54,7 @@ export function SaleDisclaimer({ variant = "full", className = "" }: SaleDisclai
       <p className={`text-xs text-gray-500 ${className}`}>
         {headline} Excludes options and upgrades, delivery, setup, foundation, site work, skirting, taxes, title and fees.
         Not valid with any other specials or discounts and cannot be used in combination with other specials or discounts. Good on new purchases only;
-        purchase agreement and deposit required by {endDateLabel}, and order must be authorized for production in {productionMonth}. {expiry}.
+        purchase agreement and deposit required by {endDateLabel}{production}. {expiry}.
         We do not provide financing. The signed purchase agreement governs. See dealer for details.
       </p>
     );
@@ -76,7 +77,7 @@ export function SaleDisclaimer({ variant = "full", className = "" }: SaleDisclai
           </p>
         )}
         <p>
-          <strong>*{saleAmount(sale).toUpperCase()} OFF MSRP BASE PRICE DISCLOSURE.</strong> {expiry}.
+          <strong>*{saleAmount(sale).toUpperCase()} OFF RETAIL BASE PRICE DISCLOSURE.</strong> {expiry}.
         </p>
         <ul className="list-disc pl-5 space-y-2">
           {saleTerms(sale).map((t) => (
