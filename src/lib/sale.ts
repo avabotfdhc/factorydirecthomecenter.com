@@ -14,14 +14,18 @@
 export interface SalePhase {
   /** Event name, shown to shoppers. Phases of one event share a name. */
   name: string;
-  /** Headline discount, as a percentage off MSRP base price. */
+  /** Headline discount, as a percentage off our retail base price. */
   discountPercent: number;
   /** First day the phase is honoured (inclusive), as a calendar date. */
   startDate: string;
   /** Last day the phase is honoured (inclusive). */
   endDate: string;
-  /** Month an order must be authorized for production in, e.g. "September 2026". */
-  productionMonth: string;
+  /**
+   * Month an order must be authorized for production in, e.g. "September 2026".
+   * Omitted when the offer has no production-month condition (December 2026:
+   * a signed purchase agreement and deposit are what lock the discount in).
+   */
+  productionMonth?: string;
   /**
    * True when the discount applies to every new Champion floor plan we sell,
    * at exactly `discountPercent`. Omitted (false) means "up to N% off select
@@ -30,6 +34,11 @@ export interface SalePhase {
    * about which homes the offer covers.
    */
   allHomes?: boolean;
+  /**
+   * A seasonal look for the announcement bar, the homepage band and the sale
+   * page while this phase runs. Omitted = the standard look.
+   */
+  theme?: "christmas";
 }
 
 // ── The campaign calendar ───────────────────────────────────────────────────
@@ -105,6 +114,21 @@ export const SALE_PHASES: SalePhase[] = [
     productionMonth: "November 2026",
     allHomes: true,
   },
+  // Kyle, 2026-12-02: December runs as the "Home for the Holidays Sales Event"
+  // at 25% off the retail base price of every Champion floor plan we carry.
+  // A signed order and deposit lock the savings in; he named no
+  // production-month condition, so this row carries none. The same day he
+  // had "MSRP" taken off the site (Champion does not set a suggested price;
+  // retail is our own list price) along with every limited-time and
+  // countdown line, because the same discount may run again in January.
+  {
+    name: "Home for the Holidays Sales Event",
+    discountPercent: 25,
+    startDate: "2026-12-01",
+    endDate: "2026-12-31",
+    allHomes: true,
+    theme: "christmas",
+  },
 ];
 
 // Auburn, Indiana keeps Eastern time, and the offers are written as calendar
@@ -155,10 +179,12 @@ export interface SaleStatus {
   name: string;
   /** Discount to advertise right now. */
   discountPercent: number;
-  /** Production month for the terms. */
+  /** Production month for the terms, or "" when the offer has no such condition. */
   productionMonth: string;
   /** True when the discount covers every new floor plan at the full rate. */
   allHomes: boolean;
+  /** The running phase's seasonal look, or null (always null when inactive). */
+  theme: "christmas" | null;
   /** "September 15, 2026" — the running phase's last day (or the last one that ran). */
   endDateLabel: string;
   /** Days remaining in the running phase, counting today. 0 when inactive. */
@@ -212,6 +238,7 @@ export function saleStatusForDay(today: string): SaleStatus {
       discountPercent: 0,
       productionMonth: "",
       allHomes: false,
+      theme: null,
       endDateLabel: "",
       daysLeft: 0,
       endingSoon: false,
@@ -238,8 +265,9 @@ export function saleStatusForDay(today: string): SaleStatus {
     phase,
     name: reference.name,
     discountPercent: reference.discountPercent,
-    productionMonth: reference.productionMonth,
+    productionMonth: reference.productionMonth ?? "",
     allHomes: Boolean(reference.allHomes),
+    theme: phase?.theme ?? null,
     endDateLabel: formatSaleDate(phase ? runEnd.endDate : reference.endDate),
     daysLeft,
     endingSoon: Boolean(phase) && daysLeft <= 3,
@@ -282,12 +310,33 @@ function endOfSameRateRun(phase: SalePhase): SalePhase {
   }
 }
 
-/** "Ends September 15, 2026" / "Ends tomorrow" / "Ended September 30, 2026". */
+/**
+ * "Through September 15, 2026" / "Ended September 30, 2026".
+ *
+ * States the event's dates and nothing more. It used to count down ("Ends
+ * today", "Ends tomorrow"), which reads as a last chance; the same discount
+ * has followed month after month, so the site no longer implies it will not.
+ */
 export function saleDeadlineLabel(status: SaleStatus = getSaleStatus()): string {
   if (!status.active) return status.endDateLabel ? `Ended ${status.endDateLabel}` : "";
-  if (status.daysLeft === 1) return "Ends today";
-  if (status.daysLeft === 2) return "Ends tomorrow";
-  return `Ends ${status.endDateLabel}`;
+  return `Through ${status.endDateLabel}`;
+}
+
+/** Shown wherever the offer is advertised. Kyle, 2026-12-02. */
+export const SALE_SUBJECT_TO = "Offer subject to change and subject to availability.";
+
+/**
+ * What "retail" means on this site. Champion does not set a suggested retail
+ * price, so the reference figure is our own list price and is named as such.
+ */
+export const RETAIL_PRICE_DEFINITION =
+  "Retail price means Factory Direct Homes Center's own list price for the base home on the date of order. It is set by the dealership, not by the manufacturer, and is a reference figure; it is not necessarily a price at which homes have been sold.";
+
+/** ", and the order must be authorized for production in October 2026" or "". */
+export function saleProductionClause(status: Pick<SaleStatus, "productionMonth">): string {
+  return status.productionMonth
+    ? `, and the order must be authorized for production in ${status.productionMonth}`
+    : "";
 }
 
 /** "20%" for an every-home offer, "up to 25%" for a select-plans one. */
@@ -295,9 +344,9 @@ export function saleAmount(status: Pick<SaleStatus, "allHomes" | "discountPercen
   return status.allHomes ? `${status.discountPercent}%` : `up to ${status.discountPercent}%`;
 }
 
-/** Which homes the offer covers, phrased to follow "off MSRP base price on". */
+/** Which homes the offer covers, phrased to follow "off retail base price on". */
 export function saleScope(status: Pick<SaleStatus, "allHomes">): string {
-  return status.allHomes ? "every new Champion floor plan" : "select new Champion floor plans";
+  return status.allHomes ? "every Champion floor plan we carry" : "select new Champion floor plans";
 }
 
 /**
@@ -310,26 +359,58 @@ export function saleTerms(status: SaleStatus = getSaleStatus()): string[] {
   const pct = `${status.discountPercent}%`;
   const deadline = status.endDateLabel;
   const covers = status.allHomes
-    ? `every new Champion manufactured and modular floor plan ordered through Factory Direct Homes Center`
+    ? `every Champion Home Builders manufactured and modular floor plan we carry, on new homes ordered through Factory Direct Homes Center`
     : `select new Champion manufactured and modular floor plans ordered through Factory Direct Homes Center; the discount varies by plan, up to ${pct}`;
   return [
-    `Offer: ${status.allHomes ? pct : `up to ${pct}`} off the MSRP base price on ${covers}.`,
-    `MSRP means the Manufacturer's Suggested Retail Price set by Champion Home Builders for the base home on the date of order. The discount applies to the MSRP base price of the home only.`,
-    `To qualify, a purchase agreement must be signed and the required deposit received by ${deadline}, and the order must be authorized for production in ${status.productionMonth}. Production and delivery dates are set by the manufacturer and are not guaranteed.`,
+    `Offer: ${status.allHomes ? pct : `up to ${pct}`} off the retail base price on ${covers}.`,
+    `${RETAIL_PRICE_DEFINITION} The discount applies to the retail base price of the home only.`,
+    `To qualify, a purchase agreement must be signed and the required deposit received by ${deadline}${saleProductionClause(status)}. Production and delivery dates are set by the manufacturer and are not guaranteed.`,
     `Excludes factory options and upgrades, freight and delivery, installation and set-up, foundation, site work, skirting, steps, air conditioning, utility connections, permits, taxes, title and other fees.`,
     `New purchases only. Not valid on prior purchases or orders already placed, not combinable with any other special, discount or promotion, has no cash value, and is non-transferable.`,
     `Factory Direct Homes Center does not provide, arrange or broker financing. Any financing is between the buyer and a lender of the buyer's own choosing and is subject to that lender's approval and terms.`,
     `The buyer is responsible for zoning, permits and all site work, foundation and set-up, performed by contractors the buyer hires.`,
     `Prices, specifications, features and availability are set by the manufacturer and may change without notice. Photos and renderings may show optional features not included in the base price. Not responsible for typographical or pictorial errors.`,
-    `Factory Direct Homes Center may modify or end this promotion for orders not yet signed. The signed purchase agreement governs every sale and controls over any advertisement. Void where prohibited. See dealer for complete details.`,
+    `This offer is subject to change and subject to availability. Factory Direct Homes Center may modify or end this promotion for orders not yet signed. The signed purchase agreement governs every sale and controls over any advertisement. Void where prohibited. See dealer for complete details.`,
   ];
 }
 
 /**
  * What a home sells for under a given discount. Sale prices are computed from
- * MSRP rather than stored, so a new campaign can never leave the previous
+ * the retail price (the `msrp` field in the price data) rather than stored, so a new campaign can never leave the previous
  * campaign's prices on the page.
  */
 export function salePriceFor(msrp: number, discountPercent: number): number {
   return Math.round(msrp * (1 - discountPercent / 100));
+}
+
+/**
+ * The buyer's questions about the running offer, answered from the same terms
+ * the sale page prints (2026-12-02). Rendered on /homes-on-sale with FAQPage
+ * markup so a search or answer engine quotes our wording, not a guess. Empty
+ * when no offer is running. No dollar figures, no countdown wording.
+ */
+export function saleFaqs(status: SaleStatus = getSaleStatus()): Array<{ question: string; answer: string }> {
+  if (!status.active) return [];
+  const amount = saleAmount(status);
+  const scope = saleScope(status);
+  return [
+    {
+      question: `What is the ${status.name}?`,
+      answer: `${amount} off the retail base price on ${scope}, on new homes ordered through Factory Direct Homes Center in Auburn, Indiana, through ${status.endDateLabel}. ${SALE_SUBJECT_TO}`,
+    },
+    {
+      question: "How do I get the sale price on a home?",
+      answer: `Choose a floor plan, pick your options and colors, then sign a purchase agreement and place the required deposit by ${status.endDateLabel}${saleProductionClause(status)}. Call us or request a quote on any floor plan and we will write it up line by line.`,
+    },
+    {
+      question: "What does the discount apply to, and what is extra?",
+      answer: `The discount applies to the retail base price of the home only. ${RETAIL_PRICE_DEFINITION} Factory options and upgrades, freight and delivery, set-up, foundation and site work, taxes, title and fees are priced separately.`,
+    },
+    {
+      question: status.allHomes ? "Does the sale cover every floor plan?" : "Which floor plans are in the sale?",
+      answer: status.allHomes
+        ? "Yes. It covers every Champion Home Builders manufactured and modular floor plan we carry, in single wide, double wide and modular."
+        : "It covers select new Champion manufactured and modular floor plans, and the discount varies by plan. The sale page lists them.",
+    },
+  ];
 }

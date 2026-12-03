@@ -13,7 +13,11 @@ import { SalesAlertForm } from "@/components/SalesAlertForm";
 import { SaleHomesGrid } from "./SaleHomesGrid";
 import { AllSaleHomesTable } from "./AllSaleHomesTable";
 import { saleHomes, saleListings } from "@/lib/sale-homes";
-import { getSaleStatus, saleAmount, saleDeadlineLabel, saleScope } from "@/lib/sale";
+import { getSaleStatus, saleAmount, saleDeadlineLabel, saleFaqs, saleScope, SALE_SUBJECT_TO } from "@/lib/sale";
+import { saleSchemaGraph } from "@/lib/sale-schema";
+import { FAQSection } from "@/components/FAQSection";
+import { StructuredData } from "@/lib/seo";
+import { CartoonTree, HolidayGarland } from "@/components/HolidaySale";
 import { SHOW_SALE_PRICES } from "@/lib/price-visibility";
 
 // ============================================
@@ -34,6 +38,8 @@ import { SHOW_SALE_PRICES } from "@/lib/price-visibility";
 // discount higher than the one actually running.
 export const revalidate = 300;
 
+const CHRISTMAS_SHARE_IMAGE = "/images/sale/christmas-sale-share.jpg";
+
 export function generateMetadata() {
   const sale = getSaleStatus();
   return genMeta({
@@ -45,7 +51,7 @@ export function generateMetadata() {
       ? `${sale.name}: ${sale.allHomes ? "" : "Up to "}${sale.discountPercent}% Off`
       : "Champion Floor Plans on Sale",
     description: sale.active
-      ? `${sale.name}: save ${saleAmount(sale)} off MSRP base price on ${saleScope(sale)}. Single wide, double wide, and modular homes on sale through ${sale.endDateLabel} from Factory Direct Homes Center in Auburn, Indiana.`
+      ? `${sale.name}: save ${saleAmount(sale)} off retail base price on ${saleScope(sale)}, through ${sale.endDateLabel}. Factory Direct Homes Center, Auburn, Indiana. Subject to change and availability.`
       : "Featured Champion manufactured and modular homes at factory-direct pricing from Factory Direct Homes Center in Auburn, Indiana. Call for the discounts running right now.",
     keywords: [
       "manufactured homes sale",
@@ -56,15 +62,25 @@ export function generateMetadata() {
       "modular home sale",
     ],
     url: "/homes-on-sale",
+    // A themed event gets its own share card, so a link posted on Facebook
+    // shows the offer rather than the stock exterior.
+    ...(sale.theme === "christmas" && {
+      image: CHRISTMAS_SHARE_IMAGE,
+      imageAlt: `${sale.name}: ${saleAmount(sale)} off retail on ${saleScope(sale)} at Factory Direct Homes Center, Auburn, Indiana`,
+    }),
   });
 }
 
 export default function HomesOnSalePage() {
   // Recomputed per render (not per build) so an ISR refresh picks up the flip.
   const sale = getSaleStatus();
+  const schema = saleSchemaGraph(sale, sale.theme === "christmas" ? CHRISTMAS_SHARE_IMAGE : undefined);
+  const faqs = saleFaqs(sale);
 
   return (
-    <div className="min-h-screen bg-white">      {/* Hero */}
+    <div className="min-h-screen bg-white">
+      {schema && <StructuredData data={schema} />}      {/* Hero */}
+      {sale.theme === "christmas" && <HolidayGarland />}
       <section className="relative w-full min-h-[400px] md:min-h-[450px] flex items-center">
         <div className="absolute inset-0">
           <Image
@@ -76,18 +92,28 @@ export default function HomesOnSalePage() {
             className="object-cover"
             sizes="100vw"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#1a365d]/95 via-[#1a365d]/80 to-[#2c7a7b]/70" />
+          <div
+            className={
+              sale.theme === "christmas"
+                ? "absolute inset-0 bg-gradient-to-r from-[#7f1d1d]/95 via-[#7f1d1d]/85 to-[#14532d]/80"
+                : "absolute inset-0 bg-gradient-to-r from-[#1a365d]/95 via-[#1a365d]/80 to-[#2c7a7b]/70"
+            }
+          />
         </div>
 
+        {sale.theme === "christmas" && (
+          <>
+            <CartoonTree className="hidden lg:block absolute z-10 bottom-0 left-6 xl:left-16 w-40 xl:w-48" />
+            <CartoonTree className="hidden lg:block absolute z-10 bottom-0 right-6 xl:right-16 w-40 xl:w-48 -scale-x-100" />
+          </>
+        )}
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
           <FadeIn>
             <div className="text-center">
               {sale.active ? (
                 <>
                   <div className="inline-flex items-center gap-2 bg-yellow-400 text-[#1a365d] px-4 py-1.5 rounded-full font-bold text-sm mb-4">
-                    <span aria-hidden="true">🔥</span>
-                    <span>LIMITED TIME OFFER</span>
-                    <span aria-hidden="true">🔥</span>
+                    <span>{sale.theme === "christmas" ? "MERRY CHRISTMAS" : "SALES EVENT"}</span>
                   </div>
 
                   <p className="text-lg md:text-xl text-white font-semibold mb-1">{sale.name}</p>
@@ -99,17 +125,16 @@ export default function HomesOnSalePage() {
                       {saleAmount(sale).toUpperCase()} OFF
                     </span>
                     <span className="block text-xl md:text-2xl text-white/90 font-semibold">
-                      {sale.allHomes ? "Every New Champion Floor Plan" : "Select New Champion Floor Plans"}
+                      {sale.allHomes ? "Every Champion Floor Plan We Carry" : "Select New Champion Floor Plans"}
                       <span className="sr-only"> in Auburn, Indiana</span>
                     </span>
                   </h1>
                   <p className="text-base text-white/80 max-w-xl mx-auto mb-3">
-                    Save thousands on your new Champion manufactured home. Factory-direct pricing
-                    just got better.
+                    {saleAmount(sale)} off the retail base price of your new Champion home.{" "}
+                    {SALE_SUBJECT_TO}
                   </p>
                   <p className="text-yellow-300 font-bold mb-2 text-sm md:text-base">
-                    ⏰ {saleDeadlineLabel(sale)}
-                    {sale.endingSoon && sale.daysLeft > 2 ? ` — only ${sale.daysLeft} days left` : ""}
+                    {saleDeadlineLabel(sale)}
                   </p>
                   {/* A stepped campaign should say what comes next, so the first
                       tier ending doesn't read as the whole event ending. */}
@@ -202,8 +227,8 @@ export default function HomesOnSalePage() {
                 {!sale.active
                   ? `A shortlist of ${saleHomes.length} — twenty from Aspire and ten from Prime. All ${saleListings.length} floor plans are available to order at factory-direct pricing; the full list is below.`
                   : SHOW_SALE_PRICES
-                    ? `The ${saleHomes.length} homes we publish a price on — twenty from Aspire and ten from Prime, half single-section and half multi-section in each, picked to span both ranges. All ${saleListings.length} of our floor plans are on sale at the same ${sale.discountPercent}% off MSRP; call for a price on any of the others.`
-                    : `A shortlist of ${saleHomes.length} — twenty from Aspire and ten from Prime, half single-section and half multi-section in each, picked to span both ranges. All ${saleListings.length} of our floor plans are on sale at the same ${sale.discountPercent}% off MSRP; call for the price on any of them.`}
+                    ? `The ${saleHomes.length} homes we publish a price on — twenty from Aspire and ten from Prime, half single-section and half multi-section in each, picked to span both ranges. All ${saleListings.length} of our floor plans are on sale at the same ${sale.discountPercent}% off retail; call for a price on any of the others.`
+                    : `A shortlist of ${saleHomes.length} — twenty from Aspire and ten from Prime, half single-section and half multi-section in each, picked to span both ranges. All ${saleListings.length} of our floor plans are on sale at the same ${sale.discountPercent}% off retail; call for the price on any of them.`}
               </p>
             </div>
           </FadeIn>
@@ -220,10 +245,10 @@ export default function HomesOnSalePage() {
           </H2>
           <p className="text-lg text-gray-600 max-w-3xl mb-8">
             All {saleListings.length} Champion floor plans we sell
-            {sale.active ? `, every one of them ${sale.discountPercent}% off MSRP` : ""}.{" "}
+            {sale.active ? `, every one of them ${sale.discountPercent}% off retail` : ""}.{" "}
             {SHOW_SALE_PRICES ? (
               <>
-                The {saleHomes.length} featured homes above show MSRP, sale price and savings —
+                The {saleHomes.length} featured homes above show retail price, sale price and savings —
                 every one straight from our master price sheet. Call{" "}
               </>
             ) : (
@@ -232,7 +257,7 @@ export default function HomesOnSalePage() {
             <a href="tel:+12603081457" className="text-[#2c7a7b] font-semibold hover:underline">
               (260) 308-1457
             </a>{" "}
-            for a price on any plan and we&rsquo;ll quote it in writing: MSRP, the sale price and
+            for a price on any plan and we&rsquo;ll quote it in writing: retail price, the sale price and
             what you save.
           </p>
           <AllSaleHomesTable
@@ -282,12 +307,15 @@ export default function HomesOnSalePage() {
         </div>
       </section>
 
+      {/* The offer's own questions, with FAQPage markup from FAQSection. */}
+      {faqs.length > 0 && <FAQSection title="Sale Questions" faqs={faqs} />}
+
       {/* Sales alert */}
       <section className="py-16 bg-gradient-to-r from-[#1a365d] to-[#2c7a7b]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <FadeIn>
             <h2 className="text-3xl font-bold text-white mb-4">
-              {sale.active ? "Don’t Miss Out on These Savings" : "Be First to Hear About the Next Sale"}
+              {sale.active ? "Get Our Sales Alerts" : "Be First to Hear About the Next Sale"}
             </h2>
             <p className="text-white/80 mb-8 max-w-2xl mx-auto">
               Sign up for our Sales Alert and we&rsquo;ll email you when new promotions, clearance

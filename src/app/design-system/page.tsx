@@ -264,7 +264,7 @@ export default function DesignSystemPage() {
               <p className="text-sm text-[var(--color-lime-dark)] font-medium">Success: Your inquiry has been submitted.</p>
             </div>
             <div className="bg-[var(--color-orange)]/10 border border-[var(--color-orange)]/20 rounded-lg px-5 py-4">
-              <p className="text-sm text-[var(--color-orange-dark)] font-medium">Warning: Limited-time pricing on select models.</p>
+              <p className="text-sm text-[var(--color-orange-dark)] font-medium">Warning: Pricing is subject to change and availability.</p>
             </div>
           </div>
 

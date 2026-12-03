@@ -6,7 +6,7 @@ import { FadeIn } from "./VisualEffects";
 import { trackLeadFormStart, trackLeadFormSubmit } from "@/lib/analytics";
 import { useAntiSpam } from "@/lib/use-anti-spam";
 import { BUSINESS, dialable } from "@/lib/business";
-import { getSaleStatus, saleAmount, saleDeadlineLabel, saleScope } from "@/lib/sale";
+import { getSaleStatus, saleAmount, saleDeadlineLabel, saleProductionClause, saleScope, SALE_SUBJECT_TO } from "@/lib/sale";
 
 interface ExitIntentPopupProps {
   offer?: string;
@@ -145,7 +145,7 @@ export function ExitIntentPopup({ offer, delay = 5000 }: ExitIntentPopupProps) {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
             </div>
-            <H3 className="font-serif text-2xl font-light mb-2">Wait! Don’t Miss Out</H3>
+            <H3 className="font-serif text-2xl font-light mb-2">Before You Go</H3>
             <p className="text-white/80 text-lg font-semibold">{headline}</p>
             {sale.active && (
               <p className="text-yellow-300 text-sm mt-1">{saleDeadlineLabel(sale)}</p>
@@ -173,7 +173,7 @@ export function ExitIntentPopup({ offer, delay = 5000 }: ExitIntentPopupProps) {
                     <span className="text-[var(--color-lime-dark)]">✓</span>
                     <span className="text-sm text-[var(--color-charcoal)]">
                       {sale.active ? (
-                        <><strong>{sale.allHomes ? "" : "Up to "}{sale.discountPercent}% off MSRP</strong> base price</>
+                        <><strong>{sale.allHomes ? "" : "Up to "}{sale.discountPercent}% off retail</strong> base price</>
                       ) : (
                         <><strong>Line-item pricing</strong> — home, delivery, setup and site work priced separately</>
                       )}
@@ -181,7 +181,7 @@ export function ExitIntentPopup({ offer, delay = 5000 }: ExitIntentPopupProps) {
                   </div>
                   <div className="flex items-center gap-3">
                     <span className="text-[var(--color-lime-dark)]">✓</span>
-                    <span className="text-sm text-[var(--color-charcoal)]">Save thousands on your new home</span>
+                    <span className="text-sm text-[var(--color-charcoal)]">A written, line-item quote on any floor plan</span>
                   </div>
                   <div className="flex items-center gap-3">
                     <span className="text-[var(--color-lime-dark)]">✓</span>
@@ -238,8 +238,8 @@ export function ExitIntentPopup({ offer, delay = 5000 }: ExitIntentPopupProps) {
 
                 {sale.active && (
                   <p className="text-xs text-center text-[var(--color-gray)] mt-4">
-                    *Save {saleAmount(sale)} off MSRP base price on {saleScope(sale)}. Excludes delivery, setup, taxes &amp; fees.
-                    Not valid with other specials or discounts. New purchases only; order must be authorized for production in {sale.productionMonth}. Valid through {sale.endDateLabel}.
+                    *Save {saleAmount(sale)} off retail base price on {saleScope(sale)}. Excludes delivery, setup, taxes &amp; fees.
+                    Not valid with other specials or discounts. New purchases only{saleProductionClause(sale)}. Runs through {sale.endDateLabel}. {SALE_SUBJECT_TO}
                   </p>
                 )}
               </>

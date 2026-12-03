@@ -3,7 +3,7 @@ import { SHOW_SALE_PRICES } from "@/lib/price-visibility";
 
 // One place that decides how a price may appear anywhere on the site.
 //
-// The rule, per Kyle: a home either shows all three figures — MSRP, sale price,
+// The rule, per Kyle: a home either shows all three figures — retail price, sale price,
 // and the savings between them — or it shows "Call for pricing". A lone number
 // with no context is what invites the "your quote is higher than your website"
 // conversation, so a partial price is never published.
@@ -17,7 +17,7 @@ export function formatUsd(n: number): string {
   return `$${Math.round(n).toLocaleString("en-US")}`;
 }
 
-/** The only thing shown when the full MSRP / sale price / savings set isn't available. */
+/** The only thing shown when the full retail / sale price / savings set isn't available. */
 export function CallForPricing({
   className = "",
   tone = "dark",
@@ -38,7 +38,7 @@ export function CallForPricing({
 }
 
 /**
- * MSRP, sale price and savings, all three labelled — or CallForPricing when a
+ * Retail price, sale price and savings, all three labelled — or CallForPricing when a
  * discount isn't running or the numbers don't make a complete set.
  *
  * `size` only changes type scale; the three lines and their labels are fixed so
@@ -80,10 +80,8 @@ export function PriceTriple({
   return (
     <dl className={className}>
       <div className="flex items-baseline gap-2">
-        <dt className="text-sm text-gray-500">MSRP</dt>
-        <dd className="text-sm text-gray-500">
-          <s>{formatUsd(msrp)}</s>
-        </dd>
+        <dt className="text-sm text-gray-500">Retail price</dt>
+        <dd className="text-sm text-gray-500">{formatUsd(msrp)}</dd>
       </div>
       <div className="flex items-baseline gap-2">
         <dt className="text-sm font-semibold text-gray-700">Sale price</dt>
@@ -179,9 +177,10 @@ export function PricingDisclaimer({
           <strong>What a price includes.</strong> Figures shown are for the base home only at
           factory-direct pricing. They exclude delivery, setup and installation, site work,
           foundation, skirting, steps, utility connections, permits, options and upgrades, sales and
-          other taxes, title and documentary fees, insurance, and land. MSRP means the
-          manufacturer&rsquo;s suggested retail price and is a reference figure; it is not
-          necessarily a price at which homes have been sold. Savings are calculated against MSRP.
+          other taxes, title and documentary fees, insurance, and land. Retail price means
+          our own list price for the base home, set by the dealership and not by the manufacturer.
+          It is a reference figure and is not necessarily a price at which homes have been sold.
+          Savings are calculated against the retail price.
         </p>
         <p>
           <strong>Availability and financing.</strong> Models, floor plans, options, colors and

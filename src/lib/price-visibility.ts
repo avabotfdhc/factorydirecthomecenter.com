@@ -6,7 +6,7 @@
 // alike — and the controls that would put dollar amounts on screen (the
 // "Under $75,000" filter) are hidden with them.
 //
-// The campaign itself keeps running: the sale banner, the "% off MSRP" claim
+// The campaign itself keeps running: the sale banner, the "% off retail" claim
 // and the countdown are unaffected, because those are the offer, not a price.
 // Say the word if those should come down too.
 //

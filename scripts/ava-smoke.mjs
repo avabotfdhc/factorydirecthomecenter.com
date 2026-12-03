@@ -258,7 +258,7 @@ try {
   // even when the plan failed to load, because the catalogue further down the
   // prompt mentions the name too.
   check("page context preloads the plan", /VISITOR CONTEXT[\s\S]{0,600}?Sheridan/.test(sys1));
-  check("sale section present", /SALE/.test(sys1) && /% off the MSRP/.test(sys1));
+  check("sale section present", /SALE/.test(sys1) && /% off the retail/.test(sys1));
   check("clock / hours present", /RIGHT NOW/.test(sys1) && /showroom is (open|closed)/.test(sys1));
   console.log("      " + (sys1.match(/RIGHT NOW[\s\S]*?(?=\n\n)/)?.[0] || "").replace(/\n/g, "\n      "));
   console.log("      " + (sys1.match(/SALE[\s\S]*?(?=\n\n)/)?.[0] || "").replace(/\n/g, "\n      "));

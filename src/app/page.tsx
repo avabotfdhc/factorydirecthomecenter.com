@@ -10,6 +10,7 @@ import { AnimatedHomeSections, TrustAndProcess } from "./HomeSections";
 import { getSaleStatus, saleAmount, saleDeadlineLabel, saleScope } from "@/lib/sale";
 import { FaqJsonLd, type FaqItem } from "@/components/JsonLd";
 import { HeroCopy } from "@/components/HeroCopy";
+import { HolidaySaleBand } from "@/components/HolidaySale";
 import { HomeVideo } from "@/components/HomeVideo";
 import { OwnerIntro } from "@/components/OwnerIntro";
 import type { Metadata } from "next";
@@ -308,6 +309,9 @@ function ParallaxHeroSection() {
   const sale = getSaleStatus();
 
   return (
+    <>
+    {/* A themed phase gets its own band above the hero, in place of the small badge. */}
+    {sale.theme === "christmas" && <HolidaySaleBand sale={sale} />}
     <section className="relative min-h-[320px] sm:min-h-[360px] lg:min-h-[420px]" aria-label="Hero section">
       {/* Background Image */}
       <div className="absolute inset-0">
@@ -329,7 +333,7 @@ function ParallaxHeroSection() {
           {/* Sale badge — only while the campaign is live (src/lib/sale.ts). It
               previously hardcoded the discount and "Ends August 31", so it kept
               promoting the offer after it expired. */}
-          {sale.active && (
+          {sale.active && !sale.theme && (
             <Link href="/homes-on-sale" className="inline-flex items-center gap-2 bg-[var(--color-lime)] text-white px-4 py-2 rounded-full text-sm font-bold mb-4 hover:bg-[var(--color-lime-dark)] transition-colors">
               <span aria-hidden="true">🎉</span>
               <span>{sale.name}: save {saleAmount(sale)} off {saleScope(sale)}!</span>
@@ -344,6 +348,7 @@ function ParallaxHeroSection() {
         </div>
       </div>
     </section>
+    </>
   );
 }
 

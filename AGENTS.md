@@ -2580,3 +2580,96 @@ location (none stated one), each linked to the listing's reviews page.
 - **Adding a review:** copy it from the listing exactly, keep every review the
   listing shows (a dropped low review makes the stated aggregate a lie), and
   rerun `npm test`. The test also refuses the three placeholder names.
+
+# "Retail", not "MSRP", and no last-chance wording (Kyle, 2026-12-02)
+
+Kyle: Champion does not set or mandate a suggested retail price, so the site
+must not call our reference figure "MSRP" or "Manufacturer's Suggested Retail
+Price". It is **our own retail (list) price**, set by the dealership, and
+`RETAIL_PRICE_DEFINITION` in `src/lib/sale.ts` is the one wording (sale terms,
+`/terms`, the pricing disclaimer and Ava all say the same thing). The `msrp`
+field name in the price data is unchanged; only what a visitor reads changed.
+
+Same day, because the same 25% may run again in January:
+
+- **No limited-time, last-chance, countdown or "ends today" wording.**
+  `saleDeadlineLabel()` now reads "Through December 31, 2026" and never counts
+  down; "LIMITED TIME OFFER", "Don't Miss Out", "only N days left" and the
+  clearance page's "Last chance pricing" are gone. Ava is told the same.
+- **Every offer carries `SALE_SUBJECT_TO`** ("subject to change and subject to
+  availability") and covers "every Champion Home Builders floor plan we carry".
+- The strike-through on the retail figure was removed (was/now styling says
+  homes normally sell at the higher number).
+- December's phase ("Home for the Holidays Sales Event", 25%, Dec 1 to 31) has
+  **no production-month condition**: Kyle said a signed order and deposit lock
+  the savings in. `productionMonth` is optional on a phase for that reason.
+
+`tests/sale.test.ts` holds all of it, including a source scan of the public
+sale files for "MSRP" (case-sensitive), "limited time", "last chance", "don't
+miss out", "days left" and "ends today/tomorrow". Not touched: `src/lib/blog.ts`
+(not served; its two MSRP posts would need rewriting before they are ever
+published), the admin campaigns page, and `docs/`. Whether the wording is
+sufficient under 16 CFR 233 and Indiana's Deceptive Consumer Sales Act is for
+Kyle's attorney, not for this file.
+
+# A sale phase can carry a seasonal theme, and the announcement bar was hidden (2026-12-02)
+
+Kyle asked for the December campaign to be Christmas themed on the site and
+more prominent. `SalePhase.theme` (`"christmas"` on the December row) drives
+three things, all of which stop when the phase ends:
+
+- `HolidaySaleBand` (`src/components/HolidaySale.tsx`) above the homepage hero,
+  replacing the small sale badge: the offer, its scope and dates, a
+  three-step "How the sale works" row (floor plans, the designer, the
+  showroom), a quote button, a link to `/homes-on-sale`, a call button and the
+  subject-to line. Kyle (2026-12-02): buyers should not have to search the
+  site for the sale, so the details sit on the main page itself.
+- `HolidayGarland` (a cartoon evergreen garland with bows, an inline-SVG
+  background) on the band and above the sale page hero, and `CartoonTree`
+  (a smiling tree with gifts, inline SVG) beside both; the sale hero's
+  overlay turns red and green. Kyle asked for trees and garland, "fun and
+  almost cartoon like". Both drawings are our own, decorative and
+  `aria-hidden`.
+- A taller red `AnnouncementBar` that names the event.
+
+No animation and no image request. `tests/sale.test.ts` pins the theme to the
+phase and scans the new file for the banned wording.
+
+**Found on the way: the announcement bar rendered underneath the fixed
+header.** Measured in Chromium at 1280px: the bar sat at y 0 to 52 behind a
+65px header, so desktop visitors never saw it and phones saw a sliver. It now
+has a top margin equal to the header's height. That moves page content down by
+the header's height while a sale runs, which is what the bar was always meant
+to do. Checked by screenshot on `/` and `/homes-on-sale` at 1280px and on `/`
+at 390px.
+
+# The sale page says what the offer is in markup too (2026-12-02)
+
+Kyle asked for the sale work to be checked for SEO, speed and answer engines
+before merging. What was added, all driven by `src/lib/sale.ts` so it stops
+with the phase:
+
+- `saleSchemaGraph()` (`src/lib/sale-schema.ts`): one `@graph` on
+  `/homes-on-sale`, a `WebPage` whose `mainEntity` is an `Offer` with
+  `validFrom` / `validThrough` and `offeredBy: businessRef()`. **Not** an
+  Event/SaleEvent (Google's event guidelines exclude sales), not a Product, and
+  no price while prices are hidden.
+- `saleFaqs()`: four questions answered from the terms, rendered by
+  `FAQSection` (which emits the FAQPage node) above the sales-alert form.
+- `/llms.txt` gains a "Current sales event" section while a phase runs, and the
+  route revalidates hourly.
+- A themed phase passes its own share image to `genMeta`
+  (`public/images/sale/christmas-sale-share.jpg`, 1200x630), so a link posted
+  on Facebook shows the offer.
+- Two Lighthouse accessibility findings that predate the sale work: the review
+  stars' `aria-label` sat on a plain `div` (now `role="img"`), and the designer
+  promo link's `aria-label` did not contain its visible caption (WCAG 2.5.3).
+
+Measured on `next start` (Lighthouse 13 mobile, three runs): homepage
+accessibility 97 to 100, best practices and SEO 100 on `/` and
+`/homes-on-sale`, CLS 0; homepage performance 84 to 91 against 87 to 89 for
+`main` built the same way, i.e. no change beyond run-to-run noise. Two traps:
+`pkill -f "next start"` does not stop the server (the process is
+`next-server`), and a rebuild without `rm -rf .next` served the old prerender,
+so the first "after" run measured the old page.
+

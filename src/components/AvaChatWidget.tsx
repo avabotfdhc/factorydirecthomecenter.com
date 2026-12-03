@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef, type ReactNode } from "react";
 import { H4 } from "./Heading";
 import PriceQuoteModal from "./PriceQuoteModal";
-import { getSaleStatus } from "@/lib/sale";
+import { getSaleStatus, saleScope } from "@/lib/sale";
 import { trackGA4Event, trackLeadFormSubmit } from "@/lib/analytics";
 
 // Ava — the site's sales copilot. Replies come from /api/chat (Claude Haiku
@@ -30,7 +30,7 @@ interface Message {
 function greeting(): Message {
   const sale = getSaleStatus();
   const hook = sale.active
-    ? ` The ${sale.name} is on — ${sale.discountPercent}% off MSRP base price on orders through ${sale.endDateLabel}.`
+    ? ` The ${sale.name} is on — ${sale.discountPercent}% off retail base price on ${saleScope(sale)}, through ${sale.endDateLabel}.`
     : "";
   return {
     id: "1",
@@ -218,7 +218,7 @@ export function AvaChatWidget() {
     const sale = getSaleStatus();
     if (lowerText.includes("sale") || lowerText.includes("discount") || lowerText.includes("deal") || lowerText.includes("promotion")) {
       responseText = sale.active
-        ? `The ${sale.name} is running now: ${sale.discountPercent}% off MSRP base price on new floor-plan orders authorized for ${sale.productionMonth} production, through ${sale.endDateLabel}. See the featured homes at /homes-on-sale, or tell me your name and phone number and the team will quote any plan with the discount applied.`
+        ? `The ${sale.name} is running now: ${sale.discountPercent}% off retail base price on ${saleScope(sale)}, with a signed purchase agreement and deposit by ${sale.endDateLabel}. The offer is subject to change and availability. See the featured homes at /homes-on-sale, or tell me your name and phone number and the team will quote any plan with the discount applied.`
         : `There's no promotion running at the moment, but every home is factory-direct with line-item pricing. Tell me your name and phone number and the team will send a quote on any plan.`;
     } else if (lowerText.includes("visit") || lowerText.includes("appointment") || lowerText.includes("tour") || lowerText.includes("showroom") || lowerText.includes("book")) {
       responseText = `We'd love to show you around. The showroom at 1211 IN-8, Auburn (just off I-69) is open Mon–Fri 9–5 and Sat 10–4, with model homes to walk through. What day and time work for you? Leave your name and phone number and the team will confirm — or call/text ${PHONE_DISPLAY}.`;
