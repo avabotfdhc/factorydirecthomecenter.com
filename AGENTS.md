@@ -2691,6 +2691,13 @@ Three requests after the first Christmas version went live:
   the site publishes home prices.** `SHOW_PRICES` and `SHOW_SALE_PRICES` are
   still off, Ava still quotes no dollar figure, and no price goes into
   structured data. Whether to widen that is Kyle's call.
+- **December 2026 prices (Kyle, 2026-12-03).** `PRICE_SHEET_CONTROLS` now carries
+  the December sheet's surcharge ($3.25/sq ft single, $3.40/sq ft HUD sectional)
+  and retail at 190% of dealer cost, as Kyle asked. Kyle's December workbook
+  (FDHC_Oct-2026-Price-sheet.xlsx, sheet "FDHC_Price_Sheet_December_2026_",
+  saved 2026-12-02) shows 187% in its Controls block, so confirm the multiplier
+  with him before changing it again. `tests/price-sheet-december.test.ts` pins
+  the twelve spotlight prices.
 - **Photos.** Each card leads with `pickSpotlightPhoto(gallery)` from the live
   catalogue: an exterior, else a named room, else the first image, never a
   drawing. Match on the **file name**: every catalogue URL contains the bucket
