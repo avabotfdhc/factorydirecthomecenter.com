@@ -14,7 +14,7 @@ import { SaleHomesGrid } from "./SaleHomesGrid";
 import { AllSaleHomesTable } from "./AllSaleHomesTable";
 import { saleHomes, saleListings } from "@/lib/sale-homes";
 import { getSaleStatus, saleAmount, saleDeadlineLabel, saleScope, SALE_SUBJECT_TO } from "@/lib/sale";
-import { HolidayLights } from "@/components/HolidaySale";
+import { CartoonTree, HolidayGarland } from "@/components/HolidaySale";
 import { SHOW_SALE_PRICES } from "@/lib/price-visibility";
 
 // ============================================
@@ -66,7 +66,7 @@ export default function HomesOnSalePage() {
 
   return (
     <div className="min-h-screen bg-white">      {/* Hero */}
-      {sale.theme === "christmas" && <HolidayLights />}
+      {sale.theme === "christmas" && <HolidayGarland />}
       <section className="relative w-full min-h-[400px] md:min-h-[450px] flex items-center">
         <div className="absolute inset-0">
           <Image
@@ -87,6 +87,12 @@ export default function HomesOnSalePage() {
           />
         </div>
 
+        {sale.theme === "christmas" && (
+          <>
+            <CartoonTree className="hidden lg:block absolute z-10 bottom-0 left-6 xl:left-16 w-40 xl:w-48" />
+            <CartoonTree className="hidden lg:block absolute z-10 bottom-0 right-6 xl:right-16 w-40 xl:w-48 -scale-x-100" />
+          </>
+        )}
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
           <FadeIn>
             <div className="text-center">

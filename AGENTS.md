@@ -2619,10 +2619,17 @@ more prominent. `SalePhase.theme` (`"christmas"` on the December row) drives
 three things, all of which stop when the phase ends:
 
 - `HolidaySaleBand` (`src/components/HolidaySale.tsx`) above the homepage hero,
-  replacing the small sale badge: the offer, its scope and dates, a link to
-  `/homes-on-sale`, a call button and the subject-to line.
-- `HolidayLights`, a decorative strip, on the band and above the sale page
-  hero, whose overlay turns red and green.
+  replacing the small sale badge: the offer, its scope and dates, a
+  three-step "How the sale works" row (floor plans, the designer, the
+  showroom), a quote button, a link to `/homes-on-sale`, a call button and the
+  subject-to line. Kyle (2026-12-02): buyers should not have to search the
+  site for the sale, so the details sit on the main page itself.
+- `HolidayGarland` (a cartoon evergreen garland with bows, an inline-SVG
+  background) on the band and above the sale page hero, and `CartoonTree`
+  (a smiling tree with gifts, inline SVG) beside both; the sale hero's
+  overlay turns red and green. Kyle asked for trees and garland, "fun and
+  almost cartoon like". Both drawings are our own, decorative and
+  `aria-hidden`.
 - A taller red `AnnouncementBar` that names the event.
 
 No animation and no image request. `tests/sale.test.ts` pins the theme to the
