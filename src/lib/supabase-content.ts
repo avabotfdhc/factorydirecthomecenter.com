@@ -18,6 +18,7 @@
 
 import { pickDrawing, type ApiFloorPlan, type ApiFloorPlanDetail } from "./api-content";
 import { encodeImageUrl } from "./encode-url";
+import { isDrawingImage } from "./image-alt";
 import {
   isRetryableStatus,
   recallGood,
@@ -168,28 +169,69 @@ function toFloorPlan(r: FloorPlanRow): ApiFloorPlan {
   };
 }
 
-// A "floorplan"-kind image wins; otherwise a gallery image named as a drawing.
+// A "floorplan"-kind image wins; otherwise a gallery image named as a drawing;
+// otherwise the first image whose name says nothing about a room (the legacy
+// CMS banners, "legacy/dutch-aspire-1440h11065.webp", are Champion's floor-plan
+// drawings under a bare model number). Until 2026-12-03 the second step matched
+// every storage URL through the bucket name, which is how those drawings were
+// found by accident, and how photos were found as "drawings" too.
 function drawingFrom(images: FloorPlanRow["floor_plan_images"]): string {
   const sorted = [...(images || [])].sort((a, b) => (Number(a.sort_order) || 0) - (Number(b.sort_order) || 0));
   const tagged = sorted.find((i) => String(i.kind || "").toLowerCase() === "floorplan");
-  return imgUrl(tagged?.path) || pickDrawing(sorted.map((i) => imgUrl(i.path)));
+  const urls = sorted.map((i) => imgUrl(i.path));
+  return imgUrl(tagged?.path) || pickDrawing(urls) || urls.find((u) => u && isDrawingImage(u)) || "";
+}
+
+// Gallery order on a plan page: the card image, then every photo in the
+// catalogue's order, then the drawings and sheets. Champion's drawings used to
+// sit wherever their row was, so a plan with 40 photos could open its gallery
+// on two floor-plan sheets.
+function photosFirst(urls: string[]): string[] {
+  return [...urls.filter((u) => !isDrawingImage(u)), ...urls.filter((u) => isDrawingImage(u))];
+}
+
+// The catalogue list read. One path string, shared by the list and the photo
+// index below, so the second caller is answered from the same cached response.
+const LIST_SELECT = [
+  "slug", "name", "title", "price", "sqft", "beds", "baths",
+  "home_type", "series", "brand", "model_number", "width", "length", "banner_image", "updated_at",
+  "virtual_tour",
+  "floor_plan_images(path,kind,sort_order)",
+].join(",");
+const LIST_PATH = `floor_plans?is_active=eq.true&order=sort_order.asc,created_at.desc&select=${LIST_SELECT}`;
+
+/**
+ * Every active plan's images, photos first (slug -> absolute-or-site URLs),
+ * for the image sitemap. The card list carries only the card image and the
+ * drawing, so before this the sitemap told Google about one image per home.
+ * Empty on any failure: the sitemap then falls back to the card image.
+ */
+export async function getSupabasePlanImages(): Promise<Map<string, string[]>> {
+  const out = new Map<string, string[]>();
+  if (!supabaseConfigured()) return out;
+  try {
+    const rows = (await rest(LIST_PATH)) as FloorPlanRow[];
+    for (const r of Array.isArray(rows) ? rows : []) {
+      if (!r?.slug) continue;
+      const sorted = [...(r.floor_plan_images || [])]
+        .sort((a, b) => (Number(a.sort_order) || 0) - (Number(b.sort_order) || 0))
+        .map((i) => imgUrl(i.path))
+        .filter(Boolean);
+      out.set(String(r.slug), [...new Set([imgUrl(r.banner_image), ...photosFirst(sorted)].filter(Boolean))]);
+    }
+  } catch (err) {
+    console.error(`[supabase] plan image index failed: ${err instanceof Error ? err.message : err}`);
+  }
+  return out;
 }
 
 /** All active floor plans, mapped to the card shape the design uses. */
 export async function getSupabaseFloorPlans(
   { throwOnFailure = false }: { throwOnFailure?: boolean } = {},
 ): Promise<ApiFloorPlan[]> {
-  const select = [
-    "slug", "name", "title", "price", "sqft", "beds", "baths",
-    "home_type", "series", "brand", "model_number", "width", "length", "banner_image", "updated_at",
-    "virtual_tour",
-    "floor_plan_images(path,kind,sort_order)",
-  ].join(",");
   let rows: FloorPlanRow[];
   try {
-    rows = (await rest(
-      `floor_plans?is_active=eq.true&order=sort_order.asc,created_at.desc&select=${select}`,
-    )) as FloorPlanRow[];
+    rows = (await rest(LIST_PATH)) as FloorPlanRow[];
   } catch (err) {
     // A caller that would rather know than be served a substitute — the
     // sitemap, which must not publish the repo copy's redirecting slugs as
@@ -239,8 +281,8 @@ export async function getSupabaseFloorPlanBySlug(slug: string): Promise<ApiFloor
     .sort((a, b) => (Number(a.sort_order) || 0) - (Number(b.sort_order) || 0))
     .map((i) => imgUrl(i.path))
     .filter(Boolean);
-  // Banner first, then the ordered gallery/drawings, deduped.
-  const gallery = [...new Set([banner, ...images].filter(Boolean))];
+  // Banner first, then the photos, then the drawings/sheets, deduped.
+  const gallery = [...new Set([banner, ...photosFirst(images)].filter(Boolean))];
   // Every sales sheet / option sheet Champion publishes for the model (APB and
   // APF variants, L-101/L-102, LIT-1 colour sheets), imported from Box.
   const documents = [...(r.floor_plan_documents || [])]

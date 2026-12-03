@@ -37,9 +37,15 @@ export interface ApiFloorPlan {
 // Pick the floor-plan drawing out of a set of image URLs. Champion's drawings
 // and option-layout sheets are named for what they are ("...-floorplan.webp",
 // "...-opt2.webp", "...layout..."); photos never are.
-const DRAWING_RE = /floor-?plan|layout|-opt\d|drawing|schematic|blueprint/i;
+//
+// Only the part of the address AFTER the storage bucket is tested: the bucket
+// is called "floor-plans", so testing the whole URL matched every image stored
+// there and picked the first photo as "the drawing" (the card then framed that
+// photo like a sheet, and its Plan toggle showed a photo).
+const DRAWING_RE = /floor-?plan|layout|-opt\d|drawing|schematic|blueprint|-sales\b|\/previews\//i;
+const BUCKET_PREFIX_RE = /^.*\/storage\/v1\/object\/public\/floor-plans\//;
 export function pickDrawing(urls: Array<string | undefined | null>): string {
-  return urls.find((u) => u && DRAWING_RE.test(u)) || "";
+  return urls.find((u) => u && DRAWING_RE.test(u.replace(BUCKET_PREFIX_RE, ""))) || "";
 }
 
 // Attach flexible-bedroom info (src/lib/spec-overrides.ts) to a plan. Applied

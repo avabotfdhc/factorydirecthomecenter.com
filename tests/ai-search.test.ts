@@ -132,8 +132,12 @@ test("an abbreviation's full stop does not end a description", () => {
 
 test("the catalogue list read carries each plan's 3D tour to the featured picker", () => {
   const src = readFileSync(resolve(root, "src/lib/supabase-content.ts"), "utf8");
+  // The select list is a shared constant (the image sitemap reuses the same
+  // read), so check both that it names the tour and that the list read uses it.
+  const select = src.slice(src.indexOf("const LIST_SELECT"));
+  assert.ok(/"virtual_tour"/.test(select.slice(0, 400)), "the list query selects virtual_tour");
   const list = src.slice(src.indexOf("export async function getSupabaseFloorPlans"));
-  assert.ok(/"virtual_tour"/.test(list.slice(0, 700)), "the list query selects virtual_tour");
+  assert.ok(/rest\(LIST_PATH\)/.test(list.slice(0, 700)), "the list read uses the shared select");
   const mapper = src.slice(src.indexOf("function toFloorPlan"), src.indexOf("function drawingFrom"));
   assert.ok(/virtualTour: String\(r\.virtual_tour\)/.test(mapper), "toFloorPlan maps it");
 });

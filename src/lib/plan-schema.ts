@@ -46,7 +46,10 @@
 import type { ApiFloorPlanDetail } from "./api-content";
 import { youtubeEmbedUrl, youtubeIdFrom, youtubeThumbnail, youtubeWatchUrl } from "./plan-video";
 import { businessRef, SITE_URL } from "./business";
-import { absoluteImageUrl } from "./image-alt";
+import { absoluteImageUrl, planImageAlt, planSizeLabel } from "./image-alt";
+
+const MAX_SCHEMA_IMAGES = 20;
+const IMAGE_CREDIT = "Champion Home Builders";
 import type { PlanNarrative } from "./plan-content";
 import { WEBSITE_ID, publisherRef } from "./seo";
 
@@ -140,7 +143,10 @@ export function buildPlanGraph({ plan, narrative, onLot = false, today }: PlanGr
   const brand = plan.brand || "Champion Homes";
   const mpn = plan.modelNumber || "";
   const price = numericPrice(plan.price);
-  const images = [...new Set([plan.image, ...plan.gallery].filter(Boolean).map(absoluteImageUrl))];
+  // Card image first, then the gallery (photos before drawings), capped: a
+  // home with Champion's full photo shoot has ~100 images, and the structured
+  // data only needs enough to show the home, not every closet.
+  const images = [...new Set([plan.image, ...plan.gallery].filter(Boolean).map(absoluteImageUrl))].slice(0, MAX_SCHEMA_IMAGES);
   // Prime is built at Champion's Decatur, IN plant; Aspire, Redman and Dutch in Topeka.
   const plant = /prime/i.test(plan.series) ? "Decatur" : "Topeka";
 
@@ -254,7 +260,23 @@ export function buildPlanGraph({ plan, narrative, onLot = false, today }: PlanGr
     breadcrumb: { "@id": `${url}#breadcrumbs` },
     mainEntity: { "@id": `${url}#product` },
     ...(video ? { video: { "@id": `${url}#video` } } : {}),
-    ...(images[0] ? { primaryImageOfPage: { "@type": "ImageObject", contentUrl: images[0], url: images[0] } } : {}),
+    ...(images[0]
+      ? {
+          primaryImageOfPage: {
+            "@type": "ImageObject",
+            contentUrl: images[0],
+            url: images[0],
+            // The same words as the hero's alt text, so Google Images and an
+            // answer engine read which home, which footprint and what view.
+            caption: planImageAlt(images[0], plan.name, plan.homeType, 0, 1, planSizeLabel(plan.width, plan.length)),
+            representativeOfPage: true,
+            // Every catalogue image is Champion's (its photo library, its
+            // DealerTide listing photos, its sales sheets). Credit, not a licence claim.
+            creditText: IMAGE_CREDIT,
+            creator: { "@type": "Organization", name: IMAGE_CREDIT },
+          },
+        }
+      : {}),
     ...(plan.updatedAt ? { dateModified: plan.updatedAt } : {}),
   };
 
