@@ -1,4 +1,4 @@
-// Champion price sheet — FDHC master, September 2026.
+// Champion price sheet — FDHC master, December 2026 controls.
 //
 // Generated from the dealership's own master price sheet
 // (FDHC_Price_Sheet_mASTER_unhidden.xlsx, "FDHC_Price_Sheet_Sept_2026_"), which
@@ -14,17 +14,22 @@
 //
 // To update after a new sheet: re-run the numbers below from the new workbook
 // and adjust PRICE_SHEET_CONTROLS to match its Controls block.
+//
+// December 2026 (Kyle, 2026-12-03): the factory's new surcharge ($3.25/sq ft
+// single, $3.40/sq ft HUD sectional, from the December sheet's Controls block)
+// and retail at 190% of dealer cost, as Kyle asked. Net base and pack are
+// unchanged from the September sheet for the twelve spotlight homes.
 
 /** The sheet's Controls block (rows 2-6). */
 export const PRICE_SHEET_CONTROLS = {
   /** Everyday dealer discount off MSRP — the sheet's "Factory Direct %". */
   factoryDirectPercent: 0.05,
   /** Per-square-foot surcharge on single-section homes. */
-  singleSurchargePerSqft: 1.8,
+  singleSurchargePerSqft: 3.25,
   /** Per-square-foot surcharge on HUD sectional (multi-section) homes. */
-  sectionalSurchargePerSqft: 1.95,
+  sectionalSurchargePerSqft: 3.4,
   /** Dealer cost is marked up by this to reach MSRP. */
-  msrpMultiplier: 1.85,
+  msrpMultiplier: 1.9,
 } as const;
 
 export interface PriceSheetModel {
@@ -207,9 +212,9 @@ export function priceSheetModel(model: string): PriceSheetModel | undefined {
 /**
  * MSRP for a model, exactly as the price sheet computes it:
  *
- *   surcharge   = sq ft x per-sqft rate      (1.80 single / 1.95 sectional)
+ *   surcharge   = sq ft x per-sqft rate      (3.25 single / 3.40 sectional)
  *   dealer cost = net base + surcharge + dealer pack
- *   MSRP        = dealer cost x 1.85
+ *   MSRP        = dealer cost x 1.90
  *
  * Rounded to the dollar for display. Returns undefined for a model the sheet
  * does not carry, so a caller can fail loudly rather than invent a price.

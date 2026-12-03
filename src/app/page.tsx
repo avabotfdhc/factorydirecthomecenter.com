@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { SpecsDisclaimer } from "@/components/SpecsDisclaimer";
 import Image from "next/image";
-import { getApiFloorPlans, getFeaturedHomes, type ApiFloorPlan } from "@/lib/api-content";
+import { getApiFloorPlanBySlug, getApiFloorPlans, getFeaturedHomes, type ApiFloorPlan } from "@/lib/api-content";
 import { FeaturedHomes } from "@/components/FeaturedHomes";
 import { DesignerPromo, pickDesignerExample } from "@/components/DesignerPromo";
 import { HomeSearchBar } from "@/components/HomeSearchBar";
@@ -11,6 +11,8 @@ import { getSaleStatus, saleAmount, saleDeadlineLabel, saleScope } from "@/lib/s
 import { FaqJsonLd, type FaqItem } from "@/components/JsonLd";
 import { HeroCopy } from "@/components/HeroCopy";
 import { HolidaySaleBand } from "@/components/HolidaySale";
+import { SaleSpotlight } from "@/components/SaleSpotlight";
+import { pickSpotlightPhoto, spotlightSlugs } from "@/lib/sale-spotlight";
 import { HomeVideo } from "@/components/HomeVideo";
 import { OwnerIntro } from "@/components/OwnerIntro";
 import type { Metadata } from "next";
@@ -92,11 +94,28 @@ const HOME_FAQS: FaqItem[] = [
 export default async function Home() {
   const featuredHomes: ApiFloorPlan[] = await getFeaturedHomes();
   const planCount = (await getApiFloorPlans()).length;
+  // The spotlight cards lead with a photograph from the live catalogue's
+  // gallery for each home (an exterior where there is one), falling back to
+  // the price sheet's own image when the catalogue cannot be read.
+  const sale = getSaleStatus();
+  const spotlightPhotos: Record<string, string> = {};
+  if (sale.active) {
+    const details = await Promise.all(
+      spotlightSlugs().map((slug) => getApiFloorPlanBySlug(slug).catch(() => null)),
+    );
+    for (const d of details) {
+      const photo = d ? pickSpotlightPhoto(d.gallery) : "";
+      if (d && photo) spotlightPhotos[d.slug] = photo;
+    }
+  }
 
   return (
     <>
       {/* Hero */}
       <ParallaxHeroSection />
+
+      {/* The sale's twelve spotlight homes, with photos and prices. */}
+      <SaleSpotlight sale={sale} photos={spotlightPhotos} />
 
       {/* Search Bar - Separate from hero */}
       <section className="bg-[var(--color-teal)] py-4">

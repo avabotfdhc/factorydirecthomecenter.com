@@ -364,7 +364,7 @@ export default function CampaignsAdminPage() {
             </div>
             <div>
               <h4 className="font-semibold mb-2">MSRP</h4>
-              <p className="text-[var(--color-gray)]">Dealer Cost × 1.85</p>
+              <p className="text-[var(--color-gray)]">Dealer Cost × 1.90</p>
               <p className="text-[var(--color-gray)]">85% markup on dealer cost</p>
             </div>
             <div>
