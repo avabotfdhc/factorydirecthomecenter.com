@@ -4,6 +4,7 @@ import { catalogueCmsConfigured, getApiFloorPlans, getApiBlogPosts, type ApiFloo
 import { isBuildPhase, planEntriesForSitemap } from "@/lib/sitemap-catalogue";
 import { canonicalPlans } from "@/lib/plan-canonical";
 import { absoluteImageUrl } from "@/lib/image-alt";
+import { getSupabasePlanImages } from "@/lib/supabase-content";
 import { getGuide } from "@/lib/guides";
 import { getSaleStatus } from "@/lib/sale";
 
@@ -83,12 +84,25 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       };
     });
 
-  const [plans, posts] = await Promise.all([sitemapPlans(), getApiBlogPosts()]);
+  const [plans, posts, imageIndex] = await Promise.all([
+    sitemapPlans(),
+    getApiBlogPosts(),
+    getSupabasePlanImages().catch(() => new Map<string, string[]>()),
+  ]);
 
-  // Image sitemap entries: the card image plus the gallery (photos and
-  // floor-plan sheets), absolute URLs, banner first, capped per page.
-  const planImages = (plan: { image?: string; gallery?: string[] }) =>
-    [...new Set([plan.image, ...(plan.gallery || [])].filter(Boolean).map((s) => absoluteImageUrl(s)))].slice(0, 30);
+  // Image sitemap entries: the card image, then every photo of the home, then
+  // its floor-plan sheets, absolute URLs, capped per page (Google reads up to
+  // 1,000; 60 covers the largest photo set with room to spare). The list read
+  // carries no gallery, so the photos come from the CMS image index; without
+  // it a home was listed with its card image only.
+  const planImages = (plan: { slug: string; image?: string; gallery?: string[] }) =>
+    [
+      ...new Set(
+        [plan.image, ...(imageIndex.get(plan.slug) || []), ...(plan.gallery || [])]
+          .filter(Boolean)
+          .map((s) => absoluteImageUrl(s)),
+      ),
+    ].slice(0, 60);
 
   const floorPlanEntries: MetadataRoute.Sitemap = plans.map((plan) => {
     const lastModified = isoDate(plan.updatedAt);

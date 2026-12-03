@@ -17,7 +17,7 @@ import { DesignThisHome } from "@/components/DesignThisHome";
 import { CurrentHome } from "@/lib/current-home";
 import { SpecsDisclaimer } from "@/components/SpecsDisclaimer";
 import { PlanVideo } from "@/components/PlanVideo";
-import { absoluteImageUrl, planImageAlt } from "@/lib/image-alt";
+import { absoluteImageUrl, isDrawingImage, planImageAlt, planSizeLabel } from "@/lib/image-alt";
 import { isCodeNamed, planTitle } from "@/lib/page-title";
 import { canonicalPlanSlug } from "@/lib/plan-canonical";
 
@@ -125,11 +125,13 @@ export default async function FloorPlanDetail({ params }: { params: Promise<{ sl
   const narrative = buildPlanNarrative(plan, allPlans);
   const seriesCrumb = narrative.hub ? [{ name: `${narrative.hub.name} Series`, url: `/series/${narrative.hub.slug}` }] : [];
 
-  const heroAlt = planImageAlt(plan.image, plan.name, plan.homeType, 0, 1);
+  const size = planSizeLabel(plan.width, plan.length);
+  const heroAlt = planImageAlt(plan.image, plan.name, plan.homeType, 0, 1, size);
   const galleryImages = plan.gallery.map((src, i) => ({
     src,
-    alt: planImageAlt(src, plan.name, plan.homeType, i, plan.gallery.length),
+    alt: planImageAlt(src, plan.name, plan.homeType, i, plan.gallery.length, size),
   }));
+  const photoCount = plan.gallery.filter((src) => !isDrawingImage(src)).length;
 
   return (
     <div className="bg-[var(--color-cream)] text-[var(--color-charcoal)]">
@@ -164,7 +166,7 @@ export default async function FloorPlanDetail({ params }: { params: Promise<{ sl
                 alt={heroAlt}
                 // A rendered sales sheet (the only image for plans without
                 // photos) is shown whole; photos fill the frame.
-                className={`absolute inset-0 w-full h-full ${plan.floorPlanImage && plan.image === plan.floorPlanImage ? "object-contain p-3 bg-slate-50" : "object-cover"}`}
+                className={`absolute inset-0 w-full h-full ${isDrawingImage(plan.image) ? "object-contain p-3 bg-slate-50" : "object-cover"}`}
                 // Hero click opens the full gallery so buyers can page through
                 // every photo and floor-plan sheet from the first image.
                 images={galleryImages}
@@ -299,9 +301,17 @@ export default async function FloorPlanDetail({ params }: { params: Promise<{ sl
         {/* Gallery */}
         {plan.gallery.length > 1 && (
           <div className="mt-14">
-            <h2 className="font-serif text-2xl font-light mb-6">Gallery &amp; Floor Plan</h2>
+            <h2 className="font-serif text-2xl font-light mb-6">
+              {photoCount > 1 ? `${plan.name} photos & floor plan` : "Gallery & Floor Plan"}
+            </h2>
             <LightboxGallery
               images={galleryImages}
+              // The first rows render; the rest wait behind "Show all", so a
+              // home with Champion's full photo shoot (up to ~100 images) does
+              // not put every thumbnail into the page. The lightbox still
+              // pages through all of them.
+              initialCount={12}
+              containDrawings
               gridClassName="grid grid-cols-2 md:grid-cols-3 gap-4"
               imgClassName="w-full aspect-[4/3] rounded-xl border border-[var(--color-charcoal)]/8 bg-white object-cover"
               sizes="(max-width: 768px) 50vw, (max-width: 1280px) 33vw, 400px"

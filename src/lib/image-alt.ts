@@ -43,6 +43,8 @@ const ROOMS: [RegExp, string][] = [
   // Below the rooms so "kitchen-staged" is still the kitchen.
   [/\bstaged\b/, "staged interior"],
   [/\b(floor[-_ ]?plan|floorplan|plan|sales|apb|apf|lit|l-?10[12]|drawing|sheet|opt\d*)\b/, "floor plan sheet"],
+  // Champion's shoots include close-ups of the ceiling (beams, fans, trim).
+  [/\bceiling\b/, "ceiling detail"],
   [/\bdetails?\b/, "detail view"],
   // The listing's lead photo, "main-image" / "main". It is whatever the listing
   // leads with — a kitchen as often as the front of the home — so it is named
@@ -70,11 +72,43 @@ export function describeImageFile(src: string): string {
   return "";
 }
 
-/** Alt text for the i-th of n gallery images of a home. */
-export function planImageAlt(src: string, planName: string, homeType: string, i: number, n: number): string {
+/**
+ * True when a catalogue image is a drawing, a sales sheet, or a file whose name
+ * says nothing about what it shows. Those are drawn whole (object-contain on a
+ * light panel); only an image named for a room or the exterior is treated as a
+ * photo and cropped to fill a card or hero.
+ *
+ * This used to be decided by comparing the card image with the plan's drawing,
+ * and the drawing was found with a regex that also matched the storage bucket's
+ * own name ("/floor-plans/"), so every bucket image counted as a drawing: real
+ * photos were shown shrunk inside a sheet frame, and model-numbered drawings
+ * (/images/paramount/1668h22259.webp) were cropped like photos.
+ */
+export function isDrawingImage(src: string | undefined | null): boolean {
+  const s = String(src || "");
+  if (!s) return false;
+  if (/\/previews\//i.test(s)) return true; // sheets rendered from Champion's PDFs
+  const what = describeImageFile(s);
+  return what === "" || what === "floor plan sheet";
+}
+
+/** "16×76" from a width and length in feet ("16", "76'"), or "" when either is unknown. */
+export function planSizeLabel(width?: string | number | null, length?: string | number | null): string {
+  const w = parseInt(String(width ?? ""), 10);
+  const l = parseInt(String(length ?? ""), 10);
+  return w > 0 && l > 0 ? `${w}×${l}` : "";
+}
+
+/**
+ * Alt text for the i-th of n gallery images of a home. `size` ("16×76") is
+ * optional and, when given, follows the plan name, so an image found in Google
+ * Images on its own still says which home and which footprint it shows.
+ */
+export function planImageAlt(src: string, planName: string, homeType: string, i: number, n: number, size = ""): string {
   const type = (homeType || "manufactured home").toLowerCase();
   const what = describeImageFile(src);
-  const home = `${planName} ${type.includes("home") ? type : `${type} home`}`;
+  const named = size && !planName.includes(size) ? `${planName} ${size}` : planName;
+  const home = `${named} ${type.includes("home") ? type : `${type} home`}`;
   if (what) return `${home} — ${what}${n > 1 ? ` (photo ${i + 1} of ${n})` : ""}`;
   return `${home} by Champion Homes${n > 1 ? ` — photo ${i + 1} of ${n}` : ""}`;
 }

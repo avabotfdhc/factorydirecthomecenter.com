@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { isOptimizableImage } from "@/lib/image-alt";
+import { isDrawingImage, isOptimizableImage } from "@/lib/image-alt";
 import { createPortal } from "react-dom";
 
 // Click-to-enlarge for floor plans and photos. Floor-plan drawings are dense
@@ -223,6 +223,8 @@ export function LightboxGallery({
   gridClassName,
   imgClassName,
   sizes = "(max-width: 768px) 50vw, 33vw",
+  initialCount,
+  containDrawings = false,
 }: {
   images: LightboxImage[];
   gridClassName?: string;
@@ -230,8 +232,14 @@ export function LightboxGallery({
   imgClassName?: string;
   /** next/image `sizes` for the tiles, matching the grid's column widths. */
   sizes?: string;
+  /** Tiles rendered before "Show all"; every image stays in the lightbox. */
+  initialCount?: number;
+  /** Show catalogue drawings/sheets whole instead of cropping them (plan pages). */
+  containDrawings?: boolean;
 }) {
   const [openAt, setOpenAt] = useState<number | null>(null);
+  const [showAll, setShowAll] = useState(false);
+  const limit = initialCount && !showAll && images.length > initialCount + 2 ? initialCount : images.length;
   // Tiles are resized thumbnails via next/image; the wrapper carries the
   // tile's aspect ratio and chrome, the image fills it with the caller's
   // object-fit. Below the fold, so lazy-loaded.
@@ -240,7 +248,7 @@ export function LightboxGallery({
   return (
     <>
       <div className={gridClassName ?? "grid grid-cols-2 md:grid-cols-3 gap-4"}>
-        {images.map((im, i) => (
+        {images.slice(0, limit).map((im, i) => (
           <div
             key={i}
             className={`relative overflow-hidden ${tile.replace(/\bobject-(cover|contain)\b/g, "")} ${/aspect-/.test(tile) ? "" : "aspect-[4/3]"}`}
@@ -253,12 +261,24 @@ export function LightboxGallery({
               loading="lazy"
               unoptimized={!isOptimizableImage(im.src)}
               onClick={() => setOpenAt(i)}
-              className={`${fit} cursor-zoom-in`}
+              // A drawing or sheet is shown whole, never cropped like a photo.
+              className={`${containDrawings && isDrawingImage(im.src) ? "object-contain p-2 bg-slate-50" : fit} cursor-zoom-in`}
               title="Click to enlarge"
             />
           </div>
         ))}
       </div>
+      {limit < images.length && (
+        <div className="mt-6 flex justify-center">
+          <button
+            type="button"
+            onClick={() => setShowAll(true)}
+            className="rounded-md border border-[var(--color-charcoal)]/15 bg-white px-5 py-2.5 text-sm font-semibold text-[var(--color-charcoal)] hover:border-[var(--color-teal)] hover:text-[var(--color-teal)]"
+          >
+            Show all {images.length} images
+          </button>
+        </div>
+      )}
       {openAt !== null && (
         <Overlay images={images} index={openAt} onClose={() => setOpenAt(null)} onNavigate={setOpenAt} />
       )}
