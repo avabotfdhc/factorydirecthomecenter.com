@@ -214,3 +214,11 @@ test("the spotlight is twelve homes whose sale price is the sheet's retail less 
   const bucket = "https://x.supabase.co/storage/v1/object/public/floor-plans/";
   assert.equal(pickSpotlightPhoto([`${bucket}aspire/M/plans/m-floorplan.webp`, `${bucket}legacy/monroe-2840h32024.webp`]), `${bucket}legacy/monroe-2840h32024.webp`);
 });
+
+test("the sale page keeps the exclusions beside the offer while the full terms are collapsed", () => {
+  const page = readFileSync("src/app/homes-on-sale/page.tsx", "utf8");
+  const hero = page.slice(page.indexOf("<h1"), page.indexOf("saleDeadlineLabel(sale)"));
+  assert.match(hero, /Options,\s+delivery, set-up, site work, taxes and fees are extra/);
+  assert.match(hero, /SALE_SUBJECT_TO/);
+  assert.match(page, /<details[\s\S]*<SaleDisclaimer variant="full" \/>/);
+});

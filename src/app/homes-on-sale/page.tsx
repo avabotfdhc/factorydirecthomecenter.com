@@ -129,9 +129,11 @@ export default function HomesOnSalePage() {
                       <span className="sr-only"> in Auburn, Indiana</span>
                     </span>
                   </h1>
-                  <p className="text-base text-white/80 max-w-xl mx-auto mb-3">
-                    {saleAmount(sale)} off the retail base price of your new Champion home.{" "}
-                    {SALE_SUBJECT_TO}
+                  {/* The qualifier stays here, beside the claim, now that the full
+                      terms are collapsed at the bottom of the page. */}
+                  <p className="text-base text-white/90 max-w-2xl mx-auto mb-3">
+                    {saleAmount(sale)} off the retail base price of your new Champion home. Options,
+                    delivery, set-up, site work, taxes and fees are extra. {SALE_SUBJECT_TO}
                   </p>
                   <p className="text-yellow-300 font-bold mb-2 text-sm md:text-base">
                     {saleDeadlineLabel(sale)}
