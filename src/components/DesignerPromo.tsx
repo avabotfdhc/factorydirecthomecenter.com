@@ -66,7 +66,9 @@ export function DesignerPromo({
             slug={example.slug}
             src="promo_band"
             location={`${location}_image`}
-            ariaLabel={`Design ${homeLabel(example)} in your own colors`}
+            // Starts with the link's visible caption, so a voice-control user can
+            // say what they see (WCAG 2.5.3; Lighthouse label-content-name-mismatch).
+            ariaLabel={`${capital(homeLabel(example))}, drawn in ${siding.label}. Illustration; colors approximate. Design it in your own colors`}
             className="block bg-[#eaf1f5] p-4 sm:p-6"
           >
             {/* unoptimized: an SVG from our own route, cached a day at the CDN */}

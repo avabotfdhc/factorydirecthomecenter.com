@@ -382,3 +382,35 @@ export function saleTerms(status: SaleStatus = getSaleStatus()): string[] {
 export function salePriceFor(msrp: number, discountPercent: number): number {
   return Math.round(msrp * (1 - discountPercent / 100));
 }
+
+/**
+ * The buyer's questions about the running offer, answered from the same terms
+ * the sale page prints (2026-12-02). Rendered on /homes-on-sale with FAQPage
+ * markup so a search or answer engine quotes our wording, not a guess. Empty
+ * when no offer is running. No dollar figures, no countdown wording.
+ */
+export function saleFaqs(status: SaleStatus = getSaleStatus()): Array<{ question: string; answer: string }> {
+  if (!status.active) return [];
+  const amount = saleAmount(status);
+  const scope = saleScope(status);
+  return [
+    {
+      question: `What is the ${status.name}?`,
+      answer: `${amount} off the retail base price on ${scope}, on new homes ordered through Factory Direct Homes Center in Auburn, Indiana, through ${status.endDateLabel}. ${SALE_SUBJECT_TO}`,
+    },
+    {
+      question: "How do I get the sale price on a home?",
+      answer: `Choose a floor plan, pick your options and colors, then sign a purchase agreement and place the required deposit by ${status.endDateLabel}${saleProductionClause(status)}. Call us or request a quote on any floor plan and we will write it up line by line.`,
+    },
+    {
+      question: "What does the discount apply to, and what is extra?",
+      answer: `The discount applies to the retail base price of the home only. ${RETAIL_PRICE_DEFINITION} Factory options and upgrades, freight and delivery, set-up, foundation and site work, taxes, title and fees are priced separately.`,
+    },
+    {
+      question: status.allHomes ? "Does the sale cover every floor plan?" : "Which floor plans are in the sale?",
+      answer: status.allHomes
+        ? "Yes. It covers every Champion Home Builders manufactured and modular floor plan we carry, in single wide, double wide and modular."
+        : "It covers select new Champion manufactured and modular floor plans, and the discount varies by plan. The sale page lists them.",
+    },
+  ];
+}

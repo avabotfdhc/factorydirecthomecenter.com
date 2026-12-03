@@ -28,6 +28,7 @@ import { LENDER_NO_RECOMMENDATION, CONTRACTOR_NO_RECOMMENDATION } from "@/lib/re
 import { FACTORY_DIRECT_FAQ } from "./factory-direct";
 import { getAllPages } from "./pages";
 import { guides } from "./guides";
+import { getSaleStatus, saleAmount, saleScope, SALE_SUBJECT_TO, type SaleStatus } from "./sale";
 
 const DAY_SHORT: Record<string, string> = {
   Monday: "Mon", Tuesday: "Tue", Wednesday: "Wed", Thursday: "Thu", Friday: "Fri", Saturday: "Sat", Sunday: "Sun",
@@ -52,7 +53,7 @@ export function hoursLines(): string[] {
 }
 
 /** The whole document. Pure: same inputs, same text. */
-export function buildLlmsText(): string {
+export function buildLlmsText(sale: SaleStatus = getSaleStatus()): string {
   const address = `${BUSINESS.streetAddress}, ${BUSINESS.city}, ${BUSINESS.region} ${BUSINESS.postalCode}`;
   const states = BUSINESS.states;
   const stateList = `${states.slice(0, -1).join(", ")} and ${states[states.length - 1]}`;
@@ -102,6 +103,18 @@ export function buildLlmsText(): string {
     "",
     ...series,
     "",
+    // The running offer, from sale.ts, so an answer engine quotes the same
+    // terms as the sale page; the section is absent when no offer is running.
+    ...(sale.active
+      ? [
+          "## Current sales event",
+          "",
+          `${sale.name}: ${saleAmount(sale)} off the retail base price on ${saleScope(sale)}, through ${sale.endDateLabel}. ` +
+            `A signed purchase agreement and deposit by that date qualify. Options, delivery, set-up, site work, taxes and fees are priced separately. ` +
+            `${SALE_SUBJECT_TO} Full terms: [${sale.name}](${SITE_URL}/homes-on-sale).`,
+          "",
+        ]
+      : []),
     "## What “factory direct” means here",
     "",
     FACTORY_DIRECT_FAQ.a,

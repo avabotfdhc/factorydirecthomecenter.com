@@ -2642,3 +2642,34 @@ has a top margin equal to the header's height. That moves page content down by
 the header's height while a sale runs, which is what the bar was always meant
 to do. Checked by screenshot on `/` and `/homes-on-sale` at 1280px and on `/`
 at 390px.
+
+# The sale page says what the offer is in markup too (2026-12-02)
+
+Kyle asked for the sale work to be checked for SEO, speed and answer engines
+before merging. What was added, all driven by `src/lib/sale.ts` so it stops
+with the phase:
+
+- `saleSchemaGraph()` (`src/lib/sale-schema.ts`): one `@graph` on
+  `/homes-on-sale`, a `WebPage` whose `mainEntity` is an `Offer` with
+  `validFrom` / `validThrough` and `offeredBy: businessRef()`. **Not** an
+  Event/SaleEvent (Google's event guidelines exclude sales), not a Product, and
+  no price while prices are hidden.
+- `saleFaqs()`: four questions answered from the terms, rendered by
+  `FAQSection` (which emits the FAQPage node) above the sales-alert form.
+- `/llms.txt` gains a "Current sales event" section while a phase runs, and the
+  route revalidates hourly.
+- A themed phase passes its own share image to `genMeta`
+  (`public/images/sale/christmas-sale-share.jpg`, 1200x630), so a link posted
+  on Facebook shows the offer.
+- Two Lighthouse accessibility findings that predate the sale work: the review
+  stars' `aria-label` sat on a plain `div` (now `role="img"`), and the designer
+  promo link's `aria-label` did not contain its visible caption (WCAG 2.5.3).
+
+Measured on `next start` (Lighthouse 13 mobile, three runs): homepage
+accessibility 97 to 100, best practices and SEO 100 on `/` and
+`/homes-on-sale`, CLS 0; homepage performance 84 to 91 against 87 to 89 for
+`main` built the same way, i.e. no change beyond run-to-run noise. Two traps:
+`pkill -f "next start"` does not stop the server (the process is
+`next-server`), and a rebuild without `rm -rf .next` served the old prerender,
+so the first "after" run measured the old page.
+

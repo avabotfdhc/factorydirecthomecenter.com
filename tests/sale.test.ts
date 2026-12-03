@@ -143,3 +143,46 @@ test("public sale copy carries no MSRP, limited-time or last-chance wording", ()
     assert.doesNotMatch(text, /limited[- ]time|last chance|don.t miss out|days left|ends (today|tomorrow)/i, file);
   }
 });
+
+// ---- Sale FAQs, structured data and the llms.txt section (2026-12-02) ----
+
+test("sale FAQs come from the running terms and carry no dollar figure or pressure wording", async () => {
+  const { saleFaqs, saleStatusForDay } = await import("../src/lib/sale");
+  const faqs = saleFaqs(saleStatusForDay("2026-12-10"));
+  assert.equal(faqs.length, 4);
+  const text = faqs.map((f) => `${f.question} ${f.answer}`).join(" ");
+  assert.match(text, /25% off the retail base price/);
+  assert.match(text, /December 31, 2026/);
+  assert.match(text, /subject to change and subject to availability/i);
+  assert.doesNotMatch(text, /\$\d/);
+  assert.doesNotMatch(text, /\bMSRP\b|limited time|last chance|days left|don.t miss/i);
+  assert.deepEqual(saleFaqs(saleStatusForDay("2027-02-15")), []);
+});
+
+test("the sale page graph is a WebPage plus an Offer sold by the canonical business, with no price", async () => {
+  const { saleSchemaGraph } = await import("../src/lib/sale-schema");
+  const { saleStatusForDay } = await import("../src/lib/sale");
+  const { BUSINESS_ID } = await import("../src/lib/business");
+  const graph = saleSchemaGraph(saleStatusForDay("2026-12-10"));
+  assert.ok(graph);
+  const nodes = graph["@graph"] as Array<Record<string, unknown>>;
+  const page = nodes.find((n) => n["@type"] === "WebPage");
+  const offer = nodes.find((n) => n["@type"] === "Offer");
+  assert.ok(page && offer);
+  assert.deepEqual(page.mainEntity, { "@id": offer["@id"] });
+  assert.equal(offer.validFrom, "2026-12-01");
+  assert.equal(offer.validThrough, "2026-12-31");
+  assert.equal((offer.offeredBy as Record<string, unknown>)["@id"], BUSINESS_ID);
+  const json = JSON.stringify(graph);
+  assert.doesNotMatch(json, /"price"|\$\d|SaleEvent|"Event"|"Product"/);
+  assert.equal(saleSchemaGraph(saleStatusForDay("2027-02-15")), null);
+});
+
+test("llms.txt names the running sale and drops the section when none is running", async () => {
+  const { buildLlmsText } = await import("../src/lib/llms-text");
+  const { saleStatusForDay } = await import("../src/lib/sale");
+  const during = buildLlmsText(saleStatusForDay("2026-12-10"));
+  assert.match(during, /## Current sales event/);
+  assert.match(during, /25% off the retail base price/);
+  assert.doesNotMatch(buildLlmsText(saleStatusForDay("2027-02-15")), /## Current sales event/);
+});

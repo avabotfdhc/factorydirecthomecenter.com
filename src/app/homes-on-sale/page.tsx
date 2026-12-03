@@ -13,7 +13,10 @@ import { SalesAlertForm } from "@/components/SalesAlertForm";
 import { SaleHomesGrid } from "./SaleHomesGrid";
 import { AllSaleHomesTable } from "./AllSaleHomesTable";
 import { saleHomes, saleListings } from "@/lib/sale-homes";
-import { getSaleStatus, saleAmount, saleDeadlineLabel, saleScope, SALE_SUBJECT_TO } from "@/lib/sale";
+import { getSaleStatus, saleAmount, saleDeadlineLabel, saleFaqs, saleScope, SALE_SUBJECT_TO } from "@/lib/sale";
+import { saleSchemaGraph } from "@/lib/sale-schema";
+import { FAQSection } from "@/components/FAQSection";
+import { StructuredData } from "@/lib/seo";
 import { CartoonTree, HolidayGarland } from "@/components/HolidaySale";
 import { SHOW_SALE_PRICES } from "@/lib/price-visibility";
 
@@ -34,6 +37,8 @@ import { SHOW_SALE_PRICES } from "@/lib/price-visibility";
 // event's first morning was served the ended Summer event at 25% — a
 // discount higher than the one actually running.
 export const revalidate = 300;
+
+const CHRISTMAS_SHARE_IMAGE = "/images/sale/christmas-sale-share.jpg";
 
 export function generateMetadata() {
   const sale = getSaleStatus();
@@ -57,15 +62,24 @@ export function generateMetadata() {
       "modular home sale",
     ],
     url: "/homes-on-sale",
+    // A themed event gets its own share card, so a link posted on Facebook
+    // shows the offer rather than the stock exterior.
+    ...(sale.theme === "christmas" && {
+      image: CHRISTMAS_SHARE_IMAGE,
+      imageAlt: `${sale.name}: ${saleAmount(sale)} off retail on ${saleScope(sale)} at Factory Direct Homes Center, Auburn, Indiana`,
+    }),
   });
 }
 
 export default function HomesOnSalePage() {
   // Recomputed per render (not per build) so an ISR refresh picks up the flip.
   const sale = getSaleStatus();
+  const schema = saleSchemaGraph(sale, sale.theme === "christmas" ? CHRISTMAS_SHARE_IMAGE : undefined);
+  const faqs = saleFaqs(sale);
 
   return (
-    <div className="min-h-screen bg-white">      {/* Hero */}
+    <div className="min-h-screen bg-white">
+      {schema && <StructuredData data={schema} />}      {/* Hero */}
       {sale.theme === "christmas" && <HolidayGarland />}
       <section className="relative w-full min-h-[400px] md:min-h-[450px] flex items-center">
         <div className="absolute inset-0">
@@ -292,6 +306,9 @@ export default function HomesOnSalePage() {
           </FadeIn>
         </div>
       </section>
+
+      {/* The offer's own questions, with FAQPage markup from FAQSection. */}
+      {faqs.length > 0 && <FAQSection title="Sale Questions" faqs={faqs} />}
 
       {/* Sales alert */}
       <section className="py-16 bg-gradient-to-r from-[#1a365d] to-[#2c7a7b]">
