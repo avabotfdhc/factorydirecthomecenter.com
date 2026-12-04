@@ -222,3 +222,19 @@ test("the sale page keeps the exclusions beside the offer while the full terms a
   assert.match(hero, /SALE_SUBJECT_TO/);
   assert.match(page, /<details[\s\S]*<SaleDisclaimer variant="full" \/>/);
 });
+
+// ---- Spotlight dollar figures are off (Kyle, 2026-12-03: "pull down all pricing") ----
+test("the spotlight cards publish no dollar figure while SHOW_SPOTLIGHT_PRICES is off", async () => {
+  const { SHOW_SPOTLIGHT_PRICES, SHOW_SALE_PRICES } = await import("../src/lib/price-visibility");
+  assert.equal(SHOW_SPOTLIGHT_PRICES, false);
+  assert.equal(SHOW_SALE_PRICES, false);
+  const fs = await import("node:fs");
+  const src = fs.readFileSync(new URL("../src/components/SaleSpotlight.tsx", import.meta.url), "utf8");
+  // every formatUsd call sits inside the SHOW_SPOTLIGHT_PRICES branch
+  const gate = src.indexOf("{SHOW_SPOTLIGHT_PRICES ? (");
+  const elseBranch = src.indexOf(") : (", gate);
+  assert.ok(gate > 0 && elseBranch > gate);
+  for (const m of src.matchAll(/formatUsd\(/g)) {
+    assert.ok(m.index! > gate && m.index! < elseBranch, "formatUsd outside the price gate");
+  }
+});

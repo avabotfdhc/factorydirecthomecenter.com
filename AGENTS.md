@@ -2705,3 +2705,14 @@ Three requests after the first Christmas version went live:
   `<details>`: collapsed, but in the page for readers and crawlers. Do not
   collapse the short qualifier too.
 
+
+# Spotlight prices are off again (Kyle, 2026-12-03, evening)
+
+Hours after the twelve spotlight prices went live Kyle asked for all home
+pricing to come down: "They seem incorrect." `SHOW_SPOTLIGHT_PRICES` in
+`src/lib/price-visibility.ts` is `false`; the cards keep their photos, "25% off
+retail" and the quote button, and show no dollar figure. The site again
+publishes no home price anywhere. Do not turn it back on until Kyle has checked
+every figure against his current price sheet and says so. The twelve price ads
+and the Spotlight artwork board carry the same figures and should not be used
+until then. `tests/sale.test.ts` holds the gate.
