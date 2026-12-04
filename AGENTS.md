@@ -2716,3 +2716,14 @@ publishes no home price anywhere. Do not turn it back on until Kyle has checked
 every figure against his current price sheet and says so. The twelve price ads
 and the Spotlight artwork board carry the same figures and should not be used
 until then. `tests/sale.test.ts` holds the gate.
+
+# The price sheet is December 2026's (Kyle, 2026-12-03)
+
+The spotlight prices looked wrong to Kyle because `src/lib/price-sheet.ts` was
+still September's. He sent `FDHC_Dec-2026-Price-sheet.xlsx`; all 147 rows
+(model, size, sq ft, net base, pack) are identical to September's, and only the
+Controls block changed: single surcharge 1.80 to 3.25 per sq ft, sectional 1.95
+to 3.40, MSRP multiplier 1.85 to 1.87. With those, `msrpFor()` matches the
+sheet's MSRP column to the dollar for every model (checked by script). When a
+new sheet arrives, compare every row and the Controls block before anything
+else. `SHOW_SPOTLIGHT_PRICES` stays off until Kyle says to turn it on.

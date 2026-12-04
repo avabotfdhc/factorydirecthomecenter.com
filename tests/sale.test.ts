@@ -201,7 +201,7 @@ test("the spotlight is twelve homes whose sale price is the sheet's retail less 
     assert.ok(h.listing.slug, h.title);
   }
   const brighton = homes.find((h) => h.title === "Aspire Brighton");
-  assert.deepEqual([brighton?.retail, brighton?.salePrice, brighton?.size], [115069, 86302, "28 x 52"]);
+  assert.deepEqual([brighton?.retail, brighton?.salePrice, brighton?.size], [120074, 90056, "28 x 52"]);
   assert.equal(homes[0].title, "Aspire 14x52 Single Wide");
   assert.deepEqual(spotlightHomes(saleStatusForDay("2027-02-15")), []);
   // an exterior wins, a drawing never does
