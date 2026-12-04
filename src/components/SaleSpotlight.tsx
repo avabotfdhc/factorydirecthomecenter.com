@@ -5,6 +5,7 @@ import { PricingDisclaimer } from "@/components/Pricing";
 import { BUSINESS, dialable } from "@/lib/business";
 import { shortImageSrc } from "@/lib/image-src";
 import { formatUsd } from "@/lib/sale-homes";
+import { SHOW_SPOTLIGHT_PRICES } from "@/lib/price-visibility";
 import { RETAIL_PRICE_DEFINITION, SALE_SUBJECT_TO, saleAmount, saleTerms, type SaleStatus } from "@/lib/sale";
 import { spotlightHomes } from "@/lib/sale-spotlight";
 
@@ -37,7 +38,7 @@ export function SaleSpotlight({
             12 Homes at {amount} Off Retail
           </h2>
           <p className="text-base text-[#374151] max-w-3xl mx-auto">
-            Sale prices are for the base home, through {sale.endDateLabel}. Options, delivery, set-up, site work,
+            {amount} off our retail price of the base home, through {sale.endDateLabel}. Options, delivery, set-up, site work,
             taxes and fees are extra. {SALE_SUBJECT_TO} The same {amount} applies to every other Champion floor
             plan we carry.
           </p>
@@ -69,11 +70,20 @@ export function SaleSpotlight({
                   <p className="mt-1 text-sm text-[#374151]">
                     {listing.beds} bed · {listing.baths} bath · {listing.sqft.toLocaleString("en-US")} sq. ft. · {size}
                   </p>
-                  <p className="mt-4 text-xs font-bold uppercase tracking-wide text-[#166534]">Sale price, base home</p>
-                  <p className="text-4xl font-bold tracking-tight text-[#14532d]">{formatUsd(salePrice)}</p>
-                  <p className="mt-1 text-sm text-[#374151]">
-                    {amount} off our retail price of {formatUsd(retail)}
-                  </p>
+                  {SHOW_SPOTLIGHT_PRICES ? (
+                    <>
+                      <p className="mt-4 text-xs font-bold uppercase tracking-wide text-[#166534]">Sale price, base home</p>
+                      <p className="text-4xl font-bold tracking-tight text-[#14532d]">{formatUsd(salePrice)}</p>
+                      <p className="mt-1 text-sm text-[#374151]">
+                        {amount} off our retail price of {formatUsd(retail)}
+                      </p>
+                    </>
+                  ) : (
+                    <>
+                      <p className="mt-4 text-2xl font-bold tracking-tight text-[#14532d]">{amount} off retail</p>
+                      <p className="mt-1 text-sm text-[#374151]">Base home. Ask for a written, line-item quote.</p>
+                    </>
+                  )}
                   <div className="mt-5 flex flex-wrap gap-2">
                     <GetPricingButton
                       modelName={`${title} (${listing.modelNo})`}

@@ -17,3 +17,12 @@
 // The catalogue's own prices are governed separately by SHOW_PRICES in
 // src/lib/api-content.ts, which has been false since before this.
 export const SHOW_SALE_PRICES = false;
+
+/**
+ * Dollar figures on the twelve sale-spotlight cards on the homepage
+ * (src/components/SaleSpotlight.tsx). Off since 2026-12-03: Kyle asked for all
+ * home pricing to come down because the figures looked incorrect. The cards
+ * keep their photos, the percentage and the quote button. Turn this on only
+ * after he has checked every figure against his current price sheet.
+ */
+export const SHOW_SPOTLIGHT_PRICES = false;
