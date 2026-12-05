@@ -46,7 +46,7 @@ export function BlogPostTemplate({ post, children }: BlogPostTemplateProps) {
       />
 
       {/* Hero */}
-      <section className="relative pt-32 pb-20 lg:pt-40 lg:pb-28 bg-[var(--color-charcoal)] grain-overlay text-white">
+      <section className="relative pt-10 pb-12 lg:pt-12 lg:pb-12 bg-[var(--color-charcoal)] grain-overlay text-white">
         <div className="absolute inset-0">
           <Image
             src={post.heroImage}

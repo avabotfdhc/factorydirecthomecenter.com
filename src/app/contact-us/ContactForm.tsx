@@ -185,9 +185,9 @@ export default function ContactForm() {
         </div>
       </section>
 
-      <section className="py-24 lg:py-32">
+      <section className="py-12 lg:py-16">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
             <div>
               <div className="decorative-line mb-6" />
               <H2 className="font-serif text-3xl lg:text-4xl font-light tracking-tight mb-8">Visit Our Showroom</H2>

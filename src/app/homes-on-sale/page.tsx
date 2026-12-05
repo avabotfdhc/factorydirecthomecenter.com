@@ -277,7 +277,7 @@ export default function HomesOnSalePage() {
       </div>
 
       {/* Every home on the price sheet, not just the featured ones */}
-      <section id="all-homes" className="bg-white border-t border-gray-200 py-14 scroll-mt-24">
+      <section id="all-homes" className="bg-white border-t border-gray-200 py-10 scroll-mt-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <H2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-3">
             Every Floor Plan on Sale
@@ -314,7 +314,7 @@ export default function HomesOnSalePage() {
       {faqs.length > 0 && <FAQSection title="Sale Questions" faqs={faqs} />}
 
       {/* Sales alert */}
-      <section className="py-16 bg-gradient-to-r from-[#1a365d] to-[#2c7a7b]">
+      <section className="py-10 bg-gradient-to-r from-[#1a365d] to-[#2c7a7b]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <FadeIn>
             <h2 className="text-3xl font-bold text-white mb-4">

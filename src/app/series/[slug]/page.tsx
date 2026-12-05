@@ -106,7 +106,7 @@ export default async function SeriesHubPage({ params }: { params: Promise<{ slug
 
       {/* The homes come straight after the hero, ahead of "What you get": a
           visitor who picked a series is looking for its plans (Kyle, 2026-12-05). */}
-      <section className="pt-8 pb-16 lg:pt-10 lg:pb-20 bg-white border-y border-[var(--color-charcoal)]/8">
+      <section className="pt-8 pb-10 lg:pt-10 lg:pb-14 bg-white border-y border-[var(--color-charcoal)]/8">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
             <H2 className="font-serif text-2xl lg:text-3xl font-light tracking-tight">
@@ -173,7 +173,7 @@ export default async function SeriesHubPage({ params }: { params: Promise<{ slug
         </div>
       </section>
 
-      <section className="py-16 lg:py-20">
+      <section className="py-10 lg:py-14">
         <div className="max-w-7xl mx-auto px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-3 gap-12">
           <div className="lg:col-span-2">
             <div className="decorative-line mb-6" />
@@ -204,7 +204,7 @@ export default async function SeriesHubPage({ params }: { params: Promise<{ slug
         </div>
       </section>
 
-      <section className="py-16">
+      <section className="py-10">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <p className="text-xs font-bold tracking-[0.2em] uppercase text-[var(--color-gray)] mb-4">Other series</p>
           <div className="flex flex-wrap gap-3">
@@ -219,7 +219,7 @@ export default async function SeriesHubPage({ params }: { params: Promise<{ slug
             ))}
           </div>
 
-          <SpecsDisclaimer className="mt-16 max-w-3xl mx-auto text-center" />
+          <SpecsDisclaimer className="mt-10 max-w-3xl mx-auto text-center" />
         </div>
       </section>
     </>

@@ -63,7 +63,7 @@ export default function BuyersGuidePage() {
         </div>
       </section>
 
-      <section className="py-16 bg-white">
+      <section className="py-10 bg-white">
         <div className="max-w-4xl mx-auto px-6 lg:px-8">
           <FadeIn direction="up">
             <div className="prose prose-lg max-w-none">
@@ -180,7 +180,7 @@ export default function BuyersGuidePage() {
 
       <FAQSection title="Buyer's Guide FAQs" subtitle="Common questions from first-time manufactured home buyers" faqs={guideFAQs} showSchema={false} />
 
-      <section className="py-16 bg-[var(--color-cream-dark)]">
+      <section className="py-10 bg-[var(--color-cream-dark)]">
         <div className="max-w-7xl mx-auto px-6 lg:px-8 text-center">
           <H3 className="font-serif text-2xl font-semibold mb-6">Ready to Take the Next Step?</H3>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -191,7 +191,7 @@ export default function BuyersGuidePage() {
       </section>
 
       {/* The contractor list is information, never a recommendation — see src/lib/referrals.ts */}
-      <section className="pb-16 px-6 lg:px-8">
+      <section className="pb-10 px-6 lg:px-8">
         <div className="max-w-4xl mx-auto">
           <NoRecommendationNotice subject="contractors" />
         </div>

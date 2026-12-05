@@ -53,7 +53,7 @@ export default function FAQPage() {
         </div>
       </section>
 
-      <div className="max-w-4xl mx-auto px-6 lg:px-8 py-16 space-y-14">
+      <div className="max-w-4xl mx-auto px-6 lg:px-8 py-10 space-y-10">
         {GROUPS.map((g) => (
           <section key={g.id} id={g.id} aria-labelledby={`${g.id}-heading`}>
             <h2 id={`${g.id}-heading`} className="font-serif text-3xl font-light mb-6">{g.title}</h2>

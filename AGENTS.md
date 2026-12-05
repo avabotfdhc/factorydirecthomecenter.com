@@ -2761,3 +2761,21 @@ hero starts on the first screen on every page checked. Not changed: the
 homepage, plan detail pages and blog posts, which have no padded hero band.
 A new page's hero uses `py-10 lg:py-12`; do not copy `pt-32` from an old diff.
 
+**Third pass, same day: the space between sections** ("yes they do have tons
+of wasted space, please look again"). Trimming heroes was not the whole of it:
+56 sections carried `py-24 lg:py-32`, so two adjacent sections put 256px of
+blank page between them on desktop, and heading blocks sat on `mb-16`/`mb-20`.
+One scripted pass over `src/` (admin and `/design-system` excluded) mapped the
+big values down: section padding to `py-12 lg:py-16` (`py-16`/`py-14` to
+`py-10`, `lg:py-20`/`lg:py-24` to `lg:py-14`), `mb|mt-14..20` to `10`/`12`,
+`gap-16` and `space-y-12..16` to `10`. Blog posts got the short hero too (the
+second pass had skipped `BlogPostTemplate`). **Plan pages:** `PlanNarrative`
+ran as one `max-w-3xl` column that left 40% of every desktop screen empty; it
+is two CSS columns from `lg` up, each section `break-inside-avoid`. Measured
+on the dev server at 1343px, whole-page length before / after: `/` 15,889 /
+14,618, `/about` 9,052 / 8,026, `/locations/auburn` 5,085 / 4,717, a Prime
+plan page 6,100 / 5,111, `/financing` 9,146 / 8,314, `/guides/pricing` 7,612 /
+6,612. New sections use `py-12 lg:py-16`; `py-24 lg:py-32` should not return.
+The one large value left on purpose is `pb-24` on the catalogue grid, which
+clears the sticky compare bar.
+

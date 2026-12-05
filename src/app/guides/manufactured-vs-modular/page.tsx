@@ -94,7 +94,7 @@ export default function ManufacturedVsModularPage() {
       </section>
 
       {/* Comparison table */}
-      <section className="py-14 lg:py-20 bg-white">
+      <section className="py-10 lg:py-14 bg-white">
         <div className="max-w-5xl mx-auto px-6 lg:px-8">
           <H2 className="font-serif text-3xl font-light mb-6">Side-by-Side Comparison</H2>
           <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Side-by-side comparison table">
@@ -158,7 +158,7 @@ export default function ManufacturedVsModularPage() {
       <FAQSection title="Common Questions" subtitle="Manufactured, modular, and mobile homes" faqs={faqs} showSchema={false} />
 
       {/* CTA */}
-      <section className="py-16 bg-[var(--color-charcoal)] text-white">
+      <section className="py-10 bg-[var(--color-charcoal)] text-white">
         <div className="max-w-4xl mx-auto px-6 lg:px-8 text-center">
           <H2 className="font-serif text-3xl font-light mb-4">Not Sure Which Is Right for You?</H2>
           <p className="text-white/60 mb-8 max-w-2xl mx-auto">

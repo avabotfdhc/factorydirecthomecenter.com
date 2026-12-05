@@ -72,7 +72,7 @@ export function HomeTypeLanding({ eyebrow, heading, headingAccent, intro, plans,
         </div>
       </section>
 
-      <section className="max-w-7xl mx-auto px-6 lg:px-8 pt-6 lg:pt-8 pb-16 lg:pb-20">
+      <section className="max-w-7xl mx-auto px-6 lg:px-8 pt-6 lg:pt-8 pb-10 lg:pb-14">
         {plans.length === 0 ? (
           <p className="text-[var(--color-gray)]">
             Our floor plans are being updated. <Link href="/floor-plans" className="text-[var(--color-teal)] underline underline-offset-4">Browse every plan</Link> or{" "}
@@ -90,7 +90,7 @@ export function HomeTypeLanding({ eyebrow, heading, headingAccent, intro, plans,
       </section>
 
       <section className="bg-white border-y border-[var(--color-charcoal)]/5">
-        <div className="max-w-5xl mx-auto px-6 lg:px-8 py-16 grid gap-10 md:grid-cols-2">
+        <div className="max-w-5xl mx-auto px-6 lg:px-8 py-10 grid gap-10 md:grid-cols-2">
           {points.map((p) => (
             <div key={p.title}>
               <h2 className="font-serif text-2xl font-light mb-3">{p.title}</h2>
@@ -98,7 +98,7 @@ export function HomeTypeLanding({ eyebrow, heading, headingAccent, intro, plans,
             </div>
           ))}
         </div>
-        <div className="max-w-5xl mx-auto px-6 lg:px-8 pb-16">
+        <div className="max-w-5xl mx-auto px-6 lg:px-8 pb-10">
           <h2 className="font-serif text-2xl font-light mb-4">Keep reading</h2>
           <ul className="flex flex-wrap gap-x-6 gap-y-3 text-sm">
             {related.map((r) => (

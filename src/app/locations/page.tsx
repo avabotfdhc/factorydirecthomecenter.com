@@ -153,7 +153,7 @@ export default function LocationsPage() {
       </section>
 
       {/* Delivery zones */}
-      <section className="py-20 lg:py-24 bg-[var(--color-cream-dark)]">
+      <section className="py-12 lg:py-14 bg-[var(--color-cream-dark)]">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <H2 className="font-serif text-4xl lg:text-5xl font-light tracking-tight mb-4">
             How Far We Deliver
@@ -237,7 +237,7 @@ export default function LocationsPage() {
       </section>
 
       {/* Showroom map: the pin, with Get Directions for the drive from the buyer's door */}
-      <section className="py-20 lg:py-24 bg-white" aria-labelledby="locator-heading">
+      <section className="py-12 lg:py-14 bg-white" aria-labelledby="locator-heading">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <H2 id="locator-heading" className="font-serif text-4xl lg:text-5xl font-light tracking-tight mb-4">
             How Far Is the Showroom From You?
@@ -272,7 +272,7 @@ export default function LocationsPage() {
       </section>
 
       {/* Cities, grouped by state then zone */}
-      <section className="py-24 lg:py-32">
+      <section className="py-12 lg:py-16">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <H2 className="font-serif text-4xl lg:text-5xl font-light tracking-tight mb-12">
             Areas We Serve
@@ -285,7 +285,7 @@ export default function LocationsPage() {
             if (inState.length === 0) return null;
 
             return (
-              <div key={state} className="mb-16 last:mb-0">
+              <div key={state} className="mb-10 last:mb-0">
                 <H3 className="font-serif text-3xl lg:text-4xl font-light tracking-tight mb-8 pb-4 border-b border-[var(--color-charcoal)]/10">
                   {state}
                 </H3>
@@ -324,7 +324,7 @@ export default function LocationsPage() {
       </section>
 
       {/* CTA */}
-      <section className="py-24 lg:py-32 bg-[var(--color-cream-dark)]">
+      <section className="py-12 lg:py-16 bg-[var(--color-cream-dark)]">
         <div className="max-w-4xl mx-auto px-6 lg:px-8 text-center">
           <H2 className="font-serif text-4xl lg:text-5xl font-light tracking-tight mb-6">
             Don&apos;t See Your City?

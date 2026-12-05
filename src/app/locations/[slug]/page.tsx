@@ -93,9 +93,9 @@ export default async function CountyPage({ params }: { params: Promise<{ slug: s
         </div>
       </section>
 
-      <section className="py-24 lg:py-32">
+      <section className="py-12 lg:py-16">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
             <div>
               <div className="decorative-line mb-6" />
               <H2 className="font-serif text-4xl lg:text-5xl font-light tracking-tight mb-8">
@@ -155,7 +155,7 @@ export default async function CountyPage({ params }: { params: Promise<{ slug: s
         </div>
       </section>
 
-      <section className="py-20 bg-white border-y border-[var(--color-charcoal)]/8">
+      <section className="py-12 bg-white border-y border-[var(--color-charcoal)]/8">
         <div className="max-w-4xl mx-auto px-6 lg:px-8">
           <H2 className="font-serif text-3xl lg:text-4xl font-light tracking-tight mb-6">
             Zoning &amp; permits in <span className="italic text-[var(--color-teal)]">{c.county}</span>
@@ -178,8 +178,8 @@ export default async function CountyPage({ params }: { params: Promise<{ slug: s
       </section>
 
       {c.sections && c.sections.length > 0 && (
-        <section className="py-20 lg:py-24">
-          <div className="max-w-4xl mx-auto px-6 lg:px-8 space-y-12">
+        <section className="py-12 lg:py-14">
+          <div className="max-w-4xl mx-auto px-6 lg:px-8 space-y-10">
             {c.sections.map((sec) => (
               <div key={sec.heading}>
                 <H2 className="font-serif text-3xl font-light mb-5">{sec.heading}</H2>
@@ -195,7 +195,7 @@ export default async function CountyPage({ params }: { params: Promise<{ slug: s
       )}
 
       {c.contacts && c.contacts.length > 0 && (
-        <section className="py-20 lg:py-24 bg-[var(--color-cream-dark)]">
+        <section className="py-12 lg:py-14 bg-[var(--color-cream-dark)]">
           <div className="max-w-4xl mx-auto px-6 lg:px-8">
             <H2 className="font-serif text-3xl lg:text-4xl font-light tracking-tight mb-4">
               Who to call <span className="italic text-[var(--color-teal)]">in {c.county}</span>
@@ -224,7 +224,7 @@ export default async function CountyPage({ params }: { params: Promise<{ slug: s
       )}
 
       {(relatedPosts.length || c.faqs?.length) ? (
-        <section className="py-20">
+        <section className="py-12">
           <div className="max-w-4xl mx-auto px-6 lg:px-8">
             {relatedPosts.length > 0 && (
               <div className="mb-12">
@@ -264,7 +264,7 @@ export default async function CountyPage({ params }: { params: Promise<{ slug: s
         </section>
       ) : null}
 
-      <section className="py-24 lg:py-32 bg-[var(--color-charcoal)] grain-overlay text-white">
+      <section className="py-12 lg:py-16 bg-[var(--color-charcoal)] grain-overlay text-white">
         <div className="max-w-4xl mx-auto px-6 lg:px-8 text-center">
           <H2 className="font-serif text-4xl lg:text-5xl font-light tracking-tight mb-6">
             Get a line-item quote for<br />

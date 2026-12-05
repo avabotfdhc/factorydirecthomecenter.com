@@ -46,9 +46,12 @@ export function PlanNarrative({ narrative, planName, planSlug }: { narrative: Na
   const { sections, twin, sibling, related, guides, locations, hub } = narrative;
   return (
     <>
-      <div className="mt-14 max-w-3xl">
-        {sections.map((s, i) => (
-          <section key={s.heading} className={i === 0 ? "" : "mt-10"}>
+      {/* Two columns from the lg breakpoint: as one max-w-3xl column the text
+          used 60% of the page and left the rest of every screen blank (Kyle,
+          2026-12-05). A section never splits across the two columns. */}
+      <div className="mt-10 lg:columns-2 lg:gap-12">
+        {sections.map((s) => (
+          <section key={s.heading} className="mb-8 break-inside-avoid">
             <h2 className={h2}>{s.heading}</h2>
             {s.paragraphs.map((text) => (
               <p key={text} className={p}>{text}</p>
@@ -83,7 +86,7 @@ export function PlanNarrative({ narrative, planName, planSlug }: { narrative: Na
         ))}
 
         {(twin || sibling) && (
-          <section className="mt-10">
+          <section className="mb-8 break-inside-avoid">
             <h2 className={h2}>Also available as</h2>
             {twin && (
               <p className={p}>
@@ -104,7 +107,7 @@ export function PlanNarrative({ narrative, planName, planSlug }: { narrative: Na
           </section>
         )}
 
-        <section className="mt-10">
+        <section className="mb-8 break-inside-avoid">
           <h2 className={h2}>Before you order: guides for this home</h2>
           <ul className="list-disc pl-6 text-[var(--color-charcoal)]/80 leading-relaxed [&_li]:mb-1">
             {guides.map((g) => (
@@ -129,7 +132,7 @@ export function PlanNarrative({ narrative, planName, planSlug }: { narrative: Na
       </div>
 
       {related.length > 0 && (
-        <section className="mt-14">
+        <section className="mt-2">
           <h2 className={h2}>Compare similar homes</h2>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {related.map((r) => (

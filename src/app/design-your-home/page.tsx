@@ -146,7 +146,7 @@ export default async function DesignYourHomePage({
         <HomeDesigner plans={designerPlans} initialHome={chosen?.slug} initialSiding={initialSiding} source={source} copyChannels={copyChannels} />
 
         {/* Server-rendered copy a crawler can read: what the tool does and where its colors come from. */}
-        <div className="mt-14 grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
           {HOW_IT_WORKS.map((item, i) => (
             <div key={item.title} className="bg-white border border-[var(--color-charcoal)]/8 rounded-2xl p-6">
               <p className="text-xs font-bold tracking-[0.2em] uppercase text-[var(--color-lime-dark)] mb-2">Step {i + 1}</p>

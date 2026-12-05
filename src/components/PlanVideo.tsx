@@ -11,7 +11,7 @@ export function PlanVideo({ videoUrl, planName }: { videoUrl?: string; planName:
   // page says only what is certain: whose video it is and which plan it sits on.
   const title = `${planName}: video from Champion Homes`;
   return (
-    <div className="mt-14">
+    <div className="mt-10">
       <h2 className="font-serif text-2xl font-light mb-6">Video from Champion Homes</h2>
       <div className="aspect-video max-w-4xl rounded-2xl overflow-hidden bg-black border border-[var(--color-charcoal)]/8">
         <iframe

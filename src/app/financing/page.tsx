@@ -276,7 +276,7 @@ export default function FinancingPage() {
       {/* ============================================
           PAYMENT CALCULATOR
           ============================================ */}
-      <section id="calculator" className="py-16 lg:py-24 bg-white scroll-mt-24">
+      <section id="calculator" className="py-10 lg:py-14 bg-white scroll-mt-24">
         <div className="max-w-6xl mx-auto px-6 lg:px-8">
           <FadeIn direction="up">
             <div className="text-center mb-12">
@@ -296,7 +296,7 @@ export default function FinancingPage() {
       {/* ============================================
           AEO CONTENT SECTION
           ============================================ */}
-      <section className="py-16 bg-white border-b border-[var(--color-charcoal)]/5">
+      <section className="py-10 bg-white border-b border-[var(--color-charcoal)]/5">
         <div className="max-w-4xl mx-auto px-6 lg:px-8">
           <FadeIn direction="up">
             <div className="text-center mb-10">
@@ -328,7 +328,7 @@ export default function FinancingPage() {
       {/* ============================================
           LENDER DIRECTORY
           ============================================ */}
-      <section id="lenders" className="py-24 lg:py-32 scroll-mt-24">
+      <section id="lenders" className="py-12 lg:py-16 scroll-mt-24">
         <div className="max-w-5xl mx-auto px-6 lg:px-8">
           <FadeIn direction="up">
             <div className="text-center mb-10">
@@ -403,10 +403,10 @@ export default function FinancingPage() {
       {/* ============================================
           LOAN TYPES COMPARISON
           ============================================ */}
-      <section className="py-24 lg:py-32">
+      <section className="py-12 lg:py-16">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <FadeIn direction="up">
-            <div className="text-center mb-16">
+            <div className="text-center mb-10">
               <div className="decorative-line mx-auto mb-6" />
               <H2 className="font-serif text-4xl lg:text-5xl font-light tracking-tight">
                 Compare <span className="italic text-[var(--color-teal)]">Loan Types</span>
@@ -537,7 +537,7 @@ export default function FinancingPage() {
       {/* ============================================
           RELATED PAGES
           ============================================ */}
-      <section className="py-16 bg-[var(--color-cream-dark)]">
+      <section className="py-10 bg-[var(--color-cream-dark)]">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <H3 className="font-serif text-xl font-semibold mb-6">Continue Exploring</H3>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -558,7 +558,7 @@ export default function FinancingPage() {
       {/* ============================================
           CTA SECTION
           ============================================ */}
-      <section className="py-24 lg:py-32 bg-[var(--color-charcoal)] grain-overlay relative text-white">
+      <section className="py-12 lg:py-16 bg-[var(--color-charcoal)] grain-overlay relative text-white">
         <div className="relative max-w-4xl mx-auto px-6 lg:px-8 text-center">
           <FadeIn direction="up">
             <H2 className="font-serif text-4xl lg:text-5xl font-light tracking-tight mb-6">

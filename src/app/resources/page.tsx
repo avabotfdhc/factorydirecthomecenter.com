@@ -146,11 +146,11 @@ export default function ResourcesPage() {
       </section>
 
       {/* Main content */}
-      <section className="py-24 lg:py-32">
+      <section className="py-12 lg:py-16">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
 
           {/* Floor Plans — highlighted */}
-          <div className="mb-16">
+          <div className="mb-10">
             <div className="flex items-center gap-4 mb-8">
               <div className="decorative-line" />
               <h2 className="font-serif text-2xl font-light tracking-tight text-[var(--color-charcoal)]">
@@ -244,7 +244,7 @@ export default function ResourcesPage() {
           </div>
 
           {/* CTA */}
-          <div className="mt-20 bg-[var(--color-charcoal)] rounded-2xl p-10 lg:p-14 text-white text-center">
+          <div className="mt-12 bg-[var(--color-charcoal)] rounded-2xl p-10 lg:p-14 text-white text-center">
             <div className="decorative-line mx-auto mb-6" />
             <h2 className="font-serif text-3xl lg:text-4xl font-light mb-4">
               Ready to walk through a model?

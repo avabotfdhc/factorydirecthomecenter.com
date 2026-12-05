@@ -130,7 +130,7 @@ export default async function SearchPage({
             </p>
           </div>
         ) : (
-          <div className="space-y-12">
+          <div className="space-y-10">
             {ordered.map(([category, items]) => (
               <div key={category}>
                 <H2 className="font-serif text-2xl font-light mb-5">

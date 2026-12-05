@@ -37,9 +37,9 @@ export default function NobleCountyPage() {
       </section>
 
       {/* Why Noble County */}
-      <section className="py-24 lg:py-32">
+      <section className="py-12 lg:py-16">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
             <div>
               <div className="decorative-line mb-6" />
               <H2 className="font-serif text-4xl lg:text-5xl font-light tracking-tight mb-8">
@@ -100,9 +100,9 @@ export default function NobleCountyPage() {
       </section>
 
       {/* Areas Served */}
-      <section className="py-24 lg:py-32 bg-[var(--color-cream-dark)]">
+      <section className="py-12 lg:py-16 bg-[var(--color-cream-dark)]">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="text-center mb-16">
+          <div className="text-center mb-10">
             <div className="decorative-line mx-auto mb-6" />
             <H2 className="font-serif text-4xl lg:text-5xl font-light tracking-tight">
               Serving <span className="italic text-[var(--color-teal)]">All of Noble County</span>
@@ -131,9 +131,9 @@ export default function NobleCountyPage() {
       </section>
 
       {/* Zoning Info */}
-      <section className="py-24 lg:py-32">
+      <section className="py-12 lg:py-16">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
             <div>
               <div className="decorative-line mb-6" />
               <H2 className="font-serif text-4xl lg:text-5xl font-light tracking-tight mb-8">
@@ -197,7 +197,7 @@ export default function NobleCountyPage() {
 
 
       {/* CTA */}
-      <section className="py-24 lg:py-32 bg-[var(--color-charcoal)] grain-overlay relative text-white">
+      <section className="py-12 lg:py-16 bg-[var(--color-charcoal)] grain-overlay relative text-white">
         <div className="relative max-w-4xl mx-auto px-6 lg:px-8 text-center">
           <H2 className="font-serif text-4xl lg:text-5xl font-light tracking-tight mb-6">
             Ready for Your <span className="italic text-[var(--color-teal-light)]">Noble County Home?</span>
@@ -224,7 +224,7 @@ export default function NobleCountyPage() {
       </section>
 
       {/* The contractor list is information, never a recommendation — see src/lib/referrals.ts */}
-      <section className="pb-16 px-6 lg:px-8">
+      <section className="pb-10 px-6 lg:px-8">
         <div className="max-w-4xl mx-auto">
           <NoRecommendationNotice subject="contractors" />
         </div>

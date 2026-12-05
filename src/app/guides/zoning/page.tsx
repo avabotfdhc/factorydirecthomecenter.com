@@ -173,9 +173,9 @@ export default function ZoningPage() {
       </section>
 
       {/* State-by-State */}
-      <section className="py-24 lg:py-32">
+      <section className="py-12 lg:py-16">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="text-center mb-16">
+          <div className="text-center mb-10">
             <div className="decorative-line mx-auto mb-6" />
             <H2 className="font-serif text-4xl lg:text-5xl font-light tracking-tight">
               State-by-State <span className="italic text-[var(--color-teal)]">Guide</span>
@@ -184,7 +184,7 @@ export default function ZoningPage() {
 
           {/* The one thing a buyer must take away. Placement is local, always,
               and nothing on this page substitutes for the parcel's own answer. */}
-          <div className="max-w-3xl mx-auto -mt-8 mb-16 rounded-lg border border-[var(--color-orange)]/30 bg-[var(--color-orange)]/5 px-6 py-5">
+          <div className="max-w-3xl mx-auto -mt-8 mb-10 rounded-lg border border-[var(--color-orange)]/30 bg-[var(--color-orange)]/5 px-6 py-5">
             <p className="text-sm text-[var(--color-charcoal)]/80 leading-relaxed">
               <strong>Orientation, not an answer for your land.</strong> Each state sets how a
               home is built and installed. Whether one may be placed on a given parcel is decided
@@ -194,7 +194,7 @@ export default function ZoningPage() {
             </p>
           </div>
 
-          <div className="space-y-16">
+          <div className="space-y-10">
             {states.map((state, idx) => (
               <div key={idx} className="bg-white rounded-lg border border-[var(--color-charcoal)]/5 overflow-hidden">
                 <div className="bg-[var(--color-charcoal)] text-white p-8">
@@ -254,9 +254,9 @@ export default function ZoningPage() {
       </section>
 
       {/* FAQ */}
-      <section className="py-24 lg:py-32 bg-[var(--color-cream-dark)]">
+      <section className="py-12 lg:py-16 bg-[var(--color-cream-dark)]">
         <div className="max-w-4xl mx-auto px-6 lg:px-8">
-          <div className="text-center mb-16">
+          <div className="text-center mb-10">
             <div className="decorative-line mx-auto mb-6" />
             <H2 className="font-serif text-4xl lg:text-5xl font-light tracking-tight">
               Common <span className="italic text-[var(--color-teal)]">Questions</span>
@@ -275,9 +275,9 @@ export default function ZoningPage() {
       </section>
 
       {/* Check Before You Buy */}
-      <section className="py-24 lg:py-32">
+      <section className="py-12 lg:py-16">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
             <div>
               <div className="decorative-line mb-6" />
               <H2 className="font-serif text-4xl lg:text-5xl font-light tracking-tight mb-8">
@@ -344,7 +344,7 @@ export default function ZoningPage() {
       </section>
 
       {/* CTA */}
-      <section className="py-24 lg:py-32 bg-[var(--color-charcoal)] grain-overlay relative text-white">
+      <section className="py-12 lg:py-16 bg-[var(--color-charcoal)] grain-overlay relative text-white">
         <div className="relative max-w-4xl mx-auto px-6 lg:px-8 text-center">
           <H2 className="font-serif text-4xl lg:text-5xl font-light tracking-tight mb-6">
             Questions About <span className="italic text-[var(--color-teal-light)]">Your Property?</span>
@@ -372,7 +372,7 @@ export default function ZoningPage() {
       </section>
 
       {/* The contractor list is information, never a recommendation — see src/lib/referrals.ts */}
-      <section className="pb-16 px-6 lg:px-8">
+      <section className="pb-10 px-6 lg:px-8">
         <div className="max-w-4xl mx-auto">
           <NoRecommendationNotice subject="contractors" />
         </div>

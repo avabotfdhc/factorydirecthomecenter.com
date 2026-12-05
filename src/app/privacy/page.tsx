@@ -24,7 +24,7 @@ export default function PrivacyPage() {
         </div>
       </section>
 
-      <section className="py-16 lg:py-24">
+      <section className="py-10 lg:py-14">
         <div className="max-w-4xl mx-auto px-6 lg:px-8 prose prose-lg prose-gray">
           <p className="text-[var(--color-gray)] mb-8 leading-relaxed">
             Factory Direct Homes Center LLC (&ldquo;we,&rdquo; &ldquo;us,&rdquo; or &ldquo;our&rdquo;) respects your privacy

@@ -90,7 +90,7 @@ export default function ChampionHomesPage() {
       </section>
 
       {/* Who is Champion */}
-      <section className="max-w-4xl mx-auto px-6 lg:px-8 py-14 lg:py-20">
+      <section className="max-w-4xl mx-auto px-6 lg:px-8 py-10 lg:py-14">
         <H2 className="font-serif text-3xl font-light mb-5">Who is Champion Homes?</H2>
         <div className="prose-fdhc text-[var(--color-charcoal)]/80 leading-relaxed space-y-4 max-w-3xl">
           <p>
@@ -112,7 +112,7 @@ export default function ChampionHomesPage() {
 
       {/* The series */}
       <section className="bg-white border-y border-[var(--color-charcoal)]/5">
-        <div className="max-w-5xl mx-auto px-6 lg:px-8 py-14 lg:py-20">
+        <div className="max-w-5xl mx-auto px-6 lg:px-8 py-10 lg:py-14">
           <H2 className="font-serif text-3xl font-light mb-3">The Champion series we carry</H2>
           <p className="text-[var(--color-charcoal)]/70 max-w-3xl mb-10">
             We stock and order three Champion series. All are built to the same standards — they differ in
@@ -141,7 +141,7 @@ export default function ChampionHomesPage() {
       </section>
 
       {/* Quality / construction */}
-      <section className="max-w-4xl mx-auto px-6 lg:px-8 py-14 lg:py-20">
+      <section className="max-w-4xl mx-auto px-6 lg:px-8 py-10 lg:py-14">
         <H2 className="font-serif text-3xl font-light mb-6">How a Champion home is built — and to what standard</H2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
           {[
@@ -167,7 +167,7 @@ export default function ChampionHomesPage() {
 
       {/* CTA */}
       <section className="bg-[var(--color-teal)] text-white">
-        <div className="max-w-5xl mx-auto px-6 lg:px-8 py-14 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div className="max-w-5xl mx-auto px-6 lg:px-8 py-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div>
             <H2 className="font-serif text-3xl font-light mb-2">Ready to find your Champion home?</H2>
             <p className="text-white/80 max-w-xl">Browse the full lineup, or design yours online and get a factory-direct quote.</p>

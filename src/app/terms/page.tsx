@@ -24,7 +24,7 @@ export default function TermsPage() {
         </div>
       </section>
 
-      <section className="py-16 lg:py-24">
+      <section className="py-10 lg:py-14">
         <div className="max-w-4xl mx-auto px-6 lg:px-8 prose prose-lg prose-gray">
           <H2 className="font-serif text-2xl font-light mb-4">Agreement to Terms</H2>
           <p className="text-[var(--color-gray)] mb-8 leading-relaxed">

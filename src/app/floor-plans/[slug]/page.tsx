@@ -155,7 +155,7 @@ export default async function FloorPlanDetail({ params }: { params: Promise<{ sl
       </div>
 
       <section className="max-w-7xl mx-auto px-6 lg:px-8 py-10 lg:py-16">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12">
           {/* Image */}
           <div className="rounded-2xl overflow-hidden border border-[var(--color-charcoal)]/8 bg-white aspect-[16/11] relative">
             {plan.image ? (
@@ -283,7 +283,7 @@ export default async function FloorPlanDetail({ params }: { params: Promise<{ sl
         {/* This home, drawn from its sheet, in the buyer's colours — the way into
             Design Your Home from every plan page (src/components/DesignThisHome.tsx). */}
         <DesignThisHome
-          className="mt-14"
+          className="mt-10"
           plan={{
             slug: plan.slug,
             name: plan.name,
@@ -298,7 +298,7 @@ export default async function FloorPlanDetail({ params }: { params: Promise<{ sl
 
         {/* Gallery */}
         {plan.gallery.length > 1 && (
-          <div className="mt-14">
+          <div className="mt-10">
             <h2 className="font-serif text-2xl font-light mb-6">Gallery &amp; Floor Plan</h2>
             <LightboxGallery
               images={galleryImages}
@@ -317,7 +317,7 @@ export default async function FloorPlanDetail({ params }: { params: Promise<{ sl
             literature covers. Renders above the generated narrative so real
             copy wins. */}
         {plan.floorPlanHtml && (
-          <div className="mt-14 max-w-3xl">
+          <div className="mt-10 max-w-3xl">
             <h2 className="font-serif text-2xl font-light mb-5">About this home</h2>
             <div
               className="prose-fdhc text-[var(--color-charcoal)]/80 leading-relaxed [&_p]:mb-4 [&_h2]:font-serif [&_h3]:font-serif [&_ul]:list-disc [&_ul]:pl-6 [&_li]:mb-1"

@@ -282,7 +282,7 @@ export default function IndianapolisPage() {
         </div>
       </section>
 
-      <section className="py-16 bg-white border-b border-[var(--color-charcoal)]/5">
+      <section className="py-10 bg-white border-b border-[var(--color-charcoal)]/5">
         <div className="max-w-4xl mx-auto px-6 lg:px-8">
           <FadeIn direction="up">
             <div className="text-center mb-10">
@@ -311,9 +311,9 @@ export default function IndianapolisPage() {
         </div>
       </section>
 
-      <section className="py-24 lg:py-32 bg-[var(--color-cream-dark)]">
+      <section className="py-12 lg:py-16 bg-[var(--color-cream-dark)]">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
             <FadeIn direction="up">
               <div>
                 <div className="decorative-line mb-6" />
@@ -383,10 +383,10 @@ export default function IndianapolisPage() {
         </div>
       </section>
 
-      <section className="py-24 lg:py-32">
+      <section className="py-12 lg:py-16">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <FadeIn direction="up">
-            <div className="text-center mb-16">
+            <div className="text-center mb-10">
               <div className="decorative-line mx-auto mb-6" />
               <H2 className="font-serif text-4xl lg:text-5xl font-light tracking-tight">
                 Zoning in <span className="italic text-[var(--color-teal)]">Central Indiana</span>
@@ -460,7 +460,7 @@ export default function IndianapolisPage() {
         showSchema={false}
       />
 
-      <section className="py-16 bg-[var(--color-cream-dark)]">
+      <section className="py-10 bg-[var(--color-cream-dark)]">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <H3 className="font-serif text-xl font-semibold mb-6">Continue Exploring</H3>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -478,7 +478,7 @@ export default function IndianapolisPage() {
         </div>
       </section>
 
-      <section className="py-24 lg:py-32 bg-[var(--color-charcoal)] grain-overlay relative text-white">
+      <section className="py-12 lg:py-16 bg-[var(--color-charcoal)] grain-overlay relative text-white">
         <div className="relative max-w-4xl mx-auto px-6 lg:px-8 text-center">
           <FadeIn direction="up">
             <H2 className="font-serif text-4xl lg:text-5xl font-light tracking-tight mb-6">
@@ -512,7 +512,7 @@ export default function IndianapolisPage() {
       </section>
 
       {/* The contractor list is information, never a recommendation — see src/lib/referrals.ts */}
-      <section className="pb-16 px-6 lg:px-8">
+      <section className="pb-10 px-6 lg:px-8">
         <div className="max-w-4xl mx-auto">
           <NoRecommendationNotice subject="contractors" />
         </div>

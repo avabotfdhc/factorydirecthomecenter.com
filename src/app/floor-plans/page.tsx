@@ -70,7 +70,7 @@ export default async function FloorPlansPage() {
       </section>
 
       {/* Grid */}
-      <section className="max-w-7xl mx-auto px-6 lg:px-8 pt-6 lg:pt-8 pb-16 lg:pb-24">
+      <section className="max-w-7xl mx-auto px-6 lg:px-8 pt-6 lg:pt-8 pb-10 lg:pb-14">
         {plans.length === 0 ? (
           <p className="text-center text-[var(--color-gray)]">
             Our floor plans are being updated — please call{" "}

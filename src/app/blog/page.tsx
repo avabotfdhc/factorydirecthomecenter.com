@@ -50,7 +50,7 @@ export default async function BlogPage() {
         </div>
       </section>
 
-      <section className="max-w-7xl mx-auto px-6 lg:px-8 py-16 lg:py-24">
+      <section className="max-w-7xl mx-auto px-6 lg:px-8 py-10 lg:py-14">
         {posts.length === 0 ? (
           <p className="text-center text-[var(--color-gray)]">New articles are on the way — check back soon.</p>
         ) : (

@@ -119,7 +119,7 @@ export default function ShowroomPage() {
         </div>
       </section>
 
-      <div className="max-w-5xl mx-auto px-6 lg:px-8 py-16 grid gap-12 lg:grid-cols-2">
+      <div className="max-w-5xl mx-auto px-6 lg:px-8 py-10 grid gap-12 lg:grid-cols-2">
         <section aria-labelledby="hours-heading">
           <h2 id="hours-heading" className="font-serif text-3xl font-light mb-6">Hours &amp; location</h2>
           <address className="not-italic text-lg leading-relaxed">
@@ -159,7 +159,7 @@ export default function ShowroomPage() {
         </div>
       </div>
 
-      <section className="bg-white py-16" aria-labelledby="expect-heading">
+      <section className="bg-white py-10" aria-labelledby="expect-heading">
         <div className="max-w-5xl mx-auto px-6 lg:px-8">
           <h2 id="expect-heading" className="font-serif text-3xl font-light mb-8">What happens at a visit</h2>
           <ol className="grid gap-6 md:grid-cols-3">
@@ -198,7 +198,7 @@ export default function ShowroomPage() {
         </div>
       </section>
 
-      <section className="max-w-4xl mx-auto px-6 lg:px-8 py-16" aria-labelledby="showroom-faq">
+      <section className="max-w-4xl mx-auto px-6 lg:px-8 py-10" aria-labelledby="showroom-faq">
         <h2 id="showroom-faq" className="font-serif text-3xl font-light mb-6">Visiting the showroom</h2>
         <div className="space-y-4">
           {FAQS.map((f) => (
