@@ -13,6 +13,13 @@ import { spotlightHomes } from "@/lib/sale-spotlight";
 // (Kyle, 2026-12-03: "I don't see any pricing nor do I see photos"). See
 // src/lib/sale-spotlight.ts for where the homes and the money come from.
 //
+// Kyle, 2026-12-05: no "12 Homes at 25% Off" wording. The offer is on every
+// floor plan, and a count made it read as though only these twelve were on
+// sale. The heading says every floor plan, the cards are examples, and on the
+// homepage they sit directly under the sale headline so they start above the
+// fold (`underHeadline`, which also drops the paragraph the headline already
+// carries; the first row of photos then loads eagerly).
+//
 // The qualifier that changes what a price means (base home only, what is
 // extra, the dates) stays in plain sight right under the heading and on every
 // card; the long terms are in a <details> at the bottom of the section, still
@@ -20,8 +27,11 @@ import { spotlightHomes } from "@/lib/sale-spotlight";
 export function SaleSpotlight({
   sale,
   photos = {},
+  underHeadline = false,
 }: {
   sale: SaleStatus;
+  /** Rendered straight under HolidaySaleHeadline, which states the offer and its qualifier. */
+  underHeadline?: boolean;
   /** Catalogue card photo by plan slug, when the live catalogue has a better one. */
   photos?: Record<string, string>;
 }) {
@@ -30,22 +40,36 @@ export function SaleSpotlight({
   const amount = saleAmount(sale);
 
   return (
-    <section className="bg-white py-12 lg:py-16" aria-labelledby="sale-spotlight">
+    <section className={`bg-white ${underHeadline ? "pt-2 pb-12 lg:pb-16" : "py-12 lg:py-16"}`} aria-labelledby="sale-spotlight">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-8">
-          <p className="text-sm font-bold tracking-[0.18em] uppercase text-[#166534] mb-2">{sale.name}</p>
-          <h2 id="sale-spotlight" className="text-2xl lg:text-4xl font-bold tracking-tight text-[#14532d] mb-3">
-            12 Homes at {amount} Off Retail
-          </h2>
-          <p className="text-base text-[#374151] max-w-3xl mx-auto">
-            {amount} off our retail price of the base home, through {sale.endDateLabel}. Options, delivery, set-up, site work,
-            taxes and fees are extra. {SALE_SUBJECT_TO} The same {amount} applies to every other Champion floor
-            plan we carry.
-          </p>
-        </div>
+        {underHeadline ? (
+          <div className="text-center mb-4">
+            <h2 id="sale-spotlight" className="text-lg lg:text-2xl font-bold tracking-tight text-[#14532d]">
+              Every Floor Plan Is {amount} Off Retail
+            </h2>
+            <p className="text-sm text-[#374151]">
+              Start with one of these, or{" "}
+              <Link href="/floor-plans" className="font-semibold text-[#14532d] underline">
+                browse every floor plan
+              </Link>
+              .
+            </p>
+          </div>
+        ) : (
+          <div className="text-center mb-8">
+            <p className="text-sm font-bold tracking-[0.18em] uppercase text-[#166534] mb-2">{sale.name}</p>
+            <h2 id="sale-spotlight" className="text-2xl lg:text-4xl font-bold tracking-tight text-[#14532d] mb-3">
+              Every Floor Plan Is {amount} Off Retail
+            </h2>
+            <p className="text-base text-[#374151] max-w-3xl mx-auto">
+              {amount} off our retail price of the base home on every Champion floor plan we carry, through{" "}
+              {sale.endDateLabel}. Options, delivery, set-up, site work, taxes and fees are extra. {SALE_SUBJECT_TO}
+            </p>
+          </div>
+        )}
 
         <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {homes.map(({ listing, title, size, retail, salePrice }) => {
+          {homes.map(({ listing, title, size, retail, salePrice }, i) => {
             const src = shortImageSrc((listing.slug && photos[listing.slug]) || listing.image || "");
             const href = listing.slug ? `/floor-plans/${listing.slug}` : "/floor-plans";
             return (
@@ -57,6 +81,7 @@ export function SaleSpotlight({
                       alt={`${title}, a ${listing.beds} bedroom ${listing.baths} bath Champion ${listing.homeType.toLowerCase()} home`}
                       className="object-cover"
                       sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
+                      eager={underHeadline && i < 3}
                     />
                   )}
                   <span className="absolute left-3 top-3 rounded-full bg-[#15803d] px-3 py-1 text-xs font-bold uppercase tracking-wide text-white">
@@ -107,7 +132,7 @@ export function SaleSpotlight({
             href="/homes-on-sale"
             className="inline-flex min-h-[48px] items-center justify-center rounded-lg bg-[#15803d] px-7 py-3 text-base font-bold text-white hover:bg-[#166534] transition-colors"
           >
-            See every home in the sale
+            See every floor plan in the sale
           </Link>
           <a
             href={`tel:${dialable(BUSINESS.phoneDisplay)}`}

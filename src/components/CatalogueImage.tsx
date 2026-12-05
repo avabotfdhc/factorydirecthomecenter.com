@@ -26,11 +26,14 @@ export function CatalogueImage({
   alt,
   className,
   sizes,
+  eager = false,
 }: {
   src: string;
   alt: string;
   className?: string;
   sizes: string;
+  /** For the few cards that open a page above the fold; every other card stays lazy. */
+  eager?: boolean;
 }) {
   return (
     // eslint-disable-next-line @next/next/no-img-element -- next/image cannot limit the srcset to three widths per image; this emits the same /_next/image URLs it would, minus the other five widths and the per-entry deployment tag. See the header comment.
@@ -39,7 +42,8 @@ export function CatalogueImage({
       srcSet={WIDTHS.map((w) => `${optimised(src, w)} ${w}w`).join(", ")}
       sizes={sizes}
       alt={alt}
-      loading="lazy"
+      loading={eager ? "eager" : "lazy"}
+      fetchPriority={eager ? "high" : undefined}
       decoding="async"
       className={`absolute inset-0 h-full w-full ${className ?? ""}`}
     />

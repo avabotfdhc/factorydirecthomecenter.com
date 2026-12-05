@@ -20,6 +20,8 @@ import { PlanVideo } from "@/components/PlanVideo";
 import { absoluteImageUrl, planImageAlt } from "@/lib/image-alt";
 import { isCodeNamed, planTitle } from "@/lib/page-title";
 import { canonicalPlanSlug } from "@/lib/plan-canonical";
+import { PlanSaleNotice } from "@/components/PlanSaleNotice";
+import { getSaleStatus } from "@/lib/sale";
 
 const SITE = "https://factorydirecthomescenter.com";
 
@@ -185,6 +187,10 @@ export default async function FloorPlanDetail({ params }: { params: Promise<{ sl
             {plan.modelNumber && !isCodeNamed(plan.name, plan.modelNumber) && (
               <p className="text-sm text-[var(--color-gray)] mb-6">Model {plan.modelNumber}</p>
             )}
+
+            {/* The running sale, on every plan page while it covers every
+                plan (src/components/PlanSaleNotice.tsx). */}
+            <PlanSaleNotice sale={getSaleStatus()} />
 
             <div className="mb-8">
               <div className="text-2xl font-bold text-[var(--color-lime-dark)]">{plan.priceFrom || plan.price}</div>
