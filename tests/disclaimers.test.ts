@@ -49,6 +49,7 @@ const PLAN_MARKERS = [
   "HomeDesigner",
   "HomeElevation",
   "SaleHomesGrid",
+  "ClearanceFeature",
   "AllSaleHomesTable",
   "PriceTriple",
 ];

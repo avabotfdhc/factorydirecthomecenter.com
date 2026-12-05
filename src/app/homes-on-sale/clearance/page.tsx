@@ -2,9 +2,17 @@ import Link from "next/link";
 import { generateMetadata as genMeta } from "@/lib/seo";
 import { FadeIn } from "@/components/VisualEffects";
 import { SalesAlertForm } from "@/components/SalesAlertForm";
-import { getSaleStatus } from "@/lib/sale";
+import { getSaleStatus, todayInSaleZone } from "@/lib/sale";
 import { BUSINESS, dialable } from "@/lib/business";
-import { OVERSTOCK_HOMES, formatOverstockDate, overstockMonth, type OverstockHome } from "@/lib/overstock-homes";
+import {
+  OVERSTOCK_FOOTNOTE,
+  OVERSTOCK_HOMES,
+  OVERSTOCK_PRICE_EXTRAS,
+  formatOverstockPrice,
+  overstockAvailability,
+  overstockThisMonth,
+  type OverstockHome,
+} from "@/lib/overstock-homes";
 import { SpecsDisclaimer } from "@/components/SpecsDisclaimer";
 import { GetPricingButton, TrackedPhoneLink } from "@/app/HomeSectionIslands";
 
@@ -33,7 +41,8 @@ export const metadata = genMeta({
 });
 
 function OverstockCard({ home }: { home: OverstockHome }) {
-  const month = overstockMonth(home.factoryCompleteDate);
+  const availability = overstockAvailability(home);
+  const thisMonth = overstockThisMonth(home, todayInSaleZone());
   return (
     <article id={home.id} className="bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-sm">
       <div className="grid lg:grid-cols-2">
@@ -54,7 +63,7 @@ function OverstockCard({ home }: { home: OverstockHome }) {
               Overstock
             </span>
             <span className="px-3 py-1 bg-[#2c7a7b] text-white text-xs font-bold tracking-wider uppercase rounded-full">
-              Ready for delivery in {month}
+              {availability}*
             </span>
           </div>
           <h2 className="text-3xl font-bold text-gray-900 mb-1">
@@ -76,11 +85,23 @@ function OverstockCard({ home }: { home: OverstockHome }) {
               </div>
             ))}
           </dl>
+          {home.price !== undefined && (
+            <div className="mb-5 rounded-xl border border-[#bbf7d0] bg-[#f0fdf4] px-4 py-3">
+              <p className="text-xs font-bold uppercase tracking-wider text-[#166534]">Clearance price</p>
+              <p className="text-4xl font-bold tracking-tight text-[#14532d]">{formatOverstockPrice(home.price)}</p>
+              <p className="text-sm text-[#374151]">
+                {home.priceIncludes ? `Including ${home.priceIncludes}. ` : ""}
+                {OVERSTOCK_PRICE_EXTRAS}
+              </p>
+            </div>
+          )}
+          {thisMonth && (
+            <p className="text-lg font-bold text-[#14532d] mb-2">Home available for delivery THIS MONTH!</p>
+          )}
           <p className="text-gray-700 mb-4">{home.summary}</p>
           <p className="text-gray-700 mb-6">
-            This home is being built at {home.plant} and is scheduled to come off the line{" "}
-            {formatOverstockDate(home.factoryCompleteDate)}. Its options are set and cannot be changed,
-            which is why there is no build wait.
+            This home is being built at {home.plant}. <strong>{availability}.*</strong> Its options
+            are set and cannot be changed, which is why there is no build wait.
           </p>
           <div className="flex flex-col sm:flex-row gap-3">
             <GetPricingButton
@@ -95,7 +116,17 @@ function OverstockCard({ home }: { home: OverstockHome }) {
               Call {BUSINESS.phoneDisplay}
             </TrackedPhoneLink>
           </div>
-          <p className="text-sm text-gray-600 mt-4">
+          <p className="text-sm font-semibold text-gray-900 mt-4">
+            *{OVERSTOCK_FOOTNOTE}{" "}
+            <TrackedPhoneLink
+              href={`tel:${dialable(BUSINESS.telephone)}`}
+              location="overstock_footnote"
+              className="text-[#2c7a7b] underline"
+            >
+              {BUSINESS.phoneDisplay}
+            </TrackedPhoneLink>
+          </p>
+          <p className="text-sm text-gray-600 mt-2">
             One home available. See the layout on the{" "}
             <Link href={`/floor-plans/${home.planSlug}`} className="text-[#2c7a7b] underline font-medium">
               {home.name} floor plan page
@@ -193,7 +224,7 @@ export default function ClearancePage() {
             </h1>
             <p className="text-xl text-gray-300 max-w-2xl mx-auto">
               {HAS_HOMES
-                ? "Homes already on the line at the plant with their options included. No build wait."
+                ? `${overstockAvailability(OVERSTOCK_HOMES[0])}.* Options included, no build wait.`
                 : "Homes available for quick delivery are listed here when we have them."}
             </p>
           </FadeIn>

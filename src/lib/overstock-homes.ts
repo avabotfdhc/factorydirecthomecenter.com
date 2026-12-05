@@ -8,8 +8,12 @@
 // line, never "in stock".
 //
 // Rules that still apply here:
-//   • No dollar figures (prices are hidden site-wide; the page asks for a call
-//     or a quote request).
+//   • The only dollar figure is the home's own clearance price, and only when
+//     Kyle has given one (`price`). He did for the Churchill on 2026-12-05:
+//     "Price the clearance home at $80,926 including the upgrades and document
+//     fee." Every other price on the site is still hidden. The figure is typed
+//     once, here, as a number; pages format it. It never goes into structured
+//     data or Ava's context.
 //   • Every spec comes from the factory order for that unit, read line by
 //     line. Do not add a feature the order does not list.
 //   • Never the name or address of the buyer the home was first ordered for.
@@ -35,6 +39,12 @@ export interface OverstockHome {
   plant: string;
   /** Day the plant expects the home to come off the line, "YYYY-MM-DD". */
   factoryCompleteDate: string;
+  /** Day the home is available to deliver, "YYYY-MM-DD" (Kyle's date, not the plant's). */
+  availableDate: string;
+  /** Clearance price in whole dollars, as Kyle gave it. Omit to show no price. */
+  price?: number;
+  /** What that price covers, in Kyle's words, phrased to follow "including". */
+  priceIncludes?: string;
   image: string;
   imageAlt: string;
   /** What the picture is, shown under it. */
@@ -58,7 +68,11 @@ export interface OverstockHome {
 // Source for the Churchill: Champion Decatur quote QT006992 revision 2
 // (2026-09-10), model CHPR-2848H32P06, with drawing L-101 and the Prime Plus
 // standards sheet dated 6/4/26. Kyle listed it 2026-11-23: the plant finishes
-// it December 9, 2026 and the options cannot be changed.
+// it December 9, 2026 and the options cannot be changed. On 2026-12-05 he gave
+// the advertised line: "Available December 16th for immediate delivery *See
+// housing consultant for complete details or call us now!" The date and the
+// footnote live here (availableDate, OVERSTOCK_FOOTNOTE) so the clearance page
+// and the feature on /homes-on-sale cannot disagree.
 export const OVERSTOCK_HOMES: OverstockHome[] = [
   {
     id: "churchill-2848h32p06",
@@ -74,6 +88,9 @@ export const OVERSTOCK_HOMES: OverstockHome[] = [
     construction: "HUD-code multi-section",
     plant: "Champion's Decatur, IN plant",
     factoryCompleteDate: "2026-12-09",
+    availableDate: "2026-12-16",
+    price: 80926,
+    priceIncludes: "the upgrades and document fee",
     image: "/images/prime/churchill-rendering.webp",
     imageAlt: "Churchill 3 bedroom 2 bath double wide by Champion Homes, exterior rendering",
     imageNote:
@@ -194,3 +211,34 @@ export function overstockMonth(iso: string): string {
   const [y, m] = iso.split("-").map(Number);
   return new Date(Date.UTC(y, m - 1, 1)).toLocaleDateString("en-US", { month: "long", timeZone: "UTC" });
 }
+
+/** "2026-12-16" → "December 16". The year is on the home's own heading. */
+export function overstockDay(iso: string): string {
+  const [y, m, d] = iso.split("-").map(Number);
+  return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString("en-US", {
+    month: "long",
+    day: "numeric",
+    timeZone: "UTC",
+  });
+}
+
+/** Kyle's advertised line for an overstock home; pages add the asterisk and the footnote. */
+export function overstockAvailability(home: Pick<OverstockHome, "availableDate">): string {
+  return `Available ${overstockDay(home.availableDate)} for immediate delivery`;
+}
+
+/** The footnote the asterisk on the availability line points at (Kyle, 2026-12-05). */
+export const OVERSTOCK_FOOTNOTE = "See housing consultant for complete details or call us now!";
+
+/** Second availability line (Kyle, 2026-12-05); true while availableDate is in the month named. */
+export function overstockThisMonth(home: Pick<OverstockHome, "availableDate">, today: string): boolean {
+  return home.availableDate.slice(0, 7) === today.slice(0, 7);
+}
+
+// 80926 → the price with a dollar sign and thousands separators.
+export function formatOverstockPrice(price: number): string {
+  return `$${price.toLocaleString("en-US")}`;
+}
+
+/** What the clearance price leaves out, shown beside it wherever it is printed. */
+export const OVERSTOCK_PRICE_EXTRAS = "Delivery, set-up, site work and taxes are extra.";

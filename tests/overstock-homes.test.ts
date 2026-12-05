@@ -7,15 +7,43 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
-import { OVERSTOCK_HOMES, formatOverstockDate, overstockMonth } from "../src/lib/overstock-homes";
+import {
+  OVERSTOCK_FOOTNOTE,
+  OVERSTOCK_HOMES,
+  formatOverstockDate,
+  formatOverstockPrice,
+  overstockThisMonth,
+  overstockAvailability,
+  overstockMonth,
+} from "../src/lib/overstock-homes";
 import { getAllPages } from "../src/lib/pages";
 
 const source = readFileSync("src/lib/overstock-homes.ts", "utf8");
 const page = readFileSync("src/app/homes-on-sale/clearance/page.tsx", "utf8");
 
-test("no dollar figure in the overstock data or on the page", () => {
-  assert.doesNotMatch(source, /\$\s?\d/, "prices are hidden site-wide");
-  assert.doesNotMatch(page, /\$\s?\d/, "prices are hidden site-wide");
+test("the only dollar figure is the home's own clearance price, typed once as a number", () => {
+  // Kyle, 2026-12-05: "Price the clearance home at $80,926 including the
+  // upgrades and document fee." No figure is hand-typed into the data's text
+  // or the pages; they format `price`.
+  const feature = readFileSync("src/components/ClearanceFeature.tsx", "utf8");
+  for (const text of [source, page, feature]) {
+    assert.doesNotMatch(text.replace(/\/\/.*$/gm, ""), /\$\s?\d/, "a typed dollar figure");
+  }
+  const churchill = OVERSTOCK_HOMES.find((h) => h.id === "churchill-2848h32p06");
+  if (churchill) {
+    assert.equal(churchill.price, 80926);
+    assert.equal(churchill.priceIncludes, "the upgrades and document fee");
+    assert.equal(formatOverstockPrice(churchill.price!), "$80,926");
+  }
+  for (const home of OVERSTOCK_HOMES) {
+    if (home.price !== undefined) assert.ok(Number.isInteger(home.price) && home.price > 0);
+  }
+  // wherever the price prints, what it leaves out prints beside it
+  for (const text of [page, feature]) {
+    assert.match(text, /formatOverstockPrice\(home\.price\)[\s\S]{0,400}OVERSTOCK_PRICE_EXTRAS/);
+  }
+  assert.equal(overstockThisMonth({ availableDate: "2026-12-16" }, "2026-12-05"), true);
+  assert.equal(overstockThisMonth({ availableDate: "2026-12-16" }, "2027-01-02"), false);
 });
 
 test("an overstock home never claims to be on the lot or in stock", () => {
@@ -52,4 +80,22 @@ test("the page is registered exactly while a home is listed, and renders the spe
 test("dates read as calendar dates", () => {
   assert.equal(formatOverstockDate("2026-12-09"), "December 9, 2026");
   assert.equal(overstockMonth("2026-12-09"), "December");
+});
+
+test("the availability line and its footnote are Kyle's wording, and both pages print them from the data", () => {
+  assert.equal(overstockAvailability({ availableDate: "2026-12-16" }), "Available December 16 for immediate delivery");
+  assert.equal(OVERSTOCK_FOOTNOTE, "See housing consultant for complete details or call us now!");
+  for (const home of OVERSTOCK_HOMES) {
+    assert.match(home.availableDate, /^\d{4}-\d{2}-\d{2}$/);
+    assert.ok(home.availableDate >= home.factoryCompleteDate, `${home.id}: available before the plant finishes it`);
+  }
+  const feature = readFileSync("src/components/ClearanceFeature.tsx", "utf8");
+  for (const text of [page, feature].map((t) => t.replace(/\/\/.*$/gm, ""))) {
+    // the asterisk on the claim has its footnote on the same page, and neither is retyped
+    assert.match(text, /\{availability\}\.?\*/);
+    assert.match(text, /\*\{OVERSTOCK_FOOTNOTE\}/);
+    assert.doesNotMatch(text, /December \d/);
+    assert.doesNotMatch(text, /in[- ]stock|on (our|the) lot/i);
+  }
+  assert.match(readFileSync("src/app/homes-on-sale/page.tsx", "utf8"), /<ClearanceFeature \/>/);
 });
