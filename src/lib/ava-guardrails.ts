@@ -19,6 +19,8 @@
 //                          is not one of the published contractor ranges,
 //                          blocks prompt leakage, and trims runaway length.
 
+import { OVERSTOCK_HOMES } from "./overstock-homes";
+
 export const SITE_HOST = "factorydirecthomescenter.com";
 export const SHOWROOM_PHONE = "(260) 308-1457";
 
@@ -48,7 +50,19 @@ export const LEAK_REDIRECT_REPLY =
 // Dollar figures Ava may repeat: the pricing guide's published contractor
 // ranges (delivery, set-up, site work). Anything else is a home price or an
 // invented number and is blocked.
-const ALLOWED_DOLLAR_FIGURES = new Set(["2500", "8000", "5000", "15000", "50000"]);
+//
+// One exception, at Kyle's instruction (2026-12-05, "give it to her"): the
+// published clearance price of an overstock home. It is read from
+// overstock-homes.ts, so it is exactly the figure the clearance page prints
+// and it stops being allowed the day the home leaves that list.
+const ALLOWED_DOLLAR_FIGURES = new Set([
+  "2500",
+  "8000",
+  "5000",
+  "15000",
+  "50000",
+  ...OVERSTOCK_HOMES.flatMap((h) => (h.price !== undefined ? [String(h.price)] : [])),
+]);
 
 const DOLLAR_RE = /\$\s?(\d[\d,]*)(?:\.\d+)?\s*(k|K)?\b|\b(\d[\d,]*)\s+(?:dollars|USD)\b/g;
 const SITE_URL_RE = /https?:\/\/(?:www\.)?factorydirecthomescenter\.com(\/[^\s)<>"']*)?/gi;

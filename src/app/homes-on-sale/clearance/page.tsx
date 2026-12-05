@@ -10,6 +10,7 @@ import {
   OVERSTOCK_PRICE_EXTRAS,
   formatOverstockPrice,
   overstockAvailability,
+  overstockPriceNote,
   overstockThisMonth,
   type OverstockHome,
 } from "@/lib/overstock-homes";
@@ -90,7 +91,7 @@ function OverstockCard({ home }: { home: OverstockHome }) {
               <p className="text-xs font-bold uppercase tracking-wider text-[#166534]">Clearance price</p>
               <p className="text-4xl font-bold tracking-tight text-[#14532d]">{formatOverstockPrice(home.price)}</p>
               <p className="text-sm text-[#374151]">
-                {home.priceIncludes ? `Including ${home.priceIncludes}. ` : ""}
+                {overstockPriceNote(home)}{" "}
                 {OVERSTOCK_PRICE_EXTRAS}
               </p>
             </div>

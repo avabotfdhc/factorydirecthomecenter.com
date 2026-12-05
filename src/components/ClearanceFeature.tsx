@@ -7,6 +7,7 @@ import {
   OVERSTOCK_PRICE_EXTRAS,
   formatOverstockPrice,
   overstockAvailability,
+  overstockPriceNote,
   overstockThisMonth,
 } from "@/lib/overstock-homes";
 import { todayInSaleZone } from "@/lib/sale";
@@ -64,7 +65,7 @@ export function ClearanceFeature() {
                   {formatOverstockPrice(home.price)}
                 </span>
                 <span className="block text-sm text-[#374151]">
-                  {home.priceIncludes ? `Including ${home.priceIncludes}. ` : ""}
+                  {overstockPriceNote(home)}{" "}
                   {OVERSTOCK_PRICE_EXTRAS}
                 </span>
               </p>

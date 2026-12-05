@@ -10,8 +10,10 @@ import { existsSync, readFileSync } from "node:fs";
 import {
   OVERSTOCK_FOOTNOTE,
   OVERSTOCK_HOMES,
+  OVERSTOCK_PRICE_EXTRAS,
   formatOverstockDate,
   formatOverstockPrice,
+  overstockPriceNote,
   overstockThisMonth,
   overstockAvailability,
   overstockMonth,
@@ -34,13 +36,19 @@ test("the only dollar figure is the home's own clearance price, typed once as a 
     assert.equal(churchill.price, 80926);
     assert.equal(churchill.priceIncludes, "the upgrades and document fee");
     assert.equal(formatOverstockPrice(churchill.price!), "$80,926");
+    // Kyle, 2026-12-05: the figure is already after the 25%, and the page says so.
+    assert.equal(churchill.priceAfterDiscountPercent, 25);
+    assert.equal(
+      overstockPriceNote(churchill),
+      "Price after the 25% discount, including the upgrades and document fee.",
+    );
   }
   for (const home of OVERSTOCK_HOMES) {
     if (home.price !== undefined) assert.ok(Number.isInteger(home.price) && home.price > 0);
   }
   // wherever the price prints, what it leaves out prints beside it
   for (const text of [page, feature]) {
-    assert.match(text, /formatOverstockPrice\(home\.price\)[\s\S]{0,400}OVERSTOCK_PRICE_EXTRAS/);
+    assert.match(text, /formatOverstockPrice\(home\.price\)[\s\S]{0,400}overstockPriceNote\(home\)[\s\S]{0,120}OVERSTOCK_PRICE_EXTRAS/);
   }
   assert.equal(overstockThisMonth({ availableDate: "2026-12-16" }, "2026-12-05"), true);
   assert.equal(overstockThisMonth({ availableDate: "2026-12-16" }, "2027-01-02"), false);
@@ -98,4 +106,21 @@ test("the availability line and its footnote are Kyle's wording, and both pages 
     assert.doesNotMatch(text, /in[- ]stock|on (our|the) lot/i);
   }
   assert.match(readFileSync("src/app/homes-on-sale/page.tsx", "utf8"), /<ClearanceFeature \/>/);
+});
+
+test("Ava may state the clearance price and nothing near it (Kyle, 2026-12-05)", async () => {
+  const { enforceReplyPolicy, PRICE_REDIRECT_REPLY } = await import("../src/lib/ava-guardrails");
+  const { clearanceSection } = await import("../src/lib/ava-knowledge");
+  const section = clearanceSection();
+  assert.match(section, /Clearance price \$80,926\. Price after the 25% discount, including the upgrades and document fee\. Plus delivery, set-up and tax\./);
+  assert.match(section, /Available December 16 for immediate delivery/);
+  assert.match(section, /never say or imply the sale percentage comes off it again/);
+
+  const ok = "The clearance Churchill is $80,926 after the 25% discount, including the upgrades and document fee, plus delivery, set-up and tax.";
+  assert.equal(enforceReplyPolicy(ok).text, ok);
+  // any other home figure is still swapped for the quote redirect
+  for (const bad of ["That would be about $80,000.", "Retail was $107,901.", "It is $81k.", "The Brighton is $89,900."]) {
+    assert.equal(enforceReplyPolicy(bad).text, PRICE_REDIRECT_REPLY, bad);
+  }
+  assert.equal(OVERSTOCK_PRICE_EXTRAS, "Plus delivery, set-up and tax.");
 });
