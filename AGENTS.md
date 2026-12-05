@@ -2779,3 +2779,12 @@ plan page 6,100 / 5,111, `/financing` 9,146 / 8,314, `/guides/pricing` 7,612 /
 The one large value left on purpose is `pb-24` on the catalogue grid, which
 clears the sticky compare bar.
 
+**The fixed header's space is held by a spacer in `Header.tsx`** (same day,
+caught by Vercel's review on PR #237). The only offset had been a margin on
+the sale bar, and each hero's `pt-32` cleared the header when no bar showed.
+With the heroes shortened, a dismissed or ended sale put every page's heading
+behind the 65px header. The spacer sits before `AnnouncementBar` and the bar's
+own `marginTop` is gone. Measured at 1343px and 390px on five page types:
+`<main>` starts at 65px with the bar dismissed and under the bar otherwise.
+`tests/header-offset.test.ts` holds it.
+

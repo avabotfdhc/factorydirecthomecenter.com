@@ -106,6 +106,13 @@ export function Header() {
 
   return (
     <>
+      {/* The header is fixed over the top of the page (h-16, its 1px border and
+          the notch inset), so this spacer holds its place in the flow on every
+          page. Until 2026-12-05 the only offset was a margin on the sale bar,
+          and each hero carried pt-32 to clear the header when no bar showed;
+          with the heroes shortened, a dismissed or ended sale put the heading
+          behind the header. */}
+      <div aria-hidden="true" style={{ height: "calc(4rem + 1px + env(safe-area-inset-top, 0px))" }} />
       <AnnouncementBar />
       {/* Solid background + shadow so the logo and phone pill never blend into
           content while scrolling; safe-area padding keeps them clear of the

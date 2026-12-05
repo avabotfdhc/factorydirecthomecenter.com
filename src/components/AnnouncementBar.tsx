@@ -39,11 +39,8 @@ export function AnnouncementBar() {
     <aside
       aria-label="Current promotion"
       className={`${christmas ? "bg-gradient-to-r from-[#14532d] via-[#166534] to-[#14532d]" : "bg-gradient-to-r from-[#1a365d] via-[#2c7a7b] to-[#1a365d]"} text-white relative overflow-hidden`}
-      // The header is fixed over the top of the page (h-16 plus its 1px border
-      // and the notch inset). Without this offset the bar rendered underneath
-      // it: measured 2026-12-02, the bar sat at y 0 to 52 behind a 65px header,
-      // so no visitor on a desktop ever saw it.
-      style={{ marginTop: "calc(4rem + 1px + env(safe-area-inset-top, 0px))" }}
+      // The space for the fixed header above this bar is held by the spacer
+      // in Header.tsx, so the bar and a page without one start at the same place.
     >
       {/* Animated background effect */}
       <div className="absolute inset-0 opacity-20">
