@@ -47,7 +47,7 @@ export default function BuyersGuidePage() {
         </div>
       </nav>
 
-      <section className="pt-32 pb-20 lg:pt-40 lg:pb-28 bg-[var(--color-charcoal)] grain-overlay text-white">
+      <section className="py-10 lg:py-12 bg-[var(--color-charcoal)] grain-overlay text-white">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <FadeIn direction="up">
             <div className="max-w-3xl">
@@ -55,7 +55,7 @@ export default function BuyersGuidePage() {
                 <div className="decorative-line" />
                 <span className="text-xs font-bold tracking-[0.3em] uppercase text-[var(--color-teal-light)]">Free Guide</span>
               </div>
-              <h1 className="font-serif text-5xl lg:text-6xl xl:text-7xl font-light tracking-tight mb-6">Complete Buyer’s <span className="italic text-[var(--color-teal-light)]">Guide</span></h1>
+              <h1 className="font-serif text-4xl lg:text-5xl font-light tracking-tight mb-4">Complete Buyer’s <span className="italic text-[var(--color-teal-light)]">Guide</span></h1>
               <GuideMeta href="/guides/buyers-guide" />
               <p className="text-lg text-white/60 leading-relaxed max-w-xl">Everything you need to know about buying a manufactured home. From types and financing to costs and timeline.</p>
             </div>

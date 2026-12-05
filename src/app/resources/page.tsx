@@ -126,7 +126,7 @@ const categoryColors: Record<string, string> = {
 export default function ResourcesPage() {
   return (
     <>      {/* Hero */}
-      <section className="relative pt-32 pb-20 lg:pt-40 lg:pb-28 bg-[var(--color-charcoal)] grain-overlay text-white">
+      <section className="relative py-10 lg:py-12 bg-[var(--color-charcoal)] grain-overlay text-white">
         <div className="relative max-w-7xl mx-auto px-6 lg:px-8">
           <div className="max-w-3xl">
             <div className="flex items-center gap-4 mb-6">
@@ -135,7 +135,7 @@ export default function ResourcesPage() {
                 Champion Homes 2026
               </span>
             </div>
-            <h1 className="font-serif text-5xl lg:text-6xl xl:text-7xl font-light tracking-tight mb-6">
+            <h1 className="font-serif text-4xl lg:text-5xl font-light tracking-tight mb-4">
               Resources &amp; <span className="italic text-[var(--color-teal-light)]">Downloads</span>
             </h1>
             <p className="text-lg text-white/60 leading-relaxed max-w-xl">

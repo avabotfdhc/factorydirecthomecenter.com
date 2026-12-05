@@ -83,12 +83,12 @@ export default function ShowroomPage() {
     <div className="bg-[var(--color-cream)] text-[var(--color-charcoal)]">
       <StructuredData data={structuredData.faqPage(FAQS)} />
 
-      <section className="bg-[var(--color-charcoal)] text-[var(--color-cream)] py-20 lg:py-24">
+      <section className="py-10 lg:py-12 bg-[var(--color-charcoal)] text-[var(--color-cream)]">
         <div className="max-w-5xl mx-auto px-6 lg:px-8">
           <p className="text-xs font-bold tracking-[0.3em] uppercase text-[var(--color-lime-on-dark)] mb-4">
             Auburn, Indiana showroom
           </p>
-          <h1 className="font-serif text-4xl lg:text-6xl font-light tracking-tight mb-5">
+          <h1 className="font-serif text-3xl lg:text-5xl font-light tracking-tight mb-4">
             Walk through Champion <span className="italic text-[var(--color-teal-light)]">model homes</span>
           </h1>
           <p className="text-lg text-white/80 leading-relaxed max-w-2xl">

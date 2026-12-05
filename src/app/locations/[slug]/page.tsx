@@ -77,14 +77,14 @@ export default async function CountyPage({ params }: { params: Promise<{ slug: s
         })}
       />
       {c.faqs && c.faqs.length > 0 && <StructuredData data={structuredData.faqPage(c.faqs)} />}
-      <section className="relative pt-32 pb-20 lg:pt-40 lg:pb-28 bg-[var(--color-charcoal)] grain-overlay text-white">
+      <section className="relative py-10 lg:py-12 bg-[var(--color-charcoal)] grain-overlay text-white">
         <div className="relative max-w-7xl mx-auto px-6 lg:px-8">
           <div className="max-w-3xl">
             <div className="flex items-center gap-4 mb-6">
               <div className="decorative-line" />
               <span className="text-xs font-bold tracking-[0.3em] uppercase text-[var(--color-teal-light)]">{c.eyebrow}</span>
             </div>
-            <h1 className="font-serif text-5xl lg:text-6xl xl:text-7xl font-light tracking-tight mb-6">
+            <h1 className="font-serif text-4xl lg:text-5xl font-light tracking-tight mb-4">
               Manufactured Homes<br />
               <span className="italic text-[var(--color-teal-light)]">in {c.seat ? `${c.seat} & ${c.county}` : c.county}</span>
             </h1>

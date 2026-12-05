@@ -2747,3 +2747,17 @@ Measured on the dev server after the change (first card's top, desktop 1343×894
 579 / 621, single wide 607 / 742, double wide 633 / 768, Aspire 557 / 636,
 Prime 589 / 630, `/homes-on-sale` 870 / 1,059. The sale page is the one where a
 phone still scrolls once: the offer fills the first screen there on purpose.
+
+**Extended to every other page the same day** ("do all of the pages that have
+the same issue"). 35 more heroes (about, blog index, Champion Homes, contact,
+Design Your Home, FAQ, financing, the guides, every location template and
+hand-built location page, options, resources, showroom, clearance, search,
+privacy, terms) carried `pt-32 pb-20 lg:pt-40 lg:pb-28` or `py-20 lg:py-28`:
+top padding sized for a header that no longer overlaps the page, so each hero
+ran 450 to 710px on desktop. All are `py-10 lg:py-12` now, with the H1 at
+`text-4xl lg:text-5xl` (or `text-3xl lg:text-5xl`) and `mb-4`. Measured on the
+dev server at 1343x894: heroes are 190 to 470px and the first section under the
+hero starts on the first screen on every page checked. Not changed: the
+homepage, plan detail pages and blog posts, which have no padded hero band.
+A new page's hero uses `py-10 lg:py-12`; do not copy `pt-32` from an old diff.
+

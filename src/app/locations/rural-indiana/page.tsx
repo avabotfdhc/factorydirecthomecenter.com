@@ -64,7 +64,7 @@ export default function RuralIndianaPage() {
         </div>
       </nav>
 
-      <section className="relative pt-32 pb-20 lg:pt-40 lg:pb-28 bg-[var(--color-charcoal)] grain-overlay text-white overflow-hidden">
+      <section className="relative py-10 lg:py-12 bg-[var(--color-charcoal)] grain-overlay text-white overflow-hidden">
         <div className="absolute inset-0">
           <Image src="/images/doublewide-exterior.webp" alt={generateAltText("location", { name: "Manufactured Homes Rural Indiana", location: "Northeast Indiana" })} fill className="object-cover opacity-30" sizes="100vw" preload fetchPriority="high" />
           <div className="absolute inset-0 bg-gradient-to-b from-[var(--color-charcoal)]/80 via-[var(--color-charcoal)]/60 to-[var(--color-charcoal)]/90" />
@@ -76,7 +76,7 @@ export default function RuralIndianaPage() {
                 <div className="decorative-line" />
                 <span className="text-xs font-bold tracking-[0.3em] uppercase text-[var(--color-teal-light)]">Northeast Indiana</span>
               </div>
-              <h1 className="font-serif text-5xl lg:text-6xl xl:text-7xl font-light tracking-tight mb-6">Manufactured Homes <span className="italic text-[var(--color-teal-light)]">Rural Indiana</span></h1>
+              <h1 className="font-serif text-4xl lg:text-5xl font-light tracking-tight mb-4">Manufactured Homes <span className="italic text-[var(--color-teal-light)]">Rural Indiana</span></h1>
               <p className="text-lg text-white/60 leading-relaxed max-w-xl">Zoning-friendly rural counties with affordable acreage. Noble, DeKalb, Whitley, Steuben, LaGrange, Wells, and Adams counties. Factory-direct pricing.</p>
             </div>
           </FadeIn>

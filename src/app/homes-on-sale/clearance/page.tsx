@@ -185,7 +185,7 @@ export default function ClearancePage() {
 
   return (
     <div className="min-h-screen bg-white">      {/* Hero */}
-      <section className="bg-gradient-to-r from-gray-800 to-gray-900 text-white py-16">
+      <section className="py-10 lg:py-12 bg-gradient-to-r from-gray-800 to-gray-900 text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <FadeIn>
             <h1 className="text-4xl md:text-5xl font-bold mb-4">

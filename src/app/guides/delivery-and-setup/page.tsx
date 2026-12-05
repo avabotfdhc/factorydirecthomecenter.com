@@ -131,10 +131,10 @@ export default function DeliveryAndSetupPage() {
       </nav>
 
       {/* Hero */}
-      <section className="relative pt-24 pb-14 lg:pt-32 lg:pb-16 bg-[var(--color-charcoal)] grain-overlay text-white">
+      <section className="relative py-10 lg:py-12 bg-[var(--color-charcoal)] grain-overlay text-white">
         <div className="relative max-w-4xl mx-auto px-6 lg:px-8">
           <span className="text-xs font-bold tracking-[0.3em] uppercase text-[var(--color-teal-light)]">Buyer Guide</span>
-          <h1 className="font-serif text-4xl lg:text-6xl font-light tracking-tight mt-4 mb-6">
+          <h1 className="font-serif text-3xl lg:text-5xl font-light tracking-tight mt-4 mb-4">
             Delivery &amp; <span className="italic text-[var(--color-teal-light)]">Setup</span>
           </h1>
           <GuideMeta href="/guides/delivery-and-setup" />
