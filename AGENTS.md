@@ -2744,9 +2744,17 @@ until then. `tests/sale.test.ts` holds the gate.
   `/homes-on-sale`, above the sale list) print it from there. **This is the
   one home price on the site**, given by Kyle for this unit; `SHOW_PRICES`,
   `SHOW_SALE_PRICES` and `SHOW_SPOTLIGHT_PRICES` are still off, no price goes
-  into structured data, and Ava still quotes none. No percent-off line sits
-  beside the price: whether $80,926 is before or after the 25% was not stated,
-  so the page does not imply a further discount. "Delivery, set-up, site work
-  and taxes are extra" (`OVERSTOCK_PRICE_EXTRAS`) is this file's existing
-  position, not Kyle's words that day; change it there if he says otherwise.
+  into structured data, and Ava quotes no other. Kyle confirmed the same day that
+  $80,926 is **after** the 25% discount (`priceAfterDiscountPercent: 25`), so
+  `overstockPriceNote()` prints "Price after the 25% discount, including the
+  upgrades and document fee." under it and no "25% off" badge sits on the home:
+  the sale does not come off this figure again. `OVERSTOCK_PRICE_EXTRAS` reads
+  "Plus delivery, set-up and tax." (Kyle: "It's always plus delivery, setup
+  and tax."). **Ava may state this one price** (Kyle: "Give it to her"):
+  `clearanceSection()` in `ava-knowledge.ts` hands her the figure with what it
+  includes and what is extra, and `ALLOWED_DOLLAR_FIGURES` in
+  `ava-guardrails.ts` admits exactly the prices in `overstock-homes.ts`, so
+  any other home figure, a rounded one included, still swaps the reply for the
+  quote redirect. She is told never to take the sale off it again or derive
+  another number from it. `tests/overstock-homes.test.ts` holds both.
   Remove the entry the day the home sells.

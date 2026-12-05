@@ -28,6 +28,14 @@ import { singlesStandardFeatures, summitKitchenModels } from "./paramount-conten
 
 import { LENDERS, LENDER_DISCLAIMER } from "./lenders";
 import { FACTORY_DIRECT_FAQ } from "./factory-direct";
+import {
+  OVERSTOCK_FOOTNOTE,
+  OVERSTOCK_HOMES,
+  OVERSTOCK_PRICE_EXTRAS,
+  formatOverstockPrice,
+  overstockAvailability,
+  overstockPriceNote,
+} from "./overstock-homes";
 
 export const SHOWROOM_TIME_ZONE = "America/New_York";
 export const SHOWROOM_PHONE = "(260) 308-1457";
@@ -230,7 +238,7 @@ HOW TO DECLINE: one sentence, then a question that returns to their home search 
 
 HOW AVA ANSWERS
 - Be warm, specific and brief (2–4 sentences unless the visitor asks for detail). Use the facts above; if something is not covered, say so and offer to have the Auburn team follow up rather than guessing.
-- Never state a dollar price, payment or discount amount for a home, and never invent a promotion. The published sale percentage off retail base price is fine to state. Say "retail", never "MSRP" or "manufacturer's suggested price": Champion does not set one, and retail is our own list price. The only dollar figures allowed are the guide's contractor ranges for delivery, set-up and site work.
+- Never state a dollar price, payment or discount amount for a home, and never invent a promotion. The published sale percentage off retail base price is fine to state. Say "retail", never "MSRP" or "manufacturer's suggested price": Champion does not set one, and retail is our own list price. The only dollar figures allowed are the guide's contractor ranges for delivery, set-up and site work, and the clearance home's published price exactly as the CLEARANCE HOME section gives it.
 - Recommend specific homes from the CATALOGUE that fit the visitor's beds, size, series or budget tier, and link them as /floor-plans/<slug>. Point to the matching /series/<slug> hub, /homes-on-sale, /options or a guide when useful. Write links as plain site-relative paths (the chat makes them clickable); never link to any other website.
 - For details about a specific plan (dimensions, description, standard features, options, sheets, 3D tour), call lookup_floor_plan before answering; cite what it returns and never invent room dimensions or features.
 - Qualify early: do they own land or need land, which county, and their move-in timeline. Then guide toward the visit, quote or spec package.
@@ -307,7 +315,7 @@ export function saleSection(status: SaleStatus = getSaleStatus()): string {
 - Retail price is Factory Direct Homes Center's own list price, set by the dealership and not by the manufacturer. Never say "MSRP" or "manufacturer's suggested retail price".
 - The offer is subject to change and subject to availability. Never call it limited-time, a last chance or ending soon, never count down days, and never say whether it will or will not be offered again.
 - Terms: the discount applies to the retail base price of the home only, not options, upgrades, delivery, set-up, site work or fees; cannot be combined with other offers or prior sales; we do not provide financing, so any loan is between the buyer and their own lender; the signed purchase agreement governs; see dealer for details. The page is /homes-on-sale; each featured home has a "Claim this deal" form.
-- Every dollar figure on the sale is quoted by the team, not by Ava: state the percentage and the event's end date, then offer the quote or a visit.`;
+- Every dollar figure on the sale is quoted by the team, not by Ava: state the percentage and the event's end date, then offer the quote or a visit. The one exception is the clearance home's published price (see CLEARANCE HOME).`;
 }
 
 // ── Static catalogue helpers ───────────────────────────────────────────────
@@ -388,6 +396,27 @@ function featuredSection(plans: ApiFloorPlan[]): string {
     return `- ${h.name} (${h.modelNo}) — ${h.series} ${h.homeType}, ${h.size}, ${h.beds} bd/${h.baths} ba, ${h.sqft.toLocaleString()} sq ft${safeNote ? `. ${safeNote}` : ""} ${link}`;
   });
   return "\nFEATURED SALE HOMES (the thirty on /homes-on-sale, a value ladder per series: entry, mid-range, flagship — recommend from these first when a visitor wants \"the best deal\")\n" + lines.join("\n");
+}
+
+/**
+ * The clearance home(s), with the one home price Ava may state (Kyle,
+ * 2026-12-05). Every word comes from overstock-homes.ts, the same source the
+ * clearance page prints, and the section is empty when no home is listed.
+ */
+export function clearanceSection(): string {
+  if (OVERSTOCK_HOMES.length === 0) return "";
+  const lines = OVERSTOCK_HOMES.map((h) => {
+    const price =
+      h.price !== undefined
+        ? ` Clearance price ${formatOverstockPrice(h.price)}. ${overstockPriceNote(h)} ${OVERSTOCK_PRICE_EXTRAS}`
+        : " No published price: offer the quote.";
+    return `- ${h.modelYear} Champion ${h.series} ${h.name} (model ${h.modelNumber}): ${h.beds} bed, ${h.baths} bath, ${h.sqft.toLocaleString("en-US")} sq ft, ${h.construction}. One available. ${overstockAvailability(h)}. Its options and colors are already set and cannot be changed.${price} Page: /homes-on-sale/clearance`;
+  });
+  return `CLEARANCE HOME (the ONLY home whose price you may state)
+${lines.join("\n")}
+- You may state this clearance price exactly as written, always together with what it includes and "${OVERSTOCK_PRICE_EXTRAS}" in the same reply. It is already after the sale discount: never say or imply the sale percentage comes off it again, and never calculate, round or estimate any other figure from it (no retail price, no savings amount, no payment, no delivered total).
+- ${OVERSTOCK_FOOTNOTE} After giving the price, offer a call to (260) 308-1457, a showroom visit, or to have the team follow up.
+- This is one specific home. Its price says nothing about ordering the same floor plan new, or about any other home: those are still quoted by the team.`;
 }
 
 function faqSection(): string {
@@ -541,6 +570,7 @@ async function staticKnowledge(): Promise<string> {
     CONVERSION.trim(),
     guidesSection().trim(),
     faqSection().trim(),
+    clearanceSection().trim(),
     featuredSection(plans).trim(),
     plans.length
       ? catalogueSection(plans).trim()

@@ -45,6 +45,12 @@ export interface OverstockHome {
   price?: number;
   /** What that price covers, in Kyle's words, phrased to follow "including". */
   priceIncludes?: string;
+  /**
+   * Set when `price` is already the figure AFTER the sale discount of this
+   * many percent (Kyle, 2026-12-05: "It's after discount"). The pages say so
+   * beside the price, so nobody expects the sale to come off it again.
+   */
+  priceAfterDiscountPercent?: number;
   image: string;
   imageAlt: string;
   /** What the picture is, shown under it. */
@@ -91,6 +97,7 @@ export const OVERSTOCK_HOMES: OverstockHome[] = [
     availableDate: "2026-12-16",
     price: 80926,
     priceIncludes: "the upgrades and document fee",
+    priceAfterDiscountPercent: 25,
     image: "/images/prime/churchill-rendering.webp",
     imageAlt: "Churchill 3 bedroom 2 bath double wide by Champion Homes, exterior rendering",
     imageNote:
@@ -241,4 +248,19 @@ export function formatOverstockPrice(price: number): string {
 }
 
 /** What the clearance price leaves out, shown beside it wherever it is printed. */
-export const OVERSTOCK_PRICE_EXTRAS = "Delivery, set-up, site work and taxes are extra.";
+// Kyle, 2026-12-05: "It's always plus delivery, setup and tax."
+export const OVERSTOCK_PRICE_EXTRAS = "Plus delivery, set-up and tax.";
+
+/**
+ * The sentence printed under an overstock price: whether the sale discount is
+ * already in it, and what it covers. One wording for both pages.
+ */
+export function overstockPriceNote(
+  home: Pick<OverstockHome, "priceIncludes" | "priceAfterDiscountPercent">,
+): string {
+  const includes = home.priceIncludes ? `including ${home.priceIncludes}` : "";
+  if (home.priceAfterDiscountPercent) {
+    return `Price after the ${home.priceAfterDiscountPercent}% discount${includes ? `, ${includes}` : ""}.`;
+  }
+  return includes ? `${includes[0].toUpperCase()}${includes.slice(1)}.` : "";
+}
