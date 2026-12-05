@@ -1,4 +1,5 @@
 import { OVERSTOCK_HOMES } from "@/lib/overstock-homes";
+import { ClearanceFeature } from "@/components/ClearanceFeature";
 import Link from "next/link";
 import { shortImageSrc } from "@/lib/image-src";
 import { SpecsDisclaimer } from "@/components/SpecsDisclaimer";
@@ -217,6 +218,9 @@ export default function HomesOnSalePage() {
           </Link>
         </div>
       </section>
+
+      {/* The clearance model, featured ahead of the sale list (Kyle, 2026-12-05). */}
+      <ClearanceFeature />
 
       <div className="pt-6">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

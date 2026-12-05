@@ -96,11 +96,45 @@ export function CartoonTree({ className = "" }: { className?: string }) {
 }
 
 /**
- * The homepage's Christmas sale band: the offer, what it covers, how to get
- * it, its dates and what a buyer can do about it. Sits above the hero so the
- * sale is the first thing on the page and nobody has to go looking for it.
+ * The homepage's Christmas sale headline: the offer, what it covers, its dates
+ * and the short qualifier. It is the first thing on the page, and it is kept
+ * short on purpose so the sale's floor plan cards (SaleSpotlight) start above
+ * the fold right under it (Kyle, 2026-12-05). The steps and buttons that used
+ * to sit here are HolidaySaleSteps, rendered after the cards.
  */
-export function HolidaySaleBand({ sale }: { sale: SaleStatus }) {
+export function HolidaySaleHeadline({ sale }: { sale: SaleStatus }) {
+  return (
+    <section aria-label="Christmas sales event" className="relative overflow-hidden bg-white text-[#14532d]">
+      <HolidayGarland />
+      <CartoonTree className="hidden lg:block absolute left-4 xl:left-10 top-14 w-32 xl:w-36" />
+      <CartoonTree className="hidden lg:block absolute right-4 xl:right-10 top-14 w-32 xl:w-36 -scale-x-100" />
+      <div className="relative max-w-4xl mx-auto px-4 lg:px-8 pt-2 pb-4 text-center">
+        <div className="flex items-center justify-center gap-3 mb-1">
+          <CartoonTree className="lg:hidden w-9 shrink-0" />
+          <p className="text-xs md:text-sm font-bold tracking-[0.18em] uppercase text-[#166534]">
+            Merry Christmas from Factory Direct Homes Center
+          </p>
+          <CartoonTree className="lg:hidden w-9 shrink-0 -scale-x-100" />
+        </div>
+        <p className="text-base md:text-xl font-semibold">{sale.name}</p>
+        <p className="text-4xl md:text-6xl font-bold tracking-tight">{saleAmount(sale)} off retail</p>
+        <p className="text-base md:text-xl font-semibold text-[#1f2937]">
+          on {saleScope(sale)} · <span className="text-[#166534]">{saleDeadlineLabel(sale)}</span>
+        </p>
+        <p className="mt-2 text-xs text-[#374151] max-w-2xl mx-auto">
+          {SALE_SUBJECT_TO} The discount applies to the retail base price of the home only;
+          options, delivery, set-up, taxes and fees are extra.{" "}
+          <Link href="/homes-on-sale" className="underline">
+            Full terms
+          </Link>
+        </p>
+      </div>
+    </section>
+  );
+}
+
+/** How the sale works, and what to do about it. Sits under the homepage's sale cards. */
+export function HolidaySaleSteps({ sale }: { sale: SaleStatus }) {
   const steps = [
     { n: "1", title: "Choose your floor plan", href: "/floor-plans", link: "Browse floor plans" },
     { n: "2", title: "Pick your options and colors", href: "/design-your-home", link: "Design your home" },
@@ -113,30 +147,11 @@ export function HolidaySaleBand({ sale }: { sale: SaleStatus }) {
   ];
   return (
     <section
-      aria-label="Christmas sales event"
-      className="relative overflow-hidden border-b-4 border-[#15803d] bg-white text-[#14532d]"
+      aria-labelledby="how-the-sale-works"
+      className="border-y-4 border-[#15803d] bg-white text-[#14532d]"
     >
-      <HolidayGarland />
-      <CartoonTree className="hidden lg:block absolute left-4 xl:left-10 top-20 w-40 xl:w-52" />
-      <CartoonTree className="hidden lg:block absolute right-4 xl:right-10 top-20 w-40 xl:w-52 -scale-x-100" />
-      <div className="relative max-w-4xl mx-auto px-4 lg:px-8 pt-5 pb-8 md:pb-10 text-center">
-        <div className="flex items-center justify-center gap-3 mb-2">
-          <CartoonTree className="lg:hidden w-12 shrink-0" />
-          <p className="text-sm md:text-base font-bold tracking-[0.18em] uppercase text-[#166534]">
-            Merry Christmas from Factory Direct Homes Center
-          </p>
-          <CartoonTree className="lg:hidden w-12 shrink-0 -scale-x-100" />
-        </div>
-        <p className="text-xl md:text-2xl font-semibold mb-1">{sale.name}</p>
-        <p className="text-5xl md:text-7xl font-bold tracking-tight mb-2">
-          {saleAmount(sale)} off retail
-        </p>
-        <p className="text-lg md:text-2xl font-semibold mb-2 text-[#1f2937]">on {saleScope(sale)}</p>
-        <p className="text-[#166534] font-bold text-base md:text-lg mb-6">
-          {saleDeadlineLabel(sale)}
-        </p>
-
-        <h2 className="text-base md:text-lg font-bold uppercase tracking-wider mb-3">
+      <div className="max-w-4xl mx-auto px-4 lg:px-8 py-8 md:py-10 text-center">
+        <h2 id="how-the-sale-works" className="text-base md:text-lg font-bold uppercase tracking-wider mb-3">
           How the sale works
         </h2>
         <ol className="grid grid-cols-1 md:grid-cols-3 gap-3 text-left mb-6">
@@ -158,7 +173,7 @@ export function HolidaySaleBand({ sale }: { sale: SaleStatus }) {
           ))}
         </ol>
 
-        <div className="flex flex-col sm:flex-row flex-wrap gap-3 justify-center mb-4">
+        <div className="flex flex-col sm:flex-row flex-wrap gap-3 justify-center">
           <GetPricingButton
             modelName={sale.name}
             className="inline-flex items-center justify-center min-h-[48px] px-7 py-3 bg-[#15803d] text-white font-bold rounded-lg hover:bg-[#166534] transition-colors text-base"
@@ -177,13 +192,6 @@ export function HolidaySaleBand({ sale }: { sale: SaleStatus }) {
             Call {BUSINESS.phoneDisplay}
           </a>
         </div>
-        <p className="text-xs text-[#374151] max-w-2xl mx-auto">
-          {SALE_SUBJECT_TO} The discount applies to the retail base price of the home only;
-          options, delivery, set-up, taxes and fees are extra.{" "}
-          <Link href="/homes-on-sale" className="underline">
-            Full terms
-          </Link>
-        </p>
       </div>
     </section>
   );

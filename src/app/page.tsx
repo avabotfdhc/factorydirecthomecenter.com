@@ -10,7 +10,7 @@ import { AnimatedHomeSections, TrustAndProcess } from "./HomeSections";
 import { getSaleStatus, saleAmount, saleDeadlineLabel, saleScope } from "@/lib/sale";
 import { FaqJsonLd, type FaqItem } from "@/components/JsonLd";
 import { HeroCopy } from "@/components/HeroCopy";
-import { HolidaySaleBand } from "@/components/HolidaySale";
+import { HolidaySaleHeadline, HolidaySaleSteps } from "@/components/HolidaySale";
 import { SaleSpotlight } from "@/components/SaleSpotlight";
 import { pickSpotlightPhoto, spotlightSlugs } from "@/lib/sale-spotlight";
 import { HomeVideo } from "@/components/HomeVideo";
@@ -111,11 +111,25 @@ export default async function Home() {
 
   return (
     <>
-      {/* Hero */}
-      <ParallaxHeroSection />
+      {sale.theme === "christmas" ? (
+        <>
+          {/* A themed sale leads the page: a short headline, then the sale's
+              floor plan cards so they start above the fold (Kyle, 2026-12-05),
+              then how the sale works, then the hero. */}
+          <HolidaySaleHeadline sale={sale} />
+          <SaleSpotlight sale={sale} photos={spotlightPhotos} underHeadline />
+          <HolidaySaleSteps sale={sale} />
+          <ParallaxHeroSection belowSale />
+        </>
+      ) : (
+        <>
+          {/* Hero */}
+          <ParallaxHeroSection />
 
-      {/* The sale's twelve spotlight homes, with photos and prices. */}
-      <SaleSpotlight sale={sale} photos={spotlightPhotos} />
+          {/* The sale's spotlight homes, with photos. */}
+          <SaleSpotlight sale={sale} photos={spotlightPhotos} />
+        </>
+      )}
 
       {/* Search Bar - Separate from hero */}
       <section className="bg-[var(--color-teal)] py-4">
@@ -324,13 +338,11 @@ export default async function Home() {
 }
 
 // Parallax Hero Section Component
-function ParallaxHeroSection() {
+function ParallaxHeroSection({ belowSale = false }: { belowSale?: boolean }) {
   const sale = getSaleStatus();
 
   return (
     <>
-    {/* A themed phase gets its own band above the hero, in place of the small badge. */}
-    {sale.theme === "christmas" && <HolidaySaleBand sale={sale} />}
     <section className="relative min-h-[320px] sm:min-h-[360px] lg:min-h-[420px]" aria-label="Hero section">
       {/* Background Image */}
       <div className="absolute inset-0">
@@ -338,8 +350,10 @@ function ParallaxHeroSection() {
           src="/images/hero-home.jpg"
           alt="New Champion manufactured home exterior — Factory Direct Homes Center, Auburn, Indiana"
           fill
-          preload
-          fetchPriority="high"
+          // Under a themed sale the hero sits below the sale cards, so it is
+          // no longer the LCP candidate and must not be preloaded ahead of them.
+          preload={!belowSale}
+          fetchPriority={belowSale ? "auto" : "high"}
           className="object-cover"
           sizes="100vw"
         />

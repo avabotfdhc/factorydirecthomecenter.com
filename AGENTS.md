@@ -2722,6 +2722,40 @@ every figure against his current price sheet and says so. The twelve price ads
 and the Spotlight artwork board carry the same figures and should not be used
 until then. `tests/sale.test.ts` holds the gate.
 
+
+# The sale is on every floor plan and says so everywhere; the clearance home has a price (Kyle, 2026-12-05)
+
+- **No "12 Homes at 25% Off".** The count read as though only twelve homes
+  were on sale. `SaleSpotlight` is headed "Every Floor Plan Is 25% Off Retail";
+  the twelve cards are examples and `tests/sale.test.ts` fails on "12 homes" /
+  "twelve homes" in that component.
+- **The cards start above the fold.** `HolidaySaleBand` is split into
+  `HolidaySaleHeadline` (the offer, dates and the short qualifier, kept short)
+  and `HolidaySaleSteps` (how the sale works, the buttons). A themed homepage
+  now runs headline → `SaleSpotlight underHeadline` → steps → hero. The hero
+  image is not preloaded in that layout (`belowSale`) and the first three card
+  photos load eagerly (`CatalogueImage eager`), because they are the LCP
+  candidates now. An unthemed sale keeps hero → spotlight.
+- **Every plan page states the offer**: `PlanSaleNotice` above the price line
+  on `/floor-plans/[slug]`, only while a phase runs and covers every plan
+  (`allHomes`), with the short qualifier and a link to the terms.
+- **The clearance Churchill**: "Available December 16 for immediate delivery*"
+  with the footnote "*See housing consultant for complete details or call us
+  now!", "Home available for delivery THIS MONTH!" (shown only while
+  `availableDate` is in the current month), and a **clearance price of
+  $80,926 "including the upgrades and document fee"**. All of it lives in
+  `src/lib/overstock-homes.ts` (`availableDate`, `price`, `priceIncludes`,
+  `OVERSTOCK_FOOTNOTE`); the clearance page and `ClearanceFeature` (on
+  `/homes-on-sale`, above the sale list) print it from there. **This is the
+  one home price on the site**, given by Kyle for this unit; `SHOW_PRICES`,
+  `SHOW_SALE_PRICES` and `SHOW_SPOTLIGHT_PRICES` are still off, no price goes
+  into structured data, and Ava still quotes none. No percent-off line sits
+  beside the price: whether $80,926 is before or after the 25% was not stated,
+  so the page does not imply a further discount. "Delivery, set-up, site work
+  and taxes are extra" (`OVERSTOCK_PRICE_EXTRAS`) is this file's existing
+  position, not Kyle's words that day; change it there if he says otherwise.
+  Remove the entry the day the home sells.
+
 # Listing pages show homes on the first screen
 
 Kyle, 2026-12-05: too much sat between the top of a listing page and the homes

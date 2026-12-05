@@ -122,6 +122,9 @@ test("public sale copy carries no MSRP, limited-time or last-chance wording", ()
     "src/components/ExitIntentPopup.tsx",
     "src/components/AnnouncementBar.tsx",
     "src/components/HolidaySale.tsx",
+    "src/components/SaleSpotlight.tsx",
+    "src/components/PlanSaleNotice.tsx",
+    "src/components/ClearanceFeature.tsx",
     "src/components/AvaChatWidget.tsx",
     "src/components/Pricing.tsx",
     "src/app/homes-on-sale/page.tsx",
@@ -237,4 +240,28 @@ test("the spotlight cards publish no dollar figure while SHOW_SPOTLIGHT_PRICES i
   for (const m of src.matchAll(/formatUsd\(/g)) {
     assert.ok(m.index! > gate && m.index! < elseBranch, "formatUsd outside the price gate");
   }
+});
+
+// ---- The offer is on every floor plan, and says so (Kyle, 2026-12-05) ----
+test("no sale copy counts twelve homes, and every plan page carries the running offer", () => {
+  const spotlight = readFileSync("src/components/SaleSpotlight.tsx", "utf8")
+    .split("\n")
+    .filter((line) => !/^\s*(\/\/|\*|\/\*|\{\/\*)/.test(line))
+    .join("\n");
+  assert.doesNotMatch(spotlight, /\b(12|twelve) homes\b/i, "the 25% is on every floor plan, not twelve");
+  assert.match(spotlight, /Every Floor Plan Is \{amount\} Off Retail/);
+
+  const planPage = readFileSync("src/app/floor-plans/[slug]/page.tsx", "utf8");
+  assert.match(planPage, /<PlanSaleNotice sale=\{getSaleStatus\(\)\} \/>/);
+  const notice = readFileSync("src/components/PlanSaleNotice.tsx", "utf8");
+  // only an every-plan offer may be claimed on an arbitrary plan page
+  assert.match(notice, /!sale\.active \|\| !sale\.allHomes/);
+  assert.match(notice, /SALE_SUBJECT_TO/);
+  assert.match(notice, /Options, delivery, set-up,\s+site work, taxes and fees are extra/);
+  assert.doesNotMatch(notice, /\$\s?\d|formatUsd/);
+
+  // on the homepage the sale cards come before the steps and the hero
+  const home = readFileSync("src/app/page.tsx", "utf8");
+  const themed = home.slice(home.indexOf("<HolidaySaleHeadline"), home.indexOf("<ParallaxHeroSection belowSale"));
+  assert.match(themed, /<SaleSpotlight[^>]*underHeadline[\s\S]*<HolidaySaleSteps/);
 });
