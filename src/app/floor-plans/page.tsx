@@ -46,36 +46,66 @@ export default async function FloorPlansPage() {
   return (
     <div className="bg-[var(--color-cream)] text-[var(--color-charcoal)]">
       {/* The ItemList schema is rendered by FloorPlansGrid, from its props. */}
-      {/* Hero */}
-      <section className="bg-[var(--color-charcoal)] text-[var(--color-cream)] py-20 lg:py-28">
+      {/* Hero. Kept short on purpose: a visitor who clicked "Floor Plans" should
+          see homes on the first screen, on a phone as well as a desktop (Kyle,
+          2026-12-05). The pricing note and the Design Your Home band used to
+          sit between this and the grid and put the first home ~1,600px down. */}
+      <section className="bg-[var(--color-charcoal)] text-[var(--color-cream)] py-8 lg:py-10">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <p className="text-xs font-bold tracking-[0.3em] uppercase text-[var(--color-lime-on-dark)] mb-4">
+          <p className="text-xs font-bold tracking-[0.3em] uppercase text-[var(--color-lime-on-dark)] mb-2">
             Champion Home Builders Dealer
           </p>
-          <h1 className="font-serif text-4xl lg:text-6xl font-light tracking-tight mb-5">
+          <h1 className="font-serif text-3xl lg:text-5xl font-light tracking-tight mb-3">
             Manufactured &amp; Modular <span className="italic text-[var(--color-teal-light)]">Home Floor Plans</span>
           </h1>
-          <p className="text-lg text-white/60 max-w-2xl leading-relaxed">
-            Browse {plans.length} Champion floor plans: single wide, double wide and modular. We sell
-            factory direct from Auburn, Indiana, and deliver across Indiana, Ohio and Michigan. Every
-            home is built to order, so you can{" "}
+          <p className="text-base text-white/70 max-w-3xl leading-relaxed">
+            Browse {plans.length} Champion single wide, double wide and modular floor plans, each built
+            to order with{" "}
             <a href="/options" className="text-[var(--color-lime-on-dark)] underline underline-offset-4">
-              pick the factory options and finishes
+              the factory options and finishes
             </a>{" "}
-            you want.
+            you pick.
           </p>
         </div>
+      </section>
+
+      {/* Grid */}
+      <section className="max-w-7xl mx-auto px-6 lg:px-8 pt-6 lg:pt-8 pb-16 lg:pb-24">
+        {plans.length === 0 ? (
+          <p className="text-center text-[var(--color-gray)]">
+            Our floor plans are being updated — please call{" "}
+            <a href="tel:+12603081457" className="text-[var(--color-teal)] font-semibold">(260) 308-1457</a>{" "}
+            and we&apos;ll help you find the right home.
+          </p>
+        ) : (
+          <>
+            <div className="mb-5 max-w-2xl"><SiteSearch /></div>
+            {/* The grid is a client component, so every field passed here is
+                serialised into the page a second time — see gridPlan(). */}
+            <FloorPlansGrid
+              plans={plans.map(gridPlan)}
+              // Design Your Home, with one of these plans drawn as the example,
+              // after the third home rather than above the first.
+              promo={
+                <DesignerPromo example={pickDesignerExample(plans)} location="floor_plans_index" heading="See any of these homes in your colors" />
+              }
+            />
+          </>
+        )}
+        <SpecsDisclaimer className="mt-12" />
+        <PricingDisclaimer variant="short" className="mt-6 max-w-3xl" />
       </section>
 
       {/* Prices are not published per home here. Every model's MSRP and sale
           price is on /homes-on-sale, from the master price sheet; a single
           "from" figure standing in for a whole home type only set an
           expectation the line-item quote had to climb away from. */}
-      <section className="bg-white border-b border-[var(--color-charcoal)]/5">
+      <section className="bg-white border-y border-[var(--color-charcoal)]/5">
         <div className="max-w-7xl mx-auto px-6 lg:px-8 py-10">
           <h2 className="font-serif text-2xl font-light mb-3">What a home costs</h2>
           <p className="text-[var(--color-charcoal)]/70 max-w-3xl mb-5">
-            We quote every home line by line. The home, delivery, setup and site work are separate
+            We sell factory direct from Auburn, Indiana, and deliver across Indiana, Ohio and
+            Michigan. We quote every home line by line. The home, delivery, setup and site work are separate
             numbers. You see each one, and you hire your own contractors where that saves you money.
             The price depends on the plan, the options you choose and your property. That is why
             these cards show no single headline price.
@@ -102,35 +132,6 @@ export default async function FloorPlansPage() {
             </a>
           </p>
         </div>
-      </section>
-
-      {/* Design Your Home, with one of these plans drawn as the example */}
-      {plans.length > 0 && (
-        <section className="max-w-7xl mx-auto px-6 lg:px-8 pt-12 lg:pt-16">
-          <DesignerPromo example={pickDesignerExample(plans)} location="floor_plans_index" heading="See any of these homes in your colors" />
-        </section>
-      )}
-
-      {/* Grid */}
-      <section className="max-w-7xl mx-auto px-6 lg:px-8 py-16 lg:py-24">
-        {plans.length === 0 ? (
-          <p className="text-center text-[var(--color-gray)]">
-            Our floor plans are being updated — please call{" "}
-            <a href="tel:+12603081457" className="text-[var(--color-teal)] font-semibold">(260) 308-1457</a>{" "}
-            and we&apos;ll help you find the right home.
-          </p>
-        ) : (
-          <>
-            <div className="mb-8 max-w-2xl"><SiteSearch /></div>
-            {/* The grid is a client component, so every field passed here is
-                serialised into the page a second time — see gridPlan(). */}
-            <FloorPlansGrid
-              plans={plans.map(gridPlan)}
-            />
-          </>
-        )}
-        <SpecsDisclaimer className="mt-12" />
-        <PricingDisclaimer variant="short" className="mt-6 max-w-3xl" />
       </section>
 
       {/* FAQ (adds FAQPage schema) */}

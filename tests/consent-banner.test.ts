@@ -93,15 +93,18 @@ test("only LocationMap embeds the Google Maps iframe", () => {
       }
       if (!entry.name.endsWith(".tsx") && !entry.name.endsWith(".ts")) continue;
       const rel = relative(process.cwd(), full).split(sep).join("/");
-      if (allowed.has(rel)) continue;
       const source = readFileSync(full, "utf8");
-      // An <iframe> whose src is a Google Maps embed, however it is spelled.
-      if (/<iframe[^>]*google\.com\/maps/s.test(source) || /google\.com\/maps[^"'`]*output=embed/.test(source)) {
+      // The Locator Plus map (2026-11-30 to 2026-12-05) ran on a Maps Platform
+      // API key and the Places API, and broke for every visitor ("Failed to
+      // load data about the specified Place"). Kyle asked for a map with no
+      // paid API behind it, so no file may embed one again, LocationMap
+      // included.
+      if (/maps-solutions-[^"'`\s]*\/locator-plus|locator-plus\.html|maps\/embed\/v1|maps\/api\/js/.test(source)) {
         offenders.push(rel);
       }
-      // The Locator Plus map (2026-11-30) is the same thing from another
-      // host: a Google-served page that loads the Maps JavaScript API.
-      if (/maps-solutions-[^"'`\s]*\/locator-plus|locator-plus\.html/.test(source)) {
+      if (allowed.has(rel)) continue;
+      // An <iframe> whose src is a Google Maps embed, however it is spelled.
+      if (/<iframe[^>]*google\.com\/maps/s.test(source) || /google\.com\/maps[^"'`]*output=embed/.test(source)) {
         offenders.push(rel);
       }
     }
@@ -110,7 +113,7 @@ test("only LocationMap embeds the Google Maps iframe", () => {
   assert.deepEqual(
     offenders,
     [],
-    "these files embed Google Maps directly — use <LocationMap>, which waits for consent or a click",
+    "these files embed Google Maps directly or through a keyed API — use <LocationMap>, which waits for consent or a click and needs no API key",
   );
 });
 

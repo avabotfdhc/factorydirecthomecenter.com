@@ -1562,17 +1562,20 @@ requests says "no Google requests" whether the element is in the DOM or not.
 Assert on the **DOM** — is the iframe there — not on request counts. That is
 what caught the no-op.
 
-**The embed is Kyle's Locator Plus map since 2026-11-30** (`LOCATOR_EMBED_SRC`
-in `LocationMap.tsx`): a Google-hosted Quick Builder page with the showroom pin,
-an address search box, drive distance and directions. Same gate, same component,
-now also on `/locations`. Its pin and address text are edited in Quick Builder,
-not in this repo; on the day it was added the locator's own listing read
-"1211 SR-8", not the canonical `1211 IN-8`, which is Kyle's to correct there.
-The locator's side panel needs height, so its boxes are 30rem or taller; at
-18rem the map shrinks to a strip on a phone.
+**The embed is the standard keyless Google Maps iframe since 2026-12-05**
+(`MAP_EMBED_SRC` in `LocationMap.tsx`, built from `BUSINESS`): the showroom
+pin with Google's own listing card and directions link, no API key and no
+Google Cloud billing. From 2026-11-30 it had been Kyle's Locator Plus map, a
+Quick Builder page that runs on a Maps Platform API key and the Places API; by
+2026-12-05 it showed every visitor "Oops! Something went wrong. Failed to load
+data about the specified Place", and Kyle asked for a map that needs no paid
+API. Same gate, same component, on `/`, `/contact-us`, `/showroom` and
+`/locations`. Do not bring back a keyed embed (Locator Plus, the Maps Embed
+API or the Maps JavaScript API); the test fails on all three. Drive distance
+is the "Get Directions" link beside every map.
 
 `tests/consent-banner.test.ts` guards it: only `LocationMap.tsx` may embed the
-Maps iframe, `LocationMap` must not read the opt-out snapshot, and
+Maps iframe, no file may embed a keyed Google map, `LocationMap` must not read the opt-out snapshot, and
 `getConsentGrantedSnapshot` must require stored `"granted"` and honour GPC.
 
 Settled in the same pass and not worth re-litigating: the Clarity console
@@ -2083,9 +2086,11 @@ tracked `DesignerCta` link (GA4 `cta_click`, `cta_name = design_this_home`,
   colors →" (`messages/*.json` `card.designIt`).
 - **`DesignerPromo`** — the band with one of the page's own homes drawn as the
   example (`pickDesignerExample`: a named, sheet-drawn multi-section first) —
-  sits under the homepage's featured homes, above the `/floor-plans` grid,
-  under each series hub's plans, on the single/double-wide pages and under
-  the sale table.
+  sits under the homepage's featured homes and, on every listing page
+  (`/floor-plans`, the series hubs, the single/double-wide pages and
+  `/homes-on-sale`), **inside the grid after the third home** (the `promo`
+  prop of `FloorPlansGrid` and `SaleHomesGrid`). See "Listing pages show
+  homes on the first screen" below.
 - **In the designer:** `?home=` preselects the plan, `?siding=` the colour
   (honoured only when the plan's catalogue carries the label — the page
   checks with `sidingByLabel()`), `?src=` names the placement and rides on
@@ -2716,3 +2721,29 @@ publishes no home price anywhere. Do not turn it back on until Kyle has checked
 every figure against his current price sheet and says so. The twelve price ads
 and the Spotlight artwork board carry the same figures and should not be used
 until then. `tests/sale.test.ts` holds the gate.
+
+# Listing pages show homes on the first screen
+
+Kyle, 2026-12-05: too much sat between the top of a listing page and the homes
+the visitor clicked through to see, on phone and desktop. Measured on
+production `/floor-plans` at 1343×894: the first card started **1,611px** down
+(hero 465, "What a home costs" 258, the Design Your Home band 434, search and
+filters ~340). What changed, on `/floor-plans`, `/single-wide-homes`,
+`/double-wide-homes`, every `/series/*` hub and `/homes-on-sale`:
+
+- **Short heroes** (`py-8 lg:py-10`, a one-sentence intro). Do not grow them
+  back; copy that explains pricing, the series or the sale goes under the grid.
+- **"What a home costs"** on `/floor-plans` sits under the grid, above the FAQ.
+- **Series hubs list their plans straight after the hero**; "What you get" and
+  "Best for" follow the plans.
+- **The Design Your Home band renders after the third home** (one desktop row,
+  three phone cards), or after the last card when a filter leaves fewer.
+- **On a phone the spec filters are one swipeable row**, not four wrapped rows.
+- `/homes-on-sale`: the shortlist explanation moved under the sale homes and
+  the hero lost its fixed minimum height. The offer itself still leads.
+
+Measured on the dev server after the change (first card's top, desktop 1343×894
+/ phone 390×844; the header and sale bar take 117px of each): `/floor-plans`
+579 / 621, single wide 607 / 742, double wide 633 / 768, Aspire 557 / 636,
+Prime 589 / 630, `/homes-on-sale` 870 / 1,059. The sale page is the one where a
+phone still scrolls once: the offer fills the first screen there on purpose.

@@ -81,7 +81,7 @@ export default function HomesOnSalePage() {
     <div className="min-h-screen bg-white">
       {schema && <StructuredData data={schema} />}      {/* Hero */}
       {sale.theme === "christmas" && <HolidayGarland />}
-      <section className="relative w-full min-h-[400px] md:min-h-[450px] flex items-center">
+      <section className="relative w-full flex items-center">
         <div className="absolute inset-0">
           <Image
             src="/images/2026-03-22-hero-autumn.webp"
@@ -107,12 +107,12 @@ export default function HomesOnSalePage() {
             <CartoonTree className="hidden lg:block absolute z-10 bottom-0 right-6 xl:right-16 w-40 xl:w-48 -scale-x-100" />
           </>
         )}
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 md:py-6">
           <FadeIn>
             <div className="text-center">
               {sale.active ? (
                 <>
-                  <div className="inline-flex items-center gap-2 bg-yellow-400 text-[#1a365d] px-4 py-1.5 rounded-full font-bold text-sm mb-4">
+                  <div className="inline-flex items-center gap-2 bg-yellow-400 text-[#1a365d] px-4 py-1.5 rounded-full font-bold text-sm mb-2">
                     <span>{sale.theme === "christmas" ? "MERRY CHRISTMAS" : "SALES EVENT"}</span>
                   </div>
 
@@ -184,7 +184,7 @@ export default function HomesOnSalePage() {
                 </Link>
               </div>
 
-              <div className="mt-4 flex flex-wrap justify-center gap-4 text-white/70 text-xs md:text-sm">
+              <div className="mt-3 flex flex-wrap justify-center gap-4 text-white/70 text-xs md:text-sm">
                 {["Factory Direct", "Champion Quality", "Delivered in IN, OH & MI"].map((badge) => (
                   <span key={badge} className="flex items-center gap-1">
                     <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
@@ -205,7 +205,7 @@ export default function HomesOnSalePage() {
 
       {/* Section tabs */}
       <section className="bg-gray-50 border-b">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex gap-2">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex gap-2">
           <span className="px-6 py-2 bg-[#2c7a7b] text-white rounded-full font-medium" aria-current="page">
             {sale.active ? "On Sale" : "Featured Homes"}
           </span>
@@ -218,26 +218,63 @@ export default function HomesOnSalePage() {
         </div>
       </section>
 
-      <div className="pt-10">
+      <div className="pt-6">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <FadeIn>
-            <div className="text-center mb-8">
-              <H2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+            <div className="text-center mb-4">
+              <H2 className="text-2xl md:text-3xl font-bold text-gray-900">
                 {sale.active ? "Homes Included in This Sale" : "Featured Champion Homes"}
               </H2>
-              <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+            </div>
+          </FadeIn>
+        </div>
+      </div>
+
+      <SaleHomesGrid
+        homes={saleHomes.map((h) => ({ ...h, image: h.image && shortImageSrc(h.image) }))}
+        discountPercent={sale.discountPercent}
+        saleActive={sale.active}
+        // Every sale home can be drawn in the buyer's colours before they ask
+        // for its price. Shown after the third sale home (Kyle, 2026-12-05);
+        // it used to sit under the full table at the foot of the page.
+        promo={
+          <DesignerPromo
+              example={pickDesignerExample(
+                saleHomes
+                  .filter((h) => h.slug)
+                  .map((h) => {
+                    // the price sheet's "14'x32'" → width and length in feet
+                    const m = /^(\d+)'?\s*[x×]\s*(\d+)/i.exec(h.size);
+                    return {
+                      slug: h.slug as string,
+                      name: h.name,
+                      series: h.series,
+                      homeType: h.homeType,
+                      modelNumber: h.modelNo,
+                      widthFt: m ? Number(m[1]) : undefined,
+                      lengthFt: m ? Number(m[2]) : undefined,
+                      beds: h.beds,
+                    };
+                  }),
+              )}
+              location="homes_on_sale"
+              heading="See a sale home in your colors before you ask for its price"
+            />
+        }
+      />
+
+      {/* What the shortlist above is. It sat between the hero and the homes;
+          under them it still answers the question without pushing the first
+          sale home down the page (Kyle, 2026-12-05). */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-10 text-center">
+        <p className="text-base text-gray-600 max-w-3xl mx-auto">
                 {!sale.active
                   ? `A shortlist of ${saleHomes.length} — twenty from Aspire and ten from Prime. All ${saleListings.length} floor plans are available to order at factory-direct pricing; the full list is below.`
                   : SHOW_SALE_PRICES
                     ? `The ${saleHomes.length} homes we publish a price on — twenty from Aspire and ten from Prime, half single-section and half multi-section in each, picked to span both ranges. All ${saleListings.length} of our floor plans are on sale at the same ${sale.discountPercent}% off retail; call for a price on any of the others.`
                     : `A shortlist of ${saleHomes.length} — twenty from Aspire and ten from Prime, half single-section and half multi-section in each, picked to span both ranges. All ${saleListings.length} of our floor plans are on sale at the same ${sale.discountPercent}% off retail; call for the price on any of them.`}
               </p>
-            </div>
-          </FadeIn>
-        </div>
       </div>
-
-      <SaleHomesGrid homes={saleHomes.map((h) => ({ ...h, image: h.image && shortImageSrc(h.image) }))} discountPercent={sale.discountPercent} saleActive={sale.active} />
 
       {/* Every home on the price sheet, not just the featured ones */}
       <section id="all-homes" className="bg-white border-t border-gray-200 py-14 scroll-mt-24">
@@ -266,31 +303,6 @@ export default function HomesOnSalePage() {
             listings={saleListings.map((l) => ({ ...l, image: l.image && shortImageSrc(l.image) }))}
             discountPercent={sale.discountPercent}
             saleActive={sale.active}
-          />
-
-          {/* Every sale home can be drawn in the buyer's colours before they ask for its price. */}
-          <DesignerPromo
-            example={pickDesignerExample(
-              saleHomes
-                .filter((h) => h.slug)
-                .map((h) => {
-                  // the price sheet's "14'x32'" → width and length in feet
-                  const m = /^(\d+)'?\s*[x×]\s*(\d+)/i.exec(h.size);
-                  return {
-                    slug: h.slug as string,
-                    name: h.name,
-                    series: h.series,
-                    homeType: h.homeType,
-                    modelNumber: h.modelNo,
-                    widthFt: m ? Number(m[1]) : undefined,
-                    lengthFt: m ? Number(m[2]) : undefined,
-                    beds: h.beds,
-                  };
-                }),
-            )}
-            location="homes_on_sale"
-            heading="See a sale home in your colors before you ask for its price"
-            className="mt-12"
           />
 
           <SpecsDisclaimer className="mt-10" />

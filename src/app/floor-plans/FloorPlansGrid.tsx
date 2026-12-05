@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useMemo, useState } from "react";
+import { Fragment, useCallback, useMemo, useState, type ReactNode } from "react";
 import { useLocationSearch } from "@/lib/use-browser-value";
 import type { ApiFloorPlan } from "@/lib/api-content";
 import { CompareTray, MAX_COMPARE } from "./CompareTray";
@@ -73,7 +73,22 @@ function sortPlans(plans: ApiFloorPlan[], sort: SortKey): ApiFloorPlan[] {
   return out;
 }
 
-export function FloorPlansGrid({ plans }: { plans: ApiFloorPlan[] }) {
+/** The promo band sits after this many cards: one desktop row, three phone cards. */
+export const PROMO_AFTER = 3;
+
+export function FloorPlansGrid({
+  plans,
+  promo,
+}: {
+  plans: ApiFloorPlan[];
+  /**
+   * A full-width band (the Design Your Home promo) rendered inside the grid
+   * after the third card. It used to sit above the grid, where it pushed the
+   * first home more than a screen down the page (Kyle, 2026-12-05). Rendered
+   * by the server page and passed in, so it adds nothing to this bundle.
+   */
+  promo?: ReactNode;
+}) {
   const [series, setSeries] = useState<string>("All");
   const [type, setType] = useState<string>("");
   const [width, setWidth] = useState<number>(0);
@@ -172,7 +187,7 @@ export function FloorPlansGrid({ plans }: { plans: ApiFloorPlan[] }) {
 
   const filtersActive = type || width || minSqft || minBeds || minBaths;
   const selectCls =
-    "px-3 py-2.5 bg-white border border-[var(--color-charcoal)]/15 rounded-lg text-sm text-[var(--color-charcoal)] min-h-12";
+    "shrink-0 px-3 py-2.5 bg-white border border-[var(--color-charcoal)]/15 rounded-lg text-sm text-[var(--color-charcoal)] min-h-12";
 
   // The ItemList schema is built here from the props rather than on the page:
   // anything a server component renders is also serialised into the page's
@@ -198,7 +213,7 @@ export function FloorPlansGrid({ plans }: { plans: ApiFloorPlan[] }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: itemListLd }} />
       {/* Series filter — only shown when the catalog spans more than one series */}
       {seriesOptions.length > 1 && (
-        <div className="flex flex-wrap items-center gap-2 mb-6" role="group" aria-label="Filter floor plans by series">
+        <div className="flex flex-wrap items-center gap-2 mb-4" role="group" aria-label="Filter floor plans by series">
           <FilterPill label={`All (${plans.length})`} active={series === "All"} onClick={() => setSeries("All")} />
           {seriesOptions.map(([name, count]) => (
             <FilterPill
@@ -212,7 +227,14 @@ export function FloorPlansGrid({ plans }: { plans: ApiFloorPlan[] }) {
       )}
 
       {/* Spec filters — seeded from the homepage search */}
-      <div className="flex flex-wrap items-center gap-2.5 mb-10" role="group" aria-label="Filter floor plans by specs">
+      {/* One swipeable row on a phone, where six wrapped selects stood four
+          rows tall between the visitor and the first home; wraps as before
+          from the sm breakpoint up. */}
+      <div
+        className="flex flex-nowrap overflow-x-auto sm:flex-wrap sm:overflow-visible items-center gap-2.5 mb-6 -mx-6 px-6 sm:mx-0 sm:px-0 pb-1 sm:pb-0"
+        role="group"
+        aria-label="Filter floor plans by specs"
+      >
         <select aria-label="Home type" className={selectCls} value={type} onChange={(e) => setType(e.target.value)}>
           <option value="">All Types</option>
           <option value="single">Single Wide</option>
@@ -248,14 +270,14 @@ export function FloorPlansGrid({ plans }: { plans: ApiFloorPlan[] }) {
           <button
             type="button"
             onClick={() => { setType(""); setWidth(0); setMinSqft(0); setMinBeds(0); setMinBaths(0); }}
-            className="min-h-12 px-4 text-sm font-semibold text-[var(--color-teal)] hover:underline"
+            className="shrink-0 min-h-12 px-4 text-sm font-semibold text-[var(--color-teal)] hover:underline"
           >
             Clear filters
           </button>
         ) : null}
         <select
           aria-label="Sort floor plans"
-          className={`${selectCls} ml-auto`}
+          className={`${selectCls} sm:ml-auto`}
           value={sort}
           onChange={(e) => setSort(e.target.value as SortKey)}
         >
@@ -265,17 +287,20 @@ export function FloorPlansGrid({ plans }: { plans: ApiFloorPlan[] }) {
             </option>
           ))}
         </select>
-        <span className="text-sm text-[var(--color-gray)]" aria-live="polite">
+        <span className="shrink-0 whitespace-nowrap text-sm text-[var(--color-gray)]" aria-live="polite">
           {visible.length} of {plans.length} homes
         </span>
       </div>
 
       <div className={`grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 ${compare.length ? "pb-24" : ""}`}>
-        {visible.map((p) => {
+        {visible.map((p, i) => {
           const selected = compare.includes(p.slug);
+          // After the third card, or after the last one when a filter leaves
+          // fewer than three.
+          const promoHere = promo && i === Math.min(PROMO_AFTER, visible.length) - 1;
           return (
+            <Fragment key={p.slug}>
             <FloorPlanCard
-              key={p.slug}
               plan={p}
               bedsLabel={bedsLabel(p)}
               bedsFlex={bedsRange(p)[0] < bedsRange(p)[1]}
@@ -297,6 +322,8 @@ export function FloorPlansGrid({ plans }: { plans: ApiFloorPlan[] }) {
                 </label>
               }
             />
+            {promoHere ? <div className="col-span-full">{promo}</div> : null}
+            </Fragment>
           );
         })}
       </div>

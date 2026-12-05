@@ -236,20 +236,20 @@ export default function LocationsPage() {
         </div>
       </section>
 
-      {/* Showroom locator: search an address, see the drive to the Auburn lot */}
+      {/* Showroom map: the pin, with Get Directions for the drive from the buyer's door */}
       <section className="py-20 lg:py-24 bg-white" aria-labelledby="locator-heading">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <H2 id="locator-heading" className="font-serif text-4xl lg:text-5xl font-light tracking-tight mb-4">
             How Far Is the Showroom From You?
           </H2>
           <p className="text-lg text-[var(--color-gray)] leading-relaxed max-w-3xl mb-8">
-            Type your address into the map to see the drive to our lot at {BUSINESS.streetAddress},{" "}
-            {BUSINESS.city}, {BUSINESS.region} {BUSINESS.postalCode}, and get directions from your door.
+            Our lot is at {BUSINESS.streetAddress}, {BUSINESS.city}, {BUSINESS.region}{" "}
+            {BUSINESS.postalCode}. Tap Get Directions to see the drive from your door.
           </p>
           <div className="rounded-lg overflow-hidden border border-[var(--color-charcoal)]/10">
             <LocationMap
-              title={`${BUSINESS.name} showroom locator: ${BUSINESS.streetAddress}, ${BUSINESS.city}, ${BUSINESS.region} ${BUSINESS.postalCode} on Google Maps`}
-              className="w-full h-[32rem]"
+              title={`${BUSINESS.name} showroom: ${BUSINESS.streetAddress}, ${BUSINESS.city}, ${BUSINESS.region} ${BUSINESS.postalCode} on Google Maps`}
+              className="w-full h-[26rem]"
             />
           </div>
           <div className="flex flex-wrap gap-3 mt-6">

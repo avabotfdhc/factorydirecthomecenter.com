@@ -52,19 +52,19 @@ export function HomeTypeLanding({ eyebrow, heading, headingAccent, intro, plans,
 
   return (
     <div className="bg-[var(--color-cream)] text-[var(--color-charcoal)]">
-      <section className="bg-[var(--color-charcoal)] text-[var(--color-cream)] py-20 lg:py-28">
+      <section className="bg-[var(--color-charcoal)] text-[var(--color-cream)] py-8 lg:py-10">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <p className="text-xs font-bold tracking-[0.3em] uppercase text-[var(--color-lime-on-dark)] mb-4">{eyebrow}</p>
-          <h1 className="font-serif text-4xl lg:text-6xl font-light tracking-tight mb-5">
+          <p className="text-xs font-bold tracking-[0.3em] uppercase text-[var(--color-lime-on-dark)] mb-2">{eyebrow}</p>
+          <h1 className="font-serif text-3xl lg:text-5xl font-light tracking-tight mb-3">
             {heading} <span className="italic text-[var(--color-teal-light)]">{headingAccent}</span>
           </h1>
-          <p className="text-lg text-white/70 max-w-2xl leading-relaxed">{intro}</p>
+          <p className="text-base text-white/70 max-w-3xl leading-relaxed">{intro}</p>
           {stats.length > 0 && (
-            <dl className="mt-10 grid grid-cols-2 lg:grid-cols-4 gap-6 max-w-3xl">
+            <dl className="mt-5 grid grid-cols-4 gap-x-4 gap-y-2 max-w-3xl">
               {stats.map((s) => (
                 <div key={s.label}>
-                  <dt className="text-xs uppercase tracking-wider text-white/70">{s.label}</dt>
-                  <dd className="font-serif text-3xl mt-1">{s.value}</dd>
+                  <dt className="text-[10px] sm:text-xs uppercase tracking-wider text-white/70">{s.label}</dt>
+                  <dd className="font-serif text-lg sm:text-2xl mt-0.5">{s.value}</dd>
                 </div>
               ))}
             </dl>
@@ -72,16 +72,19 @@ export function HomeTypeLanding({ eyebrow, heading, headingAccent, intro, plans,
         </div>
       </section>
 
-      <section className="max-w-7xl mx-auto px-6 lg:px-8 py-16 lg:py-20">
+      <section className="max-w-7xl mx-auto px-6 lg:px-8 pt-6 lg:pt-8 pb-16 lg:pb-20">
         {plans.length === 0 ? (
           <p className="text-[var(--color-gray)]">
             Our floor plans are being updated. <Link href="/floor-plans" className="text-[var(--color-teal)] underline underline-offset-4">Browse every plan</Link> or{" "}
             <Link href="/contact-us" className="text-[var(--color-teal)] underline underline-offset-4">ask us</Link>.
           </p>
         ) : (
-          <FloorPlansGrid plans={plans.map(gridPlan)} />
+          <FloorPlansGrid
+            plans={plans.map(gridPlan)}
+            // After the third home, as on /floor-plans.
+            promo={<DesignerPromo example={pickDesignerExample(plans)} location="home_type_landing" />}
+          />
         )}
-        {plans.length > 0 && <DesignerPromo example={pickDesignerExample(plans)} location="home_type_landing" className="mt-12" />}
         <SpecsDisclaimer className="mt-12" />
         <PricingDisclaimer variant="short" className="mt-6 max-w-3xl" />
       </section>
