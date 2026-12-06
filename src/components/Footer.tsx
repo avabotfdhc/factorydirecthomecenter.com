@@ -9,7 +9,7 @@ import { SERVICE_AREA_LINKS } from "@/lib/service-area-links";
 export function Footer() {
   return (
     <footer className="bg-[var(--color-charcoal)] text-[var(--color-cream)] grain-overlay relative">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 py-20">
+      <div className="max-w-7xl mx-auto px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8">
           {/* Brand */}
           <div className="lg:col-span-1">
@@ -144,7 +144,7 @@ export function Footer() {
         </div>
 
         {/* Newsletter Signup */}
-        <div className="mt-16 pt-10 border-t border-white/10">
+        <div className="mt-10 pt-10 border-t border-white/10">
           <div className="max-w-xl mx-auto text-center">
             <p className="text-xs font-bold tracking-[0.2em] uppercase text-[var(--color-gray-light)] mb-3">
               Stay Informed

@@ -15,7 +15,7 @@ export const metadata = genMeta({
 export default function PrivacyPage() {
   return (
     <>
-      <section className="relative pt-32 pb-12 lg:pt-40 lg:pb-16 bg-[var(--color-charcoal)] grain-overlay text-white">
+      <section className="relative py-10 lg:py-12 bg-[var(--color-charcoal)] grain-overlay text-white">
         <div className="relative max-w-4xl mx-auto px-6 lg:px-8">
           <h1 className="font-serif text-4xl lg:text-5xl font-light tracking-tight">
             Privacy <span className="italic text-[var(--color-teal-light)]">Policy</span>
@@ -24,7 +24,7 @@ export default function PrivacyPage() {
         </div>
       </section>
 
-      <section className="py-16 lg:py-24">
+      <section className="py-10 lg:py-14">
         <div className="max-w-4xl mx-auto px-6 lg:px-8 prose prose-lg prose-gray">
           <p className="text-[var(--color-gray)] mb-8 leading-relaxed">
             Factory Direct Homes Center LLC (&ldquo;we,&rdquo; &ldquo;us,&rdquo; or &ldquo;our&rdquo;) respects your privacy

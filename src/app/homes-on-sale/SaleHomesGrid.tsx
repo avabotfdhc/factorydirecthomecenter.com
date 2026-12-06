@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useMemo, useState } from "react";
+import { Fragment, useCallback, useMemo, useState, type ReactNode } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { shortImageSrc } from "@/lib/image-src";
@@ -35,10 +35,13 @@ export function SaleHomesGrid({
   homes,
   discountPercent,
   saleActive,
+  promo,
 }: {
   homes: SaleHome[];
   discountPercent: number;
   saleActive: boolean;
+  /** A full-width band (Design Your Home) shown after the third sale home. */
+  promo?: ReactNode;
 }) {
   // Sale prices come from the running campaign phase, so filtering, sorting and
   // the card all agree and none of them can show a previous campaign's numbers.
@@ -192,7 +195,7 @@ export function SaleHomesGrid({
       </div>
 
       {/* Grid */}
-      <section id="sale-homes" className="py-12 md:py-16 scroll-mt-24">
+      <section id="sale-homes" className="pt-6 pb-12 md:pt-8 md:pb-16 scroll-mt-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {visible.length === 0 ? (
             <p className="text-center text-gray-600 py-12">
@@ -205,7 +208,8 @@ export function SaleHomesGrid({
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {visible.map((home, index) => (
-                <FadeIn key={home.id} delay={index * 0.1}>
+                <Fragment key={home.id}>
+                <FadeIn delay={index * 0.1}>
                   <article className="relative bg-white rounded-xl shadow-lg overflow-hidden border hover:shadow-xl transition-shadow h-full flex flex-col">
                     {saleActive && (
                       <>
@@ -273,6 +277,10 @@ export function SaleHomesGrid({
                     </div>
                   </article>
                 </FadeIn>
+                {promo && index === Math.min(3, visible.length) - 1 ? (
+                  <div className="col-span-full">{promo}</div>
+                ) : null}
+                </Fragment>
               ))}
             </div>
           )}

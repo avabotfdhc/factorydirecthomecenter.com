@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import type { Metadata } from "next";
 import { SpecsDisclaimer } from "@/components/SpecsDisclaimer";
 import { DesignerPromo, pickDesignerExample } from "@/components/DesignerPromo";
@@ -73,20 +74,20 @@ export default async function SeriesHubPage({ params }: { params: Promise<{ slug
           },
         }}
       />
-      <section className="relative pt-32 pb-20 lg:pt-40 lg:pb-28 bg-[var(--color-charcoal)] grain-overlay text-white">
+      <section className="relative py-8 lg:py-10 bg-[var(--color-charcoal)] grain-overlay text-white">
         <div className="relative max-w-7xl mx-auto px-6 lg:px-8">
           <div className="max-w-3xl">
-            <div className="flex items-center gap-4 mb-6">
+            <div className="flex items-center gap-4 mb-3">
               <div className="decorative-line" />
               <span className="text-xs font-bold tracking-[0.3em] uppercase text-[var(--color-teal-light)]">{hub.eyebrow}</span>
             </div>
-            <h1 className="font-serif text-5xl lg:text-6xl xl:text-7xl font-light tracking-tight mb-6">
-              {hub.fullName.split(" Series")[0]}<br />
+            <h1 className="font-serif text-3xl lg:text-5xl font-light tracking-tight mb-3">
+              {hub.fullName.split(" Series")[0]}{" "}
               <span className="italic text-[var(--color-teal-light)]">{hub.tagline}</span>
             </h1>
-            <p className="text-lg text-white/60 leading-relaxed max-w-xl">{hub.intro}</p>
+            <p className="text-base text-white/70 leading-relaxed max-w-3xl">{hub.intro}</p>
             {hub.formerly && (
-              <div className="mt-8 max-w-xl rounded-xl border border-white/15 bg-white/5 p-6">
+              <div className="mt-5 max-w-3xl rounded-xl border border-white/15 bg-white/5 p-4">
                 <p className="text-xs font-bold tracking-[0.2em] uppercase text-[var(--color-teal-light)] mb-3">
                   Looking for {hub.formerly.name}?
                 </p>
@@ -103,7 +104,76 @@ export default async function SeriesHubPage({ params }: { params: Promise<{ slug
         </div>
       </section>
 
-      <section className="py-20 lg:py-24">
+      {/* The homes come straight after the hero, ahead of "What you get": a
+          visitor who picked a series is looking for its plans (Kyle, 2026-12-05). */}
+      <section className="pt-8 pb-10 lg:pt-10 lg:pb-14 bg-white border-y border-[var(--color-charcoal)]/8">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+          <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
+            <H2 className="font-serif text-2xl lg:text-3xl font-light tracking-tight">
+              {plans.length > 0 ? (
+                <>
+                  {hub.name} floor plans{" "}
+                  <span className="text-[var(--color-gray)] text-lg align-middle">({plans.length})</span>
+                </>
+              ) : (
+                <>{hub.name} homes we order</>
+              )}
+            </H2>
+            <Link href="/floor-plans" className="text-sm font-semibold text-[var(--color-teal)] hover:underline">
+              See every series →
+            </Link>
+          </div>
+          {plans.length > 0 ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {plans.map((p, i) => (
+                <Fragment key={p.slug}>
+                  <FloorPlanCard
+                    plan={p}
+                    bedsLabel={bedsLabel(p)}
+                    bedsFlex={(p.bedsMin ?? p.beds) < (p.bedsMax ?? p.beds)}
+                  />
+                  {/* Design Your Home after the third home, or after the last
+                      when the series has fewer than three. */}
+                  {i === Math.min(3, plans.length) - 1 && (
+                    <div className="col-span-full">
+                      <DesignerPromo
+                        example={pickDesignerExample(plans)}
+                        location="series_hub"
+                        heading={`See a ${hub.name} home in your colors`}
+                      />
+                    </div>
+                  )}
+                </Fragment>
+              ))}
+            </div>
+          ) : (
+            <div className="rounded-2xl bg-[var(--color-cream)] p-8 lg:p-10 max-w-2xl">
+              <p className="text-[var(--color-charcoal)] font-semibold mb-2">We order {hub.name} homes to spec.</p>
+              <p className="text-[var(--color-gray)] mb-6">
+                These plans do not have a page of their own on the site. Name the one you want, or tell us the size and bedrooms you need, and we&rsquo;ll send Champion&rsquo;s spec sheet and a line-item quote.
+              </p>
+              {hub.quoteOnRequest && hub.quoteOnRequest.length > 0 && (
+                <ul className="mb-6 divide-y divide-[var(--color-charcoal)]/10 border-y border-[var(--color-charcoal)]/10">
+                  {hub.quoteOnRequest.map((q) => (
+                    <li key={q.name} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-3">
+                      <span className="font-semibold text-[var(--color-charcoal)]">{q.name}</span>
+                      <span className="text-sm text-[var(--color-gray)]">{q.detail}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              <Link
+                href="/contact-us"
+                className="inline-flex items-center justify-center bg-[var(--color-lime)] text-white px-7 py-3.5 text-sm font-bold tracking-wider uppercase rounded-lg hover:bg-[var(--color-lime-dark)] hover:text-white transition-colors"
+              >
+                Request a {hub.name} quote
+              </Link>
+            </div>
+          )}
+        </div>
+      </section>
+
+      <section className="py-10 lg:py-14">
         <div className="max-w-7xl mx-auto px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-3 gap-12">
           <div className="lg:col-span-2">
             <div className="decorative-line mb-6" />
@@ -134,70 +204,7 @@ export default async function SeriesHubPage({ params }: { params: Promise<{ slug
         </div>
       </section>
 
-      <section className="py-20 bg-white border-y border-[var(--color-charcoal)]/8">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="flex flex-wrap items-end justify-between gap-4 mb-10">
-            <H2 className="font-serif text-3xl lg:text-4xl font-light tracking-tight">
-              {plans.length > 0 ? (
-                <>
-                  {hub.name} floor plans{" "}
-                  <span className="text-[var(--color-gray)] text-lg align-middle">({plans.length})</span>
-                </>
-              ) : (
-                <>{hub.name} homes we order</>
-              )}
-            </H2>
-            <Link href="/floor-plans" className="text-sm font-semibold text-[var(--color-teal)] hover:underline">
-              See every series →
-            </Link>
-          </div>
-          {plans.length > 0 ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {plans.map((p) => (
-                <FloorPlanCard
-                  key={p.slug}
-                  plan={p}
-                  bedsLabel={bedsLabel(p)}
-                  bedsFlex={(p.bedsMin ?? p.beds) < (p.bedsMax ?? p.beds)}
-                />
-              ))}
-            </div>
-          ) : (
-            <div className="rounded-2xl bg-[var(--color-cream)] p-8 lg:p-10 max-w-2xl">
-              <p className="text-[var(--color-charcoal)] font-semibold mb-2">We order {hub.name} homes to spec.</p>
-              <p className="text-[var(--color-gray)] mb-6">
-                These plans do not have a page of their own on the site. Name the one you want, or tell us the size and bedrooms you need, and we&rsquo;ll send Champion&rsquo;s spec sheet and a line-item quote.
-              </p>
-              {hub.quoteOnRequest && hub.quoteOnRequest.length > 0 && (
-                <ul className="mb-6 divide-y divide-[var(--color-charcoal)]/10 border-y border-[var(--color-charcoal)]/10">
-                  {hub.quoteOnRequest.map((q) => (
-                    <li key={q.name} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-3">
-                      <span className="font-semibold text-[var(--color-charcoal)]">{q.name}</span>
-                      <span className="text-sm text-[var(--color-gray)]">{q.detail}</span>
-                    </li>
-                  ))}
-                </ul>
-              )}
-              <Link
-                href="/contact-us"
-                className="inline-flex items-center justify-center bg-[var(--color-lime)] text-white px-7 py-3.5 text-sm font-bold tracking-wider uppercase rounded-lg hover:bg-[var(--color-lime-dark)] hover:text-white transition-colors"
-              >
-                Request a {hub.name} quote
-              </Link>
-            </div>
-          )}
-          {plans.length > 0 && (
-            <DesignerPromo
-              example={pickDesignerExample(plans)}
-              location="series_hub"
-              heading={`See a ${hub.name} home in your colors`}
-              className="mt-14"
-            />
-          )}
-        </div>
-      </section>
-
-      <section className="py-16">
+      <section className="py-10">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <p className="text-xs font-bold tracking-[0.2em] uppercase text-[var(--color-gray)] mb-4">Other series</p>
           <div className="flex flex-wrap gap-3">
@@ -212,7 +219,7 @@ export default async function SeriesHubPage({ params }: { params: Promise<{ slug
             ))}
           </div>
 
-          <SpecsDisclaimer className="mt-16 max-w-3xl mx-auto text-center" />
+          <SpecsDisclaimer className="mt-10 max-w-3xl mx-auto text-center" />
         </div>
       </section>
     </>

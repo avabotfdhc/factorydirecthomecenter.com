@@ -141,7 +141,7 @@ export default async function Home() {
       {/* Featured Floor Plans */}
       <section className="py-12 lg:py-16 bg-[var(--color-cream-dark)]">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="text-center mb-14">
+          <div className="text-center mb-10">
             <H2 className="text-2xl lg:text-3xl font-bold tracking-tight uppercase mb-3">
               Featured Floor Plans
             </H2>
@@ -158,7 +158,7 @@ export default async function Home() {
               it qualifies. It used to sit inside the hero, laid over the
               photograph in grey — unreadable, which is the one thing a
               required notice may not be. */}
-          <SpecsDisclaimer className="mt-14 max-w-3xl mx-auto text-center" />
+          <SpecsDisclaimer className="mt-10 max-w-3xl mx-auto text-center" />
 
           {/* Design Your Home, with one of the featured homes drawn as the
               example (src/components/DesignerPromo.tsx). The picture is a
@@ -181,7 +181,7 @@ export default async function Home() {
           the honest version is: we are the dealer, we buy the home from
           Champion for the buyer, and it ships straight from the plant to their
           land. Wording lives in src/lib/factory-direct.ts. */}
-      <section className="py-16 lg:py-20 bg-white" aria-labelledby="factory-direct">
+      <section className="py-10 lg:py-14 bg-white" aria-labelledby="factory-direct">
         <div className="max-w-6xl mx-auto px-6 lg:px-8">
           <div className="text-center mb-10">
             <H2 id="factory-direct" className="text-2xl lg:text-3xl font-bold tracking-tight uppercase mb-3">
@@ -206,7 +206,7 @@ export default async function Home() {
 
       {/* Showroom invitation. Kyle's 2026-10-13 goal is more calls and lot
           visits; the lot has walk-through models, appointments preferred. */}
-      <section className="py-14 bg-[var(--color-charcoal)] text-white" aria-labelledby="visit-showroom">
+      <section className="py-10 bg-[var(--color-charcoal)] text-white" aria-labelledby="visit-showroom">
         <div className="max-w-5xl mx-auto px-6 lg:px-8 flex flex-col lg:flex-row lg:items-center gap-8">
           <div className="flex-1">
             <H2 id="visit-showroom" className="text-2xl lg:text-3xl font-bold tracking-tight uppercase mb-3 text-white">
@@ -246,7 +246,7 @@ export default async function Home() {
       {/* Areas we serve: the homepage is the strongest page on the site and,
           until 2026-10-13, linked none of the town pages. See
           src/lib/service-area-links.ts. */}
-      <section className="py-16 lg:py-20 bg-white" aria-labelledby="areas-we-serve">
+      <section className="py-10 lg:py-14 bg-white" aria-labelledby="areas-we-serve">
         <div className="max-w-5xl mx-auto px-6 lg:px-8 text-center">
           <H2 id="areas-we-serve" className="text-2xl lg:text-3xl font-bold tracking-tight uppercase mb-3">
             Manufactured &amp; Mobile Homes Near You
@@ -271,9 +271,9 @@ export default async function Home() {
       </section>
 
       {/* FAQ Section with Schema */}
-      <section className="py-20 lg:py-28 bg-[var(--color-cream-dark)]">
+      <section className="py-12 lg:py-16 bg-[var(--color-cream-dark)]">
         <div className="max-w-4xl mx-auto px-6 lg:px-8">
-          <div className="text-center mb-14">
+          <div className="text-center mb-10">
             <H2 className="text-2xl lg:text-3xl font-bold tracking-tight uppercase mb-3">
               Frequently Asked Questions
             </H2>
@@ -403,9 +403,9 @@ function OptionsAndUpgradesSection() {
   ];
 
   return (
-    <section className="py-20 lg:py-28 bg-white" aria-labelledby="options-and-upgrades">
+    <section className="py-12 lg:py-16 bg-white" aria-labelledby="options-and-upgrades">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        <div className="text-center mb-14">
+        <div className="text-center mb-10">
           <H2 id="options-and-upgrades" className="text-2xl lg:text-3xl font-bold tracking-tight uppercase mb-3">
             Options, Upgrades &amp; What the Photos Show
           </H2>

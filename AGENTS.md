@@ -1562,17 +1562,20 @@ requests says "no Google requests" whether the element is in the DOM or not.
 Assert on the **DOM** — is the iframe there — not on request counts. That is
 what caught the no-op.
 
-**The embed is Kyle's Locator Plus map since 2026-11-30** (`LOCATOR_EMBED_SRC`
-in `LocationMap.tsx`): a Google-hosted Quick Builder page with the showroom pin,
-an address search box, drive distance and directions. Same gate, same component,
-now also on `/locations`. Its pin and address text are edited in Quick Builder,
-not in this repo; on the day it was added the locator's own listing read
-"1211 SR-8", not the canonical `1211 IN-8`, which is Kyle's to correct there.
-The locator's side panel needs height, so its boxes are 30rem or taller; at
-18rem the map shrinks to a strip on a phone.
+**The embed is the standard keyless Google Maps iframe since 2026-12-05**
+(`MAP_EMBED_SRC` in `LocationMap.tsx`, built from `BUSINESS`): the showroom
+pin with Google's own listing card and directions link, no API key and no
+Google Cloud billing. From 2026-11-30 it had been Kyle's Locator Plus map, a
+Quick Builder page that runs on a Maps Platform API key and the Places API; by
+2026-12-05 it showed every visitor "Oops! Something went wrong. Failed to load
+data about the specified Place", and Kyle asked for a map that needs no paid
+API. Same gate, same component, on `/`, `/contact-us`, `/showroom` and
+`/locations`. Do not bring back a keyed embed (Locator Plus, the Maps Embed
+API or the Maps JavaScript API); the test fails on all three. Drive distance
+is the "Get Directions" link beside every map.
 
 `tests/consent-banner.test.ts` guards it: only `LocationMap.tsx` may embed the
-Maps iframe, `LocationMap` must not read the opt-out snapshot, and
+Maps iframe, no file may embed a keyed Google map, `LocationMap` must not read the opt-out snapshot, and
 `getConsentGrantedSnapshot` must require stored `"granted"` and honour GPC.
 
 Settled in the same pass and not worth re-litigating: the Clarity console
@@ -2083,9 +2086,11 @@ tracked `DesignerCta` link (GA4 `cta_click`, `cta_name = design_this_home`,
   colors →" (`messages/*.json` `card.designIt`).
 - **`DesignerPromo`** — the band with one of the page's own homes drawn as the
   example (`pickDesignerExample`: a named, sheet-drawn multi-section first) —
-  sits under the homepage's featured homes, above the `/floor-plans` grid,
-  under each series hub's plans, on the single/double-wide pages and under
-  the sale table.
+  sits under the homepage's featured homes and, on every listing page
+  (`/floor-plans`, the series hubs, the single/double-wide pages and
+  `/homes-on-sale`), **inside the grid after the third home** (the `promo`
+  prop of `FloorPlansGrid` and `SaleHomesGrid`). See "Listing pages show
+  homes on the first screen" below.
 - **In the designer:** `?home=` preselects the plan, `?siding=` the colour
   (honoured only when the plan's catalogue carries the label — the page
   checks with `sidingByLabel()`), `?src=` names the placement and rides on
@@ -2758,3 +2763,70 @@ until then. `tests/sale.test.ts` holds the gate.
   quote redirect. She is told never to take the sale off it again or derive
   another number from it. `tests/overstock-homes.test.ts` holds both.
   Remove the entry the day the home sells.
+
+# Listing pages show homes on the first screen
+
+Kyle, 2026-12-05: too much sat between the top of a listing page and the homes
+the visitor clicked through to see, on phone and desktop. Measured on
+production `/floor-plans` at 1343×894: the first card started **1,611px** down
+(hero 465, "What a home costs" 258, the Design Your Home band 434, search and
+filters ~340). What changed, on `/floor-plans`, `/single-wide-homes`,
+`/double-wide-homes`, every `/series/*` hub and `/homes-on-sale`:
+
+- **Short heroes** (`py-8 lg:py-10`, a one-sentence intro). Do not grow them
+  back; copy that explains pricing, the series or the sale goes under the grid.
+- **"What a home costs"** on `/floor-plans` sits under the grid, above the FAQ.
+- **Series hubs list their plans straight after the hero**; "What you get" and
+  "Best for" follow the plans.
+- **The Design Your Home band renders after the third home** (one desktop row,
+  three phone cards), or after the last card when a filter leaves fewer.
+- **On a phone the spec filters are one swipeable row**, not four wrapped rows.
+- `/homes-on-sale`: the shortlist explanation moved under the sale homes and
+  the hero lost its fixed minimum height. The offer itself still leads.
+
+Measured on the dev server after the change (first card's top, desktop 1343×894
+/ phone 390×844; the header and sale bar take 117px of each): `/floor-plans`
+579 / 621, single wide 607 / 742, double wide 633 / 768, Aspire 557 / 636,
+Prime 589 / 630, `/homes-on-sale` 870 / 1,059. The sale page is the one where a
+phone still scrolls once: the offer fills the first screen there on purpose.
+
+**Extended to every other page the same day** ("do all of the pages that have
+the same issue"). 35 more heroes (about, blog index, Champion Homes, contact,
+Design Your Home, FAQ, financing, the guides, every location template and
+hand-built location page, options, resources, showroom, clearance, search,
+privacy, terms) carried `pt-32 pb-20 lg:pt-40 lg:pb-28` or `py-20 lg:py-28`:
+top padding sized for a header that no longer overlaps the page, so each hero
+ran 450 to 710px on desktop. All are `py-10 lg:py-12` now, with the H1 at
+`text-4xl lg:text-5xl` (or `text-3xl lg:text-5xl`) and `mb-4`. Measured on the
+dev server at 1343x894: heroes are 190 to 470px and the first section under the
+hero starts on the first screen on every page checked. Not changed: the
+homepage, plan detail pages and blog posts, which have no padded hero band.
+A new page's hero uses `py-10 lg:py-12`; do not copy `pt-32` from an old diff.
+
+**Third pass, same day: the space between sections** ("yes they do have tons
+of wasted space, please look again"). Trimming heroes was not the whole of it:
+56 sections carried `py-24 lg:py-32`, so two adjacent sections put 256px of
+blank page between them on desktop, and heading blocks sat on `mb-16`/`mb-20`.
+One scripted pass over `src/` (admin and `/design-system` excluded) mapped the
+big values down: section padding to `py-12 lg:py-16` (`py-16`/`py-14` to
+`py-10`, `lg:py-20`/`lg:py-24` to `lg:py-14`), `mb|mt-14..20` to `10`/`12`,
+`gap-16` and `space-y-12..16` to `10`. Blog posts got the short hero too (the
+second pass had skipped `BlogPostTemplate`). **Plan pages:** `PlanNarrative`
+ran as one `max-w-3xl` column that left 40% of every desktop screen empty; it
+is two CSS columns from `lg` up, each section `break-inside-avoid`. Measured
+on the dev server at 1343px, whole-page length before / after: `/` 15,889 /
+14,618, `/about` 9,052 / 8,026, `/locations/auburn` 5,085 / 4,717, a Prime
+plan page 6,100 / 5,111, `/financing` 9,146 / 8,314, `/guides/pricing` 7,612 /
+6,612. New sections use `py-12 lg:py-16`; `py-24 lg:py-32` should not return.
+The one large value left on purpose is `pb-24` on the catalogue grid, which
+clears the sticky compare bar.
+
+**The fixed header's space is held by a spacer in `Header.tsx`** (same day,
+caught by Vercel's review on PR #237). The only offset had been a margin on
+the sale bar, and each hero's `pt-32` cleared the header when no bar showed.
+With the heroes shortened, a dismissed or ended sale put every page's heading
+behind the 65px header. The spacer sits before `AnnouncementBar` and the bar's
+own `marginTop` is gone. Measured at 1343px and 390px on five page types:
+`<main>` starts at 65px with the bar dismissed and under the bar otherwise.
+`tests/header-offset.test.ts` holds it.
+

@@ -57,7 +57,7 @@ export default async function SearchPage({
   );
 
   return (
-    <>      <section className="bg-[var(--color-charcoal)] text-white pt-32 pb-12 lg:pt-40 lg:pb-16">
+    <>      <section className="py-10 lg:py-12 bg-[var(--color-charcoal)] text-white">
         <div className="max-w-4xl mx-auto px-6 lg:px-8">
           <div className="flex items-center gap-4 mb-6">
             <div className="decorative-line" />
@@ -130,7 +130,7 @@ export default async function SearchPage({
             </p>
           </div>
         ) : (
-          <div className="space-y-12">
+          <div className="space-y-10">
             {ordered.map(([category, items]) => (
               <div key={category}>
                 <H2 className="font-serif text-2xl font-light mb-5">

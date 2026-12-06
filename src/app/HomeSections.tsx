@@ -87,9 +87,9 @@ export function AnimatedHomeSections({ planCount }: { planCount?: number }) {
   return (
     <>
       {/* Why Factory Direct */}
-      <section className="py-20 lg:py-28 bg-[var(--color-cream-dark)]">
+      <section className="py-12 lg:py-16 bg-[var(--color-cream-dark)]">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="text-center mb-14">
+          <div className="text-center mb-10">
             <H2 className="text-2xl lg:text-3xl font-bold tracking-tight uppercase mb-3">
               Why Choose Factory Direct?
             </H2>
@@ -121,9 +121,9 @@ export function AnimatedHomeSections({ planCount }: { planCount?: number }) {
       </section>
 
       {/* Home Types */}
-      <section className="py-20 lg:py-28 bg-[var(--color-charcoal)] grain-overlay relative text-white">
+      <section className="py-12 lg:py-16 bg-[var(--color-charcoal)] grain-overlay relative text-white">
         <div className="relative max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="text-center mb-14">
+          <div className="text-center mb-10">
             <H2 className="text-2xl lg:text-3xl font-bold tracking-tight uppercase mb-3">
               Browse by Home Type
             </H2>
@@ -188,7 +188,7 @@ export function AnimatedHomeSections({ planCount }: { planCount?: number }) {
       </section>
 
       {/* Stats with Animated Counters */}
-      <section className="py-16 bg-[var(--color-teal)]">
+      <section className="py-10 bg-[var(--color-teal)]">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <StaggerContainer staggerDelay={150} className="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center text-white">
             <FadeIn direction="up" delay={0}>
@@ -218,10 +218,10 @@ export function AnimatedHomeSections({ planCount }: { planCount?: number }) {
       {/* Real Google reviews from src/lib/reviews.ts, with the aggregate over
           ALL of them stated in text and a link to every review. Display only:
           no Review/AggregateRating schema — see the note in that file. */}
-      <section className="py-20 lg:py-28">
+      <section className="py-12 lg:py-16">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <FadeIn direction="up">
-            <div className="text-center mb-14">
+            <div className="text-center mb-10">
               <H2 className="text-2xl lg:text-3xl font-bold tracking-tight uppercase mb-3">
                 {reviews.length > 0 ? "What Our Homeowners Say" : "Don\u2019t Take Our Word For It"}
               </H2>
@@ -317,7 +317,7 @@ export function AnimatedHomeSections({ planCount }: { planCount?: number }) {
       </section>
 
       {/* Financing CTA */}
-      <section className="py-20 lg:py-28 bg-[var(--color-cream-dark)] relative overflow-hidden">
+      <section className="py-12 lg:py-16 bg-[var(--color-cream-dark)] relative overflow-hidden">
         <div className="absolute inset-0 opacity-[0.07]">
           <Image
             src="/images/homepage/about-2.webp"
@@ -359,9 +359,9 @@ export function AnimatedHomeSections({ planCount }: { planCount?: number }) {
       </section>
 
       {/* Location */}
-      <section className="py-20 lg:py-28">
+      <section className="py-12 lg:py-16">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
             <div>
               <H2 className="text-2xl lg:text-3xl font-bold tracking-tight uppercase mb-3">
                 Visit Our Auburn Location
@@ -444,10 +444,10 @@ export function TrustAndProcess() {
       </section>
 
       {/* Process Steps Section */}
-      <section className="py-20 lg:py-28 bg-[var(--color-cream-dark)]">
+      <section className="py-12 lg:py-16 bg-[var(--color-cream-dark)]">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <FadeIn direction="up">
-            <div className="text-center mb-14">
+            <div className="text-center mb-10">
               <H2 className="text-2xl lg:text-3xl font-bold tracking-tight uppercase mb-3">
                 How It Works
               </H2>
@@ -484,7 +484,7 @@ export function TrustAndProcess() {
 
 
       {/* The contractor list is information, never a recommendation — see src/lib/referrals.ts */}
-      <section className="pb-16 px-6 lg:px-8">
+      <section className="pb-10 px-6 lg:px-8">
         <div className="max-w-4xl mx-auto">
           <NoRecommendationNotice subject="contractors" />
         </div>

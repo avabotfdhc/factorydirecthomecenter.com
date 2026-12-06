@@ -124,7 +124,7 @@ export default function AuburnLocationPage() {
       </nav>
 
       {/* ===== HERO ===== */}
-      <section className="relative pt-32 pb-20 lg:pt-40 lg:pb-28 bg-[var(--color-charcoal)] grain-overlay text-white overflow-hidden">
+      <section className="relative py-10 lg:py-12 bg-[var(--color-charcoal)] grain-overlay text-white overflow-hidden">
         <div className="absolute inset-0">
           <Image
             src="/images/paramount/odyssey-exterior.webp"
@@ -146,7 +146,7 @@ export default function AuburnLocationPage() {
                   Auburn · DeKalb County, Indiana
                 </span>
               </div>
-              <h1 className="font-serif text-5xl lg:text-6xl xl:text-7xl font-light tracking-tight mb-6">
+              <h1 className="font-serif text-4xl lg:text-5xl font-light tracking-tight mb-4">
                 Manufactured &amp; Modular Homes in{" "}
                 <span className="italic text-[var(--color-teal-light)]">Auburn, IN</span>
               </h1>
@@ -199,7 +199,7 @@ export default function AuburnLocationPage() {
       </section>
 
       {/* ===== LOCAL CONTENT ===== */}
-      <section className="py-16 lg:py-20 bg-white border-b border-[var(--color-charcoal)]/5">
+      <section className="py-10 lg:py-14 bg-white border-b border-[var(--color-charcoal)]/5">
         <div className="max-w-4xl mx-auto px-6 lg:px-8">
           <FadeIn direction="up">
             <H2 className="font-serif text-3xl font-light mb-4">Your Local Manufactured Home Dealer in Auburn</H2>
@@ -262,7 +262,7 @@ export default function AuburnLocationPage() {
       />
 
       {/* ===== CTA ===== */}
-      <section className="py-16 bg-[var(--color-charcoal)] text-white">
+      <section className="py-10 bg-[var(--color-charcoal)] text-white">
         <div className="max-w-4xl mx-auto px-6 lg:px-8 text-center">
           <H2 className="font-serif text-3xl font-light mb-4">Visit Our Auburn Showroom</H2>
           <p className="text-white/60 mb-8 max-w-2xl mx-auto">
@@ -288,7 +288,7 @@ export default function AuburnLocationPage() {
       </section>
 
       {/* The contractor list is information, never a recommendation — see src/lib/referrals.ts */}
-      <section className="pb-16 px-6 lg:px-8">
+      <section className="pb-10 px-6 lg:px-8">
         <div className="max-w-4xl mx-auto">
           <NoRecommendationNotice subject="contractors" />
         </div>

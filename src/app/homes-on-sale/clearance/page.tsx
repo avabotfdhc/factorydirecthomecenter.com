@@ -217,7 +217,7 @@ export default function ClearancePage() {
 
   return (
     <div className="min-h-screen bg-white">      {/* Hero */}
-      <section className="bg-gradient-to-r from-gray-800 to-gray-900 text-white py-16">
+      <section className="py-10 lg:py-12 bg-gradient-to-r from-gray-800 to-gray-900 text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <FadeIn>
             <h1 className="text-4xl md:text-5xl font-bold mb-4">
@@ -263,7 +263,7 @@ export default function ClearancePage() {
         </section>
       ) : (
         /* Empty State */
-        <section className="py-24">
+        <section className="py-12">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <FadeIn>
               <div className="w-24 h-24 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-6">
@@ -302,7 +302,7 @@ export default function ClearancePage() {
       )}
 
       {/* Sales Alert */}
-      <section className="py-16 bg-gray-50">
+      <section className="py-10 bg-gray-50">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <FadeIn>
             <h2 className="text-2xl font-bold text-gray-900 mb-4">

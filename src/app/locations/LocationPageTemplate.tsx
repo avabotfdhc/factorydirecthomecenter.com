@@ -104,7 +104,7 @@ export function LocationPageTemplate({ city, state, distance, description, count
         dangerouslySetInnerHTML={{ __html: jsonLdScript({ "@context": "https://schema.org", "@graph": ldGraph }) }}
       />
       {/* Hero */}
-      <section className="relative pt-32 pb-20 lg:pt-40 lg:pb-28 bg-[var(--color-charcoal)] grain-overlay text-white">
+      <section className="relative py-10 lg:py-12 bg-[var(--color-charcoal)] grain-overlay text-white">
         <div className="relative max-w-7xl mx-auto px-6 lg:px-8">
           <div className="max-w-3xl">
             <div className="flex items-center gap-4 mb-6">
@@ -113,7 +113,7 @@ export function LocationPageTemplate({ city, state, distance, description, count
                 Serving {city}, {state}
               </span>
             </div>
-            <h1 className="font-serif text-5xl lg:text-6xl xl:text-7xl font-light tracking-tight mb-6">
+            <h1 className="font-serif text-4xl lg:text-5xl font-light tracking-tight mb-4">
               Manufactured Homes<br />
               <span className="italic text-[var(--color-teal-light)]">Delivered to {city}</span>
             </h1>
@@ -141,9 +141,9 @@ export function LocationPageTemplate({ city, state, distance, description, count
       </section>
 
       {/* At a glance */}
-      <section className="py-20 lg:py-24">
+      <section className="py-12 lg:py-14">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-12 items-start">
             <div>
               <div className="decorative-line mb-6" />
               <H2 className="font-serif text-4xl lg:text-5xl font-light tracking-tight mb-8">
@@ -178,9 +178,9 @@ export function LocationPageTemplate({ city, state, distance, description, count
 
       {/* The page's own local content */}
       {localSections && localSections.length > 0 && (
-        <section className="py-20 lg:py-24 border-t border-[var(--color-charcoal)]/5">
+        <section className="py-12 lg:py-14 border-t border-[var(--color-charcoal)]/5">
           <div className="max-w-4xl mx-auto px-6 lg:px-8">
-            <div className="space-y-12">
+            <div className="space-y-10">
               {localSections.map((sec) => (
                 <div key={sec.heading}>
                   <H2 className="font-serif text-3xl font-light mb-5">{sec.heading}</H2>
@@ -203,7 +203,7 @@ export function LocationPageTemplate({ city, state, distance, description, count
 
       {/* Who answers for what — public offices, linked to their own sites */}
       {contacts && contacts.length > 0 && (
-        <section className="py-20 lg:py-24 bg-[var(--color-cream-dark)]">
+        <section className="py-12 lg:py-14 bg-[var(--color-cream-dark)]">
           <div className="max-w-4xl mx-auto px-6 lg:px-8">
             <H2 className="font-serif text-3xl lg:text-4xl font-light tracking-tight mb-4">
               Who to call <span className="italic text-[var(--color-teal)]">in {city}</span>
@@ -234,7 +234,7 @@ export function LocationPageTemplate({ city, state, distance, description, count
 
       {/* Location FAQ (emits FAQPage schema above) */}
       {faqs && faqs.length > 0 && (
-        <section className="py-20 lg:py-24">
+        <section className="py-12 lg:py-14">
           <div className="max-w-3xl mx-auto px-6 lg:px-8">
             <H2 className="font-serif text-3xl lg:text-4xl font-light tracking-tight mb-10 text-center">
               {city} Manufactured Homes — <span className="italic text-[var(--color-teal)]">Common Questions</span>
@@ -252,7 +252,7 @@ export function LocationPageTemplate({ city, state, distance, description, count
       )}
 
       {/* CTA */}
-      <section className="py-24 lg:py-32 bg-[var(--color-charcoal)] grain-overlay relative text-white">
+      <section className="py-12 lg:py-16 bg-[var(--color-charcoal)] grain-overlay relative text-white">
         <div className="relative max-w-4xl mx-auto px-6 lg:px-8 text-center">
           <H2 className="font-serif text-4xl lg:text-5xl font-light tracking-tight mb-6">
             Ready to Find <span className="italic text-[var(--color-teal-light)]">Your Home?</span>
@@ -284,7 +284,7 @@ export function LocationPageTemplate({ city, state, distance, description, count
       </section>
 
       {/* The contractor and lender lists are information, never a recommendation — see src/lib/referrals.ts */}
-      <section className="pb-16 px-6 lg:px-8">
+      <section className="pb-10 px-6 lg:px-8">
         <div className="max-w-4xl mx-auto">
           <NoRecommendationNotice subject="both" />
         </div>

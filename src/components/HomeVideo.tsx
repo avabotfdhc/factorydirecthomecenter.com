@@ -30,7 +30,7 @@ export function HomeVideo({ video = HOME_VIDEO }: { video?: HomeVideoConfig }) {
   };
 
   return (
-    <section className="py-16 lg:py-20 bg-[var(--color-charcoal)] text-white" aria-labelledby="see-a-champion-home">
+    <section className="py-10 lg:py-14 bg-[var(--color-charcoal)] text-white" aria-labelledby="see-a-champion-home">
       <div className="max-w-5xl mx-auto px-6 lg:px-8">
         <div className="text-center mb-10">
           <H2 id="see-a-champion-home" className="text-2xl lg:text-3xl font-bold tracking-tight uppercase mb-3">

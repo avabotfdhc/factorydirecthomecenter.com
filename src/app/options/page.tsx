@@ -104,12 +104,12 @@ const brochures: Array<{ name: string; desc: string; href: string; external?: bo
 export default function OptionsPage() {
   return (
     <div className="bg-[var(--color-cream)] text-[var(--color-charcoal)]">      {/* Hero */}
-      <section className="bg-[var(--color-charcoal)] text-[var(--color-cream)] py-20 lg:py-28">
+      <section className="py-10 lg:py-12 bg-[var(--color-charcoal)] text-[var(--color-cream)]">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <p className="text-xs font-bold tracking-[0.3em] uppercase text-[var(--color-lime-on-dark)] mb-4">
             Built to Your Order
           </p>
-          <h1 className="font-serif text-4xl lg:text-6xl font-light tracking-tight mb-5">
+          <h1 className="font-serif text-3xl lg:text-5xl font-light tracking-tight mb-4">
             Factory Options &amp; <span className="italic text-[var(--color-teal-light)]">Selections</span>
           </h1>
           <p className="text-lg text-white/60 max-w-2xl leading-relaxed mb-8">
@@ -129,7 +129,7 @@ export default function OptionsPage() {
       </section>
 
       {/* 2026 selections — official Champion color board */}
-      <section className="max-w-7xl mx-auto px-6 lg:px-8 py-16 lg:py-20">
+      <section className="max-w-7xl mx-auto px-6 lg:px-8 py-10 lg:py-14">
         <h2 className="font-serif text-3xl font-light mb-3">2026 Champion Color Board</h2>
         <p className="text-[var(--color-charcoal)]/70 max-w-3xl mb-6">
           Champion&apos;s official 2026 interior &amp; exterior selections — the actual colors and finishes
@@ -164,7 +164,7 @@ export default function OptionsPage() {
 
       {/* Brochures */}
       <section className="bg-white border-y border-[var(--color-charcoal)]/5">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8 py-16 lg:py-20">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8 py-10 lg:py-14">
           <h2 className="font-serif text-3xl font-light mb-3">Brochures</h2>
           <p className="text-[var(--color-charcoal)]/70 max-w-3xl mb-8">
             Champion&apos;s series brochures — photography, floor plans, and the options each series offers.
@@ -192,14 +192,14 @@ export default function OptionsPage() {
       </section>
 
       {/* Option drawings */}
-      <section className="max-w-7xl mx-auto px-6 lg:px-8 py-16 lg:py-20">
+      <section className="max-w-7xl mx-auto px-6 lg:px-8 py-10 lg:py-14">
         <h2 className="font-serif text-3xl font-light mb-3">Factory Option Drawings</h2>
         <p className="text-[var(--color-charcoal)]/70 max-w-3xl mb-10">
           Champion&apos;s 2026 factory drawings for popular upgrades. These are the actual spec sheets
           the plant builds from — tap any drawing to zoom. Availability varies by floor plan; we&apos;ll
           confirm what fits the home you&apos;re considering.
         </p>
-        <div className="space-y-12">
+        <div className="space-y-10">
           {drawingGroups.map((g) => (
             <div key={g.prefix}>
               <h3 className="font-serif text-2xl font-light mb-1">{g.title}</h3>
@@ -219,7 +219,7 @@ export default function OptionsPage() {
 
       {/* CTA */}
       <section className="bg-[var(--color-teal)] text-white">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8 py-14 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8 py-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div>
             <h2 className="font-serif text-3xl font-light mb-2">Want line-item pricing on options?</h2>
             <p className="text-white/95 max-w-xl">

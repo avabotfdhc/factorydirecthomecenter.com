@@ -35,12 +35,12 @@ export default async function BlogPage() {
   const posts = await getApiBlogPosts();
 
   return (
-    <div className="bg-[var(--color-cream)] text-[var(--color-charcoal)]">      <section className="bg-[var(--color-charcoal)] text-[var(--color-cream)] py-20 lg:py-28">
+    <div className="bg-[var(--color-cream)] text-[var(--color-charcoal)]">      <section className="py-10 lg:py-12 bg-[var(--color-charcoal)] text-[var(--color-cream)]">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <p className="text-xs font-bold tracking-[0.3em] uppercase text-[var(--color-lime-on-dark)] mb-4">
             Guides &amp; Insights
           </p>
-          <h1 className="font-serif text-4xl lg:text-6xl font-light tracking-tight mb-5">
+          <h1 className="font-serif text-3xl lg:text-5xl font-light tracking-tight mb-4">
             The Manufactured <span className="italic text-[var(--color-teal-light)]">Home Blog</span>
           </h1>
           <p className="text-lg text-white/60 max-w-2xl leading-relaxed">
@@ -50,7 +50,7 @@ export default async function BlogPage() {
         </div>
       </section>
 
-      <section className="max-w-7xl mx-auto px-6 lg:px-8 py-16 lg:py-24">
+      <section className="max-w-7xl mx-auto px-6 lg:px-8 py-10 lg:py-14">
         {posts.length === 0 ? (
           <p className="text-center text-[var(--color-gray)]">New articles are on the way — check back soon.</p>
         ) : (

@@ -265,7 +265,7 @@ export default function FortWaynePage() {
       {/* ============================================
           HERO SECTION
           ============================================ */}
-      <section className="relative pt-32 pb-20 lg:pt-40 lg:pb-28 bg-[var(--color-charcoal)] grain-overlay text-white overflow-hidden">
+      <section className="relative py-10 lg:py-12 bg-[var(--color-charcoal)] grain-overlay text-white overflow-hidden">
         <div className="absolute inset-0">
           <Image
             src="/images/homepage/double-wide-exterior.webp"
@@ -289,7 +289,7 @@ export default function FortWaynePage() {
                 </span>
               </div>
               
-              <h1 className="font-serif text-5xl lg:text-6xl xl:text-7xl font-light tracking-tight mb-6">
+              <h1 className="font-serif text-4xl lg:text-5xl font-light tracking-tight mb-4">
                 Manufactured Homes{" "}
                 <span className="italic text-[var(--color-teal-light)]">
                   Fort Wayne
@@ -341,7 +341,7 @@ export default function FortWaynePage() {
       {/* ============================================
           AEO CONTENT SECTION
           ============================================ */}
-      <section className="py-16 bg-white border-b border-[var(--color-charcoal)]/5">
+      <section className="py-10 bg-white border-b border-[var(--color-charcoal)]/5">
         <div className="max-w-4xl mx-auto px-6 lg:px-8">
           <FadeIn direction="up">
             <div className="text-center mb-10">
@@ -373,9 +373,9 @@ export default function FortWaynePage() {
       {/* ============================================
           HYPERLOCAL CONTENT
           ============================================ */}
-      <section className="py-24 lg:py-32 bg-[var(--color-cream-dark)]">
+      <section className="py-12 lg:py-16 bg-[var(--color-cream-dark)]">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
             {/* Local Info */}
             <FadeIn direction="up">
               <div>
@@ -452,10 +452,10 @@ export default function FortWaynePage() {
       {/* ============================================
           ZONING INFO
           ============================================ */}
-      <section className="py-24 lg:py-32">
+      <section className="py-12 lg:py-16">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <FadeIn direction="up">
-            <div className="text-center mb-16">
+            <div className="text-center mb-10">
               <div className="decorative-line mx-auto mb-6" />
               <H2 className="font-serif text-4xl lg:text-5xl font-light tracking-tight">
                 Zoning in <span className="italic text-[var(--color-teal)]">Allen County</span>
@@ -535,7 +535,7 @@ export default function FortWaynePage() {
       {/* ============================================
           RELATED PAGES
           ============================================ */}
-      <section className="py-16 bg-[var(--color-cream-dark)]">
+      <section className="py-10 bg-[var(--color-cream-dark)]">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <H3 className="font-serif text-xl font-semibold mb-6">Continue Exploring</H3>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -556,7 +556,7 @@ export default function FortWaynePage() {
       {/* ============================================
           CTA SECTION
           ============================================ */}
-      <section className="py-24 lg:py-32 bg-[var(--color-charcoal)] grain-overlay relative text-white">
+      <section className="py-12 lg:py-16 bg-[var(--color-charcoal)] grain-overlay relative text-white">
         <div className="relative max-w-4xl mx-auto px-6 lg:px-8 text-center">
           <FadeIn direction="up">
             <H2 className="font-serif text-4xl lg:text-5xl font-light tracking-tight mb-6">
@@ -590,7 +590,7 @@ export default function FortWaynePage() {
       </section>
 
       {/* The contractor list is information, never a recommendation — see src/lib/referrals.ts */}
-      <section className="pb-16 px-6 lg:px-8">
+      <section className="pb-10 px-6 lg:px-8">
         <div className="max-w-4xl mx-auto">
           <NoRecommendationNotice subject="contractors" />
         </div>

@@ -33,10 +33,10 @@ export default function FAQPage() {
     <div className="bg-[var(--color-cream)] text-[var(--color-charcoal)]">
       <StructuredData data={structuredData.faqPage(all)} />
 
-      <section className="bg-[var(--color-charcoal)] text-[var(--color-cream)] py-20 lg:py-24">
+      <section className="py-10 lg:py-12 bg-[var(--color-charcoal)] text-[var(--color-cream)]">
         <div className="max-w-4xl mx-auto px-6 lg:px-8">
           <p className="text-xs font-bold tracking-[0.3em] uppercase text-[var(--color-lime-on-dark)] mb-4">Questions &amp; Answers</p>
-          <h1 className="font-serif text-4xl lg:text-6xl font-light tracking-tight mb-5">
+          <h1 className="font-serif text-3xl lg:text-5xl font-light tracking-tight mb-4">
             Manufactured Home <span className="italic text-[var(--color-teal-light)]">FAQs</span>
           </h1>
           <p className="text-lg text-white/70 leading-relaxed">
@@ -53,7 +53,7 @@ export default function FAQPage() {
         </div>
       </section>
 
-      <div className="max-w-4xl mx-auto px-6 lg:px-8 py-16 space-y-14">
+      <div className="max-w-4xl mx-auto px-6 lg:px-8 py-10 space-y-10">
         {GROUPS.map((g) => (
           <section key={g.id} id={g.id} aria-labelledby={`${g.id}-heading`}>
             <h2 id={`${g.id}-heading`} className="font-serif text-3xl font-light mb-6">{g.title}</h2>

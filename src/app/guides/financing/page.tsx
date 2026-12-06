@@ -107,7 +107,7 @@ const rateComparison = [
 export default function FinancingPage() {
   return (
     <>      {/* Hero */}
-      <section className="relative pt-32 pb-20 lg:pt-40 lg:pb-28 bg-[var(--color-charcoal)] grain-overlay text-white">
+      <section className="relative py-10 lg:py-12 bg-[var(--color-charcoal)] grain-overlay text-white">
         <div className="relative max-w-7xl mx-auto px-6 lg:px-8">
           <div className="max-w-3xl">
             <div className="flex items-center gap-4 mb-6">
@@ -116,7 +116,7 @@ export default function FinancingPage() {
                 Complete Guide
               </span>
             </div>
-            <h1 className="font-serif text-5xl lg:text-6xl xl:text-7xl font-light tracking-tight mb-6">
+            <h1 className="font-serif text-4xl lg:text-5xl font-light tracking-tight mb-4">
               Financing<br />
               <span className="italic text-[var(--color-teal-light)]">Options</span>
             </h1>
@@ -130,7 +130,7 @@ export default function FinancingPage() {
       </section>
 
       {/* Quick Comparison */}
-      <section className="py-16 bg-[var(--color-cream-dark)]">
+      <section className="py-10 bg-[var(--color-cream-dark)]">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <H2 className="font-serif text-2xl font-semibold mb-8 text-center">Quick Rate Comparison</H2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -149,16 +149,16 @@ export default function FinancingPage() {
       </section>
 
       {/* Loan Types */}
-      <section className="py-24 lg:py-32">
+      <section className="py-12 lg:py-16">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="text-center mb-16">
+          <div className="text-center mb-10">
             <div className="decorative-line mx-auto mb-6" />
             <H2 className="font-serif text-4xl lg:text-5xl font-light tracking-tight">
               Compare <span className="italic text-[var(--color-teal)]">Loan Types</span>
             </H2>
           </div>
 
-          <div className="space-y-16">
+          <div className="space-y-10">
             {loanTypes.map((loan, idx) => (
               <div key={idx} className="bg-white rounded-lg border border-[var(--color-charcoal)]/5 overflow-hidden">
                 <div className="bg-[var(--color-charcoal)] text-white p-6 lg:p-8">
@@ -232,9 +232,9 @@ export default function FinancingPage() {
       </section>
 
       {/* Decision Guide */}
-      <section className="py-24 lg:py-32 bg-[var(--color-cream-dark)]">
+      <section className="py-12 lg:py-16 bg-[var(--color-cream-dark)]">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="text-center mb-16">
+          <div className="text-center mb-10">
             <div className="decorative-line mx-auto mb-6" />
             <H2 className="font-serif text-4xl lg:text-5xl font-light tracking-tight">
               Which Loan Is <span className="italic text-[var(--color-teal)]">Right for You?</span>
@@ -301,7 +301,7 @@ export default function FinancingPage() {
       </section>
 
       {/* Pre-Qualification */}
-      <section className="py-24 lg:py-32">
+      <section className="py-12 lg:py-16">
         <div className="max-w-4xl mx-auto px-6 lg:px-8 text-center">
           <H2 className="font-serif text-4xl lg:text-5xl font-light tracking-tight mb-6">
             Get <span className="italic text-[var(--color-teal)]">Pre-Qualified</span>

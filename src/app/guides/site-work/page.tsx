@@ -87,7 +87,7 @@ const foundationTypes = [
 export default function SiteWorkPage() {
   return (
     <>      {/* Hero */}
-      <section className="relative pt-32 pb-20 lg:pt-40 lg:pb-28 bg-[var(--color-charcoal)] grain-overlay text-white">
+      <section className="relative py-10 lg:py-12 bg-[var(--color-charcoal)] grain-overlay text-white">
         <div className="relative max-w-7xl mx-auto px-6 lg:px-8">
           <div className="max-w-3xl">
             <div className="flex items-center gap-4 mb-6">
@@ -96,7 +96,7 @@ export default function SiteWorkPage() {
                 Preparation
               </span>
             </div>
-            <h1 className="font-serif text-5xl lg:text-6xl xl:text-7xl font-light tracking-tight mb-6">
+            <h1 className="font-serif text-4xl lg:text-5xl font-light tracking-tight mb-4">
               Site Work &<br />
               <span className="italic text-[var(--color-teal-light)]">Preparation</span>
             </h1>
@@ -110,9 +110,9 @@ export default function SiteWorkPage() {
       </section>
 
       {/* Overview */}
-      <section className="py-24 lg:py-32">
+      <section className="py-12 lg:py-16">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
             <div>
               <div className="decorative-line mb-6" />
               <H2 className="font-serif text-4xl lg:text-5xl font-light tracking-tight mb-8">
@@ -158,9 +158,9 @@ export default function SiteWorkPage() {
       </section>
 
       {/* Site Work Categories */}
-      <section className="py-24 lg:py-32 bg-[var(--color-cream-dark)]">
+      <section className="py-12 lg:py-16 bg-[var(--color-cream-dark)]">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="text-center mb-16">
+          <div className="text-center mb-10">
             <div className="decorative-line mx-auto mb-6" />
             <H2 className="font-serif text-4xl lg:text-5xl font-light tracking-tight">
               Site Work <span className="italic text-[var(--color-teal)]">Breakdown</span>
@@ -199,9 +199,9 @@ export default function SiteWorkPage() {
       </section>
 
       {/* Foundation Types */}
-      <section className="py-24 lg:py-32">
+      <section className="py-12 lg:py-16">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="text-center mb-16">
+          <div className="text-center mb-10">
             <div className="decorative-line mx-auto mb-6" />
             <H2 className="font-serif text-4xl lg:text-5xl font-light tracking-tight">
               Foundation <span className="italic text-[var(--color-teal)]">Options</span>
@@ -259,9 +259,9 @@ export default function SiteWorkPage() {
       </section>
 
       {/* DIY vs Contractor */}
-      <section className="py-24 lg:py-32 bg-[var(--color-charcoal)] grain-overlay relative text-white">
+      <section className="py-12 lg:py-16 bg-[var(--color-charcoal)] grain-overlay relative text-white">
         <div className="relative max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="text-center mb-16">
+          <div className="text-center mb-10">
             <div className="decorative-line mx-auto mb-6" />
             <H2 className="font-serif text-4xl lg:text-5xl font-light tracking-tight">
               DIY vs. <span className="italic text-[var(--color-teal-light)]">Hiring Contractors</span>
@@ -315,7 +315,7 @@ export default function SiteWorkPage() {
       </section>
 
       {/* CTA */}
-      <section className="py-24 lg:py-32">
+      <section className="py-12 lg:py-16">
         <div className="max-w-4xl mx-auto px-6 lg:px-8 text-center">
           <H2 className="font-serif text-4xl lg:text-5xl font-light tracking-tight mb-6">
             Need Help With <span className="italic text-[var(--color-teal)]">Site Work?</span>
@@ -342,7 +342,7 @@ export default function SiteWorkPage() {
       </section>
 
       {/* The contractor list is information, never a recommendation — see src/lib/referrals.ts */}
-      <section className="pb-16 px-6 lg:px-8">
+      <section className="pb-10 px-6 lg:px-8">
         <div className="max-w-4xl mx-auto">
           <NoRecommendationNotice subject="contractors" />
         </div>

@@ -12,7 +12,7 @@ export const metadata = genMeta({
 export default function GuidesPage() {
   return (
     <>      {/* Hero */}
-      <section className="relative pt-32 pb-20 lg:pt-40 lg:pb-28 bg-[var(--color-charcoal)] grain-overlay text-white">
+      <section className="relative py-10 lg:py-12 bg-[var(--color-charcoal)] grain-overlay text-white">
         <div className="relative max-w-7xl mx-auto px-6 lg:px-8">
           <div className="max-w-3xl">
             <div className="flex items-center gap-4 mb-6">
@@ -21,7 +21,7 @@ export default function GuidesPage() {
                 Learn
               </span>
             </div>
-            <h1 className="font-serif text-5xl lg:text-6xl xl:text-7xl font-light tracking-tight mb-6">
+            <h1 className="font-serif text-4xl lg:text-5xl font-light tracking-tight mb-4">
               Guides &<br />
               <span className="italic text-[var(--color-teal-light)]">Resources</span>
             </h1>
@@ -34,7 +34,7 @@ export default function GuidesPage() {
       </section>
 
       {/* Guides Grid */}
-      <section className="py-24 lg:py-32">
+      <section className="py-12 lg:py-16">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {guides.map((guide) => (
@@ -67,7 +67,7 @@ export default function GuidesPage() {
       </section>
 
       {/* CTA */}
-      <section className="py-24 lg:py-32 bg-[var(--color-cream-dark)]">
+      <section className="py-12 lg:py-16 bg-[var(--color-cream-dark)]">
         <div className="max-w-4xl mx-auto px-6 lg:px-8 text-center">
           <H2 className="font-serif text-4xl lg:text-5xl font-light tracking-tight mb-6">
             Have a <span className="italic text-[var(--color-teal)]">Specific Question?</span>

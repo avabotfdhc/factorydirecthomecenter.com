@@ -47,7 +47,7 @@ export default function BuyersGuidePage() {
         </div>
       </nav>
 
-      <section className="pt-32 pb-20 lg:pt-40 lg:pb-28 bg-[var(--color-charcoal)] grain-overlay text-white">
+      <section className="py-10 lg:py-12 bg-[var(--color-charcoal)] grain-overlay text-white">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <FadeIn direction="up">
             <div className="max-w-3xl">
@@ -55,7 +55,7 @@ export default function BuyersGuidePage() {
                 <div className="decorative-line" />
                 <span className="text-xs font-bold tracking-[0.3em] uppercase text-[var(--color-teal-light)]">Free Guide</span>
               </div>
-              <h1 className="font-serif text-5xl lg:text-6xl xl:text-7xl font-light tracking-tight mb-6">Complete Buyer’s <span className="italic text-[var(--color-teal-light)]">Guide</span></h1>
+              <h1 className="font-serif text-4xl lg:text-5xl font-light tracking-tight mb-4">Complete Buyer’s <span className="italic text-[var(--color-teal-light)]">Guide</span></h1>
               <GuideMeta href="/guides/buyers-guide" />
               <p className="text-lg text-white/60 leading-relaxed max-w-xl">Everything you need to know about buying a manufactured home. From types and financing to costs and timeline.</p>
             </div>
@@ -63,7 +63,7 @@ export default function BuyersGuidePage() {
         </div>
       </section>
 
-      <section className="py-16 bg-white">
+      <section className="py-10 bg-white">
         <div className="max-w-4xl mx-auto px-6 lg:px-8">
           <FadeIn direction="up">
             <div className="prose prose-lg max-w-none">
@@ -180,7 +180,7 @@ export default function BuyersGuidePage() {
 
       <FAQSection title="Buyer's Guide FAQs" subtitle="Common questions from first-time manufactured home buyers" faqs={guideFAQs} showSchema={false} />
 
-      <section className="py-16 bg-[var(--color-cream-dark)]">
+      <section className="py-10 bg-[var(--color-cream-dark)]">
         <div className="max-w-7xl mx-auto px-6 lg:px-8 text-center">
           <H3 className="font-serif text-2xl font-semibold mb-6">Ready to Take the Next Step?</H3>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -191,7 +191,7 @@ export default function BuyersGuidePage() {
       </section>
 
       {/* The contractor list is information, never a recommendation — see src/lib/referrals.ts */}
-      <section className="pb-16 px-6 lg:px-8">
+      <section className="pb-10 px-6 lg:px-8">
         <div className="max-w-4xl mx-auto">
           <NoRecommendationNotice subject="contractors" />
         </div>

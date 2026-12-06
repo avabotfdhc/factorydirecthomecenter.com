@@ -126,7 +126,7 @@ const categoryColors: Record<string, string> = {
 export default function ResourcesPage() {
   return (
     <>      {/* Hero */}
-      <section className="relative pt-32 pb-20 lg:pt-40 lg:pb-28 bg-[var(--color-charcoal)] grain-overlay text-white">
+      <section className="relative py-10 lg:py-12 bg-[var(--color-charcoal)] grain-overlay text-white">
         <div className="relative max-w-7xl mx-auto px-6 lg:px-8">
           <div className="max-w-3xl">
             <div className="flex items-center gap-4 mb-6">
@@ -135,7 +135,7 @@ export default function ResourcesPage() {
                 Champion Homes 2026
               </span>
             </div>
-            <h1 className="font-serif text-5xl lg:text-6xl xl:text-7xl font-light tracking-tight mb-6">
+            <h1 className="font-serif text-4xl lg:text-5xl font-light tracking-tight mb-4">
               Resources &amp; <span className="italic text-[var(--color-teal-light)]">Downloads</span>
             </h1>
             <p className="text-lg text-white/60 leading-relaxed max-w-xl">
@@ -146,11 +146,11 @@ export default function ResourcesPage() {
       </section>
 
       {/* Main content */}
-      <section className="py-24 lg:py-32">
+      <section className="py-12 lg:py-16">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
 
           {/* Floor Plans — highlighted */}
-          <div className="mb-16">
+          <div className="mb-10">
             <div className="flex items-center gap-4 mb-8">
               <div className="decorative-line" />
               <h2 className="font-serif text-2xl font-light tracking-tight text-[var(--color-charcoal)]">
@@ -244,7 +244,7 @@ export default function ResourcesPage() {
           </div>
 
           {/* CTA */}
-          <div className="mt-20 bg-[var(--color-charcoal)] rounded-2xl p-10 lg:p-14 text-white text-center">
+          <div className="mt-12 bg-[var(--color-charcoal)] rounded-2xl p-10 lg:p-14 text-white text-center">
             <div className="decorative-line mx-auto mb-6" />
             <h2 className="font-serif text-3xl lg:text-4xl font-light mb-4">
               Ready to walk through a model?

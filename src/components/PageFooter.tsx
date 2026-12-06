@@ -48,7 +48,7 @@ export function PageFooter() {
 
       {/* Related Pages */}
       {related.length > 0 && (
-        <section className="py-16 bg-[var(--color-cream-dark)]">
+        <section className="py-10 bg-[var(--color-cream-dark)]">
           <div className="max-w-7xl mx-auto px-6 lg:px-8">
             <div className="decorative-line mb-6" />
             <h2 id="related-pages" className="font-serif text-2xl lg:text-3xl font-light tracking-tight mb-8">
