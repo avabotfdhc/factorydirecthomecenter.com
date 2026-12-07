@@ -6,6 +6,8 @@ import { LeadConsent, LeadUrgency } from "./LeadConsent";
 import Link from "next/link";
 import { designerHref } from "@/lib/designer-link";
 import { trackCTAClick, trackLeadFormStart, trackLeadFormSubmit, trackPhoneClick } from "@/lib/analytics";
+import MarketingConsentBox from "@/components/MarketingConsentBox";
+import { marketingConsentFromForm } from "@/lib/marketing-consent";
 
 type Mode = "quote" | "visit";
 
@@ -239,6 +241,7 @@ function QuoteDialog({
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    const marketingConsent = marketingConsentFromForm(e.currentTarget);
     const data = new FormData(e.currentTarget);
     const fullName = (data.get("name")?.toString() || "").trim();
     const email = (data.get("email")?.toString() || "").trim();
@@ -271,6 +274,7 @@ function QuoteDialog({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...antiSpam.payload(),
+          marketingConsent,
           firstName,
           lastName,
           email,
@@ -397,6 +401,8 @@ function QuoteDialog({
                 Please add your name, a valid email, and a phone number, or call us at (260) 308-1457.
               </p>
             )}
+
+            <MarketingConsentBox />
 
             <button
               type="submit"

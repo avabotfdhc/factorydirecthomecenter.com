@@ -274,3 +274,30 @@ test("only the Home Designer can ask for a copy", async () => {
   const json = await (await post(await designerBody({ source: "Contact Form" }))).json();
   assert.ok(!("designCopy" in json));
 });
+
+// ── Marketing consent (src/lib/marketing-consent.ts) ────────────────────────
+test("route files marketing consent in the DealerTide note: YES with wording, NO, NOT ASKED", async () => {
+  const { MARKETING_CONSENT_VERSION } = await import("../src/lib/marketing-consent");
+  plan = [{ status: 201 }, { status: 201 }, { status: 201 }];
+  const lead = { firstName: "Cora", lastName: "Test", phone: "2605550111", source: "Contact Form", pageUrl: "https://factorydirecthomescenter.com/contact-us" };
+  await post({ ...lead, marketingConsent: { given: true, version: MARKETING_CONSENT_VERSION, lang: "en" } });
+  await post({ ...lead, marketingConsent: { given: false, version: MARKETING_CONSENT_VERSION, lang: "en" } });
+  await post(lead);
+  const notes = received.map((r) => String(r.body.message));
+  assert.match(notes[0], /\nMARKETING CONSENT: YES/);
+  assert.match(notes[0], /Consent wording: "Yes, send me sale alerts/);
+  assert.match(notes[0], /Contact Form · https:\/\/factorydirecthomescenter\.com\/contact-us/);
+  assert.match(notes[1], /\nMARKETING CONSENT: NO \(box left unchecked\)/);
+  assert.ok(!notes[1].includes("Consent wording"));
+  assert.match(notes[2], /\nMARKETING CONSENT: NOT ASKED/);
+  // The payload's top-level fields are unchanged: consent rides in the note.
+  for (const r of received) assert.ok(!("marketingConsent" in r.body) && !("marketing_consent" in r.body));
+  assert.ok(logged("[leads] Marketing consent: yes (Contact Form)"));
+});
+test("a forged consent text never reaches DealerTide", async () => {
+  const { MARKETING_CONSENT_VERSION } = await import("../src/lib/marketing-consent");
+  plan = [{ status: 201 }];
+  await post({ firstName: "A", lastName: "B", phone: "2605550112",
+    marketingConsent: { given: true, version: MARKETING_CONSENT_VERSION, lang: "en", text: "I agree to anything" } });
+  assert.ok(!String(received[0].body.message).includes("I agree to anything"));
+});

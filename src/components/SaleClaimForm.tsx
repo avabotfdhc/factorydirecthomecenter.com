@@ -4,6 +4,8 @@ import { useState, type FormEvent } from "react";
 import { useAntiSpam } from "@/lib/use-anti-spam";
 import { LeadConsent, LeadUrgency } from "./LeadConsent";
 import { trackLeadFormStart, trackLeadFormSubmit } from "@/lib/analytics";
+import MarketingConsentBox from "@/components/MarketingConsentBox";
+import { marketingConsentFromForm } from "@/lib/marketing-consent";
 
 // Functional replacement for the previously-dead "Claim This Deal" form on the
 // sale-home detail pages. The old markup had no field names, no submit handler,
@@ -26,6 +28,7 @@ export function SaleClaimForm({ homeName }: { homeName: string }) {
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    const marketingConsent = marketingConsentFromForm(e.currentTarget);
     const data = new FormData(e.currentTarget);
     const firstName = (data.get("firstName")?.toString() || "").trim();
     const lastName = (data.get("lastName")?.toString() || "").trim();
@@ -58,6 +61,7 @@ export function SaleClaimForm({ homeName }: { homeName: string }) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...antiSpam.payload(),
+          marketingConsent,
           firstName,
           lastName,
           email,
@@ -165,6 +169,8 @@ export function SaleClaimForm({ homeName }: { homeName: string }) {
         <label htmlFor="sc-message" className="block text-sm font-medium text-gray-700 mb-2">Message (Optional)</label>
         <textarea id="sc-message" name="message" rows={4} className={`${input} resize-none`} placeholder="Tell us about your timeline or any questions..." />
       </div>
+
+      <MarketingConsentBox />
 
       {status === "error" && <p className="text-sm text-red-600">{errorMsg}</p>}
 

@@ -1,7 +1,8 @@
 "use server";
 
 import { cookies, headers } from "next/headers";
-import { storeLead } from "@/lib/leads-store";
+import { storeConsent, storeLead } from "@/lib/leads-store";
+import { resolveMarketingConsent, type MarketingConsentPayload } from "@/lib/marketing-consent";
 import { ATTRIBUTION_COOKIE, type Attribution, decodeAttribution } from "@/lib/attribution";
 
 // Lead intake for the instant-quote modal (PriceQuoteModal) and the mobile
@@ -30,6 +31,9 @@ export interface LeadSubmission {
   source?: string;
   /** Free-text note for the team (preferred visit time, must-haves, land status). */
   message?: string;
+  /** The form's optional marketing-consent box (src/lib/marketing-consent.ts).
+   *  Absent for Ava's chat tools, which show no box: filed as "not-asked". */
+  marketingConsent?: MarketingConsentPayload;
 }
 
 export interface LeadResult {
@@ -94,6 +98,9 @@ async function fanOutToLeadsApi(lead: LeadSubmission, attributionCookie: string 
         `Instant price quote request for ${clean(lead.modelName, 160)} (${clean(lead.series, 60) || "Champion"}). Delivery: ${clean(lead.county, 120)}.`,
       source: clean(lead.source, 80) || "Instant Quote",
       pageUrl: clean(lead.sourcePage, 300),
+      // Resolved again by the route for the DealerTide note; the route files
+      // no consent row for skipStore leads — submitLead does, below.
+      ...(lead.marketingConsent ? { marketingConsent: lead.marketingConsent } : {}),
     }),
   });
   if (!res.ok) throw new Error(`/api/leads HTTP ${res.status}`);
@@ -111,6 +118,7 @@ export async function submitLead(payload: LeadSubmission): Promise<LeadResult> {
     sourcePage: clean(payload?.sourcePage, 300),
     source: clean(payload?.source, 80),
     message: clean(payload?.message, 600),
+    marketingConsent: payload?.marketingConsent,
   };
   if (!lead.name || lead.contact.replace(/\D/g, "").length < 10 || !lead.county) {
     return { success: false, error: "Name, a phone number and county are required" };
@@ -126,6 +134,27 @@ export async function submitLead(payload: LeadSubmission): Promise<LeadResult> {
     fanOutToLeadsApi(lead, attributionCookie),
   ]);
   if (db.status === "rejected") console.error("[leads] Supabase insert failed:", db.reason);
+
+  // The consent record for this lead, with the visitor's own IP and browser
+  // (the /api/leads fan-out above is a server-to-server call, so the route
+  // cannot see them for this path and leaves this row to us).
+  try {
+    const h = await headers();
+    await storeConsent({
+      leadId: db.status === "fulfilled" ? db.value : null,
+      consent: resolveMarketingConsent(lead.marketingConsent, {
+        form: lead.source || "Instant Quote",
+        pageUrl: lead.sourcePage || "",
+      }),
+      fullName: lead.name,
+      phone: lead.contact,
+      email: lead.email || "",
+      ip: h.get("x-forwarded-for")?.split(",")[0]?.trim() || null,
+      userAgent: h.get("user-agent"),
+    });
+  } catch (err) {
+    console.error("[leads] Consent record failed:", err instanceof Error ? err.message : err);
+  }
   if (api.status === "rejected") console.error("[leads] /api/leads fan-out failed:", api.reason);
 
   const leadId = db.status === "fulfilled" ? db.value : null;

@@ -1,11 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useAntiSpam } from "@/lib/use-anti-spam";
 import { H3, H4 } from "./Heading";
 import { FadeIn } from "./VisualEffects";
 import { LeadConsent, LeadUrgency } from "./LeadConsent";
 import { trackFormSubmit } from "@/lib/analytics";
+import MarketingConsentBox from "@/components/MarketingConsentBox";
+import { marketingConsentFromForm } from "@/lib/marketing-consent";
 
 interface LeadCaptureFormProps {
   variant?: "inline" | "popup" | "sidebar";
@@ -146,7 +148,12 @@ export function LeadCaptureForm({ source = "website", offer }: LeadCaptureFormPr
 
   const antiSpam = useAntiSpam();
 
+  // No <form> element here (a multi-step widget), so the consent box is read
+  // from this wrapper instead.
+  const rootRef = useRef<HTMLDivElement>(null);
+
   const handleSubmit = async () => {
+    const marketingConsent = marketingConsentFromForm(rootRef.current);
     setIsSubmitting(true);
 
     const fullName = (formData.name || "").trim();
@@ -169,6 +176,7 @@ export function LeadCaptureForm({ source = "website", offer }: LeadCaptureFormPr
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...antiSpam.payload(),
+          marketingConsent,
           firstName: first || fullName || "—",
           lastName: rest.join(" ") || "—",
           email: formData.email || "",
@@ -233,7 +241,7 @@ export function LeadCaptureForm({ source = "website", offer }: LeadCaptureFormPr
 
   return (
     <FadeIn direction="up">
-      <div className="bg-white rounded-2xl shadow-xl border border-[var(--color-charcoal)]/5 overflow-hidden">
+      <div ref={rootRef} className="bg-white rounded-2xl shadow-xl border border-[var(--color-charcoal)]/5 overflow-hidden">
         {antiSpam.fields}
         {/* Header */}
         <div className="bg-[var(--color-teal)] text-white p-6">
@@ -294,6 +302,8 @@ export function LeadCaptureForm({ source = "website", offer }: LeadCaptureFormPr
               ))}
             </div>
           )}
+
+          {currentStep === steps.length - 1 && <MarketingConsentBox className="mt-6" />}
 
           {/* Navigation */}
           <div className="flex gap-3 mt-8">

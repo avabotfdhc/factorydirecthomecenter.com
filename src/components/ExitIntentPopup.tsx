@@ -7,6 +7,8 @@ import { trackLeadFormStart, trackLeadFormSubmit } from "@/lib/analytics";
 import { useAntiSpam } from "@/lib/use-anti-spam";
 import { BUSINESS, dialable } from "@/lib/business";
 import { getSaleStatus, saleAmount, saleDeadlineLabel, saleProductionClause, saleScope, SALE_SUBJECT_TO } from "@/lib/sale";
+import MarketingConsentBox from "@/components/MarketingConsentBox";
+import { marketingConsentFromForm } from "@/lib/marketing-consent";
 
 interface ExitIntentPopupProps {
   offer?: string;
@@ -79,8 +81,9 @@ export function ExitIntentPopup({ offer, delay = 5000 }: ExitIntentPopupProps) {
   // Every visitor who used this popup was promised a call that could not
   // happen. It now posts to /api/leads like every other form, and the success
   // screen (and the conversion events) appear only after the lead is accepted.
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    const marketingConsent = marketingConsentFromForm(e.currentTarget);
     const fullName = name.trim();
     const address = email.trim();
     if (!fullName || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address)) {
@@ -98,6 +101,7 @@ export function ExitIntentPopup({ offer, delay = 5000 }: ExitIntentPopupProps) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...antiSpam.payload(),
+          marketingConsent,
           firstName,
           lastName,
           email: address,
@@ -218,6 +222,7 @@ export function ExitIntentPopup({ offer, delay = 5000 }: ExitIntentPopupProps) {
                     className="w-full px-4 py-3 bg-[var(--color-cream-dark)] border border-[var(--color-charcoal)]/10 rounded-lg text-[var(--color-charcoal)] focus:ring-2 focus:ring-[var(--color-teal)] focus:border-transparent"
                     required
                   />
+                  <MarketingConsentBox compact />
                   {status === "error" && (
                     <p role="alert" className="text-sm text-red-700">
                       That did not go through. Check your name and email and try again, or call{" "}

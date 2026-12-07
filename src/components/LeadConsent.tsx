@@ -2,17 +2,21 @@ import Link from "next/link";
 
 // Reinstated lead-form disclaimers, shared across every form so the language
 // stays consistent:
-//   • LeadConsent  — the "permission to contact" (TCPA-style) consent notice.
+//   • LeadConsent  — permission to answer THIS request (call, text, email).
+//                    Marketing is a separate, optional box: MarketingConsentBox
+//                    (src/lib/marketing-consent.ts). Keep the two apart — this
+//                    notice must not grow back into marketing consent, or the
+//                    box stops meaning anything.
 //   • LeadUrgency  — the promptness call-to-action.
 
 export function LeadConsent({ className = "" }: { className?: string }) {
   return (
     <p className={`text-xs leading-relaxed text-[var(--color-gray)] ${className}`}>
-      By submitting this form, you give Factory Direct Homes Center permission to
-      contact you by phone, text, and email at the number and address you provide
-      — including by automated technology — about your inquiry and our homes.
-      Consent is not a condition of any purchase, and message and data rates may
-      apply. Your information is never sold or shared. See our{" "}
+      By submitting this form, you agree that Factory Direct Homes Center may
+      call, text and email you at the number and address you provide to answer
+      this request, including by automated technology. Message and data rates
+      may apply. Reply STOP to stop texts. Your information is never sold. See
+      our{" "}
       <Link href="/privacy" className="underline hover:text-[var(--color-teal)]">
         Privacy Policy
       </Link>
