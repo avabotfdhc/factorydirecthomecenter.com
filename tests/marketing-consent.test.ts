@@ -44,18 +44,23 @@ test("Spanish wording is filed in Spanish; any other language falls back to Engl
 
 test("the wording covers calls, texts incl. autodialed, email, STOP, no purchase condition, privacy policy", () => {
   const en = consentFullText(MARKETING_CONSENT_VERSION, "en") ?? "";
-  for (const s of ["Factory Direct Homes Center", "calls", "texts", "emails", "autodialer", "prerecorded or artificial voice",
-                   "not a condition of any purchase", "Reply STOP", "HELP", "unsubscribe", "Privacy Policy"]) {
+  for (const s of ["Factory Direct Homes Center LLC", "calls", "text messages", "emails", "autodialer", "prerecorded or artificial",
+                   "AI-generated", "Do Not Call", "subscriber or regular user", "not a condition of any purchase",
+                   "replying STOP", "END, CANCEL, QUIT, REVOKE, OPT OUT or UNSUBSCRIBE", "any other reasonable means",
+                   "HELP", "unsubscribe link", "Message frequency varies", "Message and data rates may apply",
+                   "Privacy Policy", "Text Message Terms"]) {
     assert.ok(en.includes(s), `wording missing "${s}"`);
   }
   const es = consentFullText(MARKETING_CONSENT_VERSION, "es") ?? "";
-  for (const s of ["STOP", "HELP", "marcación automática", "no es condición", "Política de privacidad"]) assert.ok(es.includes(s), s);
+  for (const s of ["STOP", "HELP", "marcación automática", "no es condición", "No Llamar", "medio razonable",
+                   "Política de privacidad", "Términos de mensajes de texto"]) assert.ok(es.includes(s), s);
 });
 
 test("the rendered pieces put back together are exactly the filed wording", () => {
   for (const lang of ["en", "es"] as const) {
     const w = consentWording(lang);
-    assert.equal(`${w.label} ${w.before}${w.linkWords}${w.after}`, consentFullText(MARKETING_CONSENT_VERSION, lang));
+    assert.equal(`${w.label} ${w.parts.map((p) => p.text).join("")}`, consentFullText(MARKETING_CONSENT_VERSION, lang));
+    assert.deepEqual(w.parts.filter((p) => p.href).map((p) => p.href), ["/privacy", "/privacy#text-messages"]);
   }
 });
 
@@ -63,7 +68,7 @@ test("DealerTide note: first line is the verdict; wording only filed for YES", (
   const yes = consentNoteLines(resolveMarketingConsent({ given: true, version: MARKETING_CONSENT_VERSION, lang: "en" }, ctx));
   assert.match(yes[0], /^MARKETING CONSENT: YES/);
   assert.ok(yes.some((l) => l.includes("2026-12-07T22:30:00.000Z") && l.includes("Contact Form") && l.includes("/contact-us")));
-  assert.ok(yes.some((l) => l.startsWith("Consent wording:") && l.includes("Reply STOP")));
+  assert.ok(yes.some((l) => l.startsWith("Consent wording:") && l.includes("replying STOP")));
   const no = consentNoteLines(resolveMarketingConsent({ given: false, version: MARKETING_CONSENT_VERSION, lang: "en" }, ctx));
   assert.match(no[0], /^MARKETING CONSENT: NO/);
   assert.ok(!no.some((l) => l.startsWith("Consent wording:")));

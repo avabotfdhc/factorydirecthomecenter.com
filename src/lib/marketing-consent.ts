@@ -27,32 +27,56 @@ interface ConsentWording {
 }
 
 const WORDING: Record<string, Record<ConsentLang, ConsentWording>> = {
+  // Reviewed 2026-12-07 against: TCPA prior express written consent (seller
+  // named, number provided, autodialer + prerecorded/artificial incl. AI voice
+  // per the FCC's Feb 2024 ruling, not a condition of purchase); FCC
+  // revocation rules (any reasonable means, the standard reply words);
+  // Indiana's do-not-call "express request" exemption (IC 24-4.7-1-1) and
+  // autodialer statute; CTIA/10DLC (program, frequency, rates, HELP/STOP,
+  // terms + privacy links); CAN-SPAM (email unsubscribe). Not legal advice.
   "2026-12-07": {
     en: {
       label: "Yes, send me sale alerts, new floor plans and special offers.",
       detail:
-        "I agree that Factory Direct Homes Center may send me marketing calls, texts and emails at the phone number and email I provided, including calls and texts made with an autodialer or a prerecorded or artificial voice. Consent is not a condition of any purchase. Message frequency varies. Message and data rates may apply. Reply STOP to stop texts or HELP for help, and use the unsubscribe link in any email. See our Privacy Policy.",
+        "By checking this box, I agree that Factory Direct Homes Center LLC, and those acting on its behalf, may send me marketing calls, text messages and emails at the phone number and email address I provided, including calls and texts made with an autodialer or with a prerecorded or artificial (including AI-generated) voice, even if my number is on a state or national Do Not Call list. I confirm I am the subscriber or regular user of that number. Consent is not a condition of any purchase; I can call (260) 308-1457 instead. Message frequency varies. Message and data rates may apply. I can withdraw consent at any time by replying STOP (or END, CANCEL, QUIT, REVOKE, OPT OUT or UNSUBSCRIBE), by using the unsubscribe link in any email, by calling (260) 308-1457, or by any other reasonable means. Reply HELP for help. See our Privacy Policy and Text Message Terms.",
     },
     es: {
       label: "Sí, envíenme alertas de ofertas, nuevos planos y promociones especiales.",
       detail:
-        "Acepto que Factory Direct Homes Center me envíe llamadas, mensajes de texto y correos electrónicos de mercadeo al teléfono y correo que proporcioné, incluidas llamadas y mensajes hechos con un sistema de marcación automática o con voz pregrabada o artificial. El consentimiento no es condición de ninguna compra. La frecuencia de los mensajes varía. Pueden aplicarse tarifas de mensajes y datos. Responda STOP para dejar de recibir mensajes de texto o HELP para obtener ayuda, y use el enlace para darse de baja en cualquier correo. Consulte nuestra Política de privacidad.",
+        "Al marcar esta casilla, acepto que Factory Direct Homes Center LLC, y quienes actúen en su nombre, me envíen llamadas, mensajes de texto y correos electrónicos de mercadeo al número de teléfono y correo electrónico que proporcioné, incluidas llamadas y mensajes hechos con un sistema de marcación automática o con voz pregrabada o artificial (incluida la generada por inteligencia artificial), aunque mi número esté en una lista estatal o nacional de No Llamar. Confirmo que soy el titular o usuario habitual de ese número. El consentimiento no es condición de ninguna compra; puedo llamar al (260) 308-1457 en su lugar. La frecuencia de los mensajes varía. Pueden aplicarse tarifas de mensajes y datos. Puedo retirar mi consentimiento en cualquier momento respondiendo STOP (o END, CANCEL, QUIT, REVOKE, OPT OUT o UNSUBSCRIBE), usando el enlace para darse de baja en cualquier correo, llamando al (260) 308-1457 o por cualquier otro medio razonable. Responda HELP para obtener ayuda. Consulte nuestra Política de privacidad y los Términos de mensajes de texto.",
     },
   },
 };
 
-/** Text the form shows for the current version, split so the last words of
- *  the privacy sentence can be a link without changing the recorded text. */
-export function consentWording(lang: ConsentLang = "en") {
+/** Words in the detail that the form renders as links, in the order they
+ *  appear. The recorded text is the same with or without the links. */
+const LINKS: Record<ConsentLang, { words: string; href: string }[]> = {
+  en: [
+    { words: "Privacy Policy", href: "/privacy" },
+    { words: "Text Message Terms", href: "/privacy#text-messages" },
+  ],
+  es: [
+    { words: "Política de privacidad", href: "/privacy" },
+    { words: "Términos de mensajes de texto", href: "/privacy#text-messages" },
+  ],
+};
+
+export type ConsentPart = { text: string; href?: string };
+
+/** Text the form shows for the current version, as plain and linked parts
+ *  that join back into exactly the recorded wording. */
+export function consentWording(lang: ConsentLang = "en"): { label: string; parts: ConsentPart[] } {
   const w = WORDING[MARKETING_CONSENT_VERSION][lang] ?? WORDING[MARKETING_CONSENT_VERSION].en;
-  const linkWords = lang === "es" ? "Política de privacidad" : "Privacy Policy";
-  const cut = w.detail.lastIndexOf(linkWords);
-  return {
-    label: w.label,
-    before: cut >= 0 ? w.detail.slice(0, cut) : `${w.detail} `,
-    linkWords,
-    after: cut >= 0 ? w.detail.slice(cut + linkWords.length) : "",
-  };
+  const parts: ConsentPart[] = [];
+  let rest = w.detail;
+  for (const link of LINKS[lang] ?? LINKS.en) {
+    const at = rest.lastIndexOf(link.words);
+    if (at < 0) continue;
+    parts.push({ text: rest.slice(0, at) }, { text: link.words, href: link.href });
+    rest = rest.slice(at + link.words.length);
+  }
+  parts.push({ text: rest });
+  return { label: w.label, parts: parts.filter((p) => p.text) };
 }
 
 /** The full sentence-for-sentence text of a version, as filed. */
@@ -134,7 +158,7 @@ export function consentNoteLines(c: ConsentRecord): string[] {
   const where = `${c.at} · ${c.form}${c.pageUrl ? ` · ${c.pageUrl}` : ""}`;
   if (c.status === "yes") {
     return [
-      "MARKETING CONSENT: YES (calls, texts incl. autodialed, email)",
+      "MARKETING CONSENT: YES (calls, texts, email; autodialed and prerecorded/AI voice OK)",
       `Consent given: ${where} · wording v${c.version} (${c.lang})`,
       `Consent wording: "${c.text}"`,
     ];

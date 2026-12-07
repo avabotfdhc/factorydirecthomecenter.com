@@ -20,7 +20,7 @@ export default function PrivacyPage() {
           <h1 className="font-serif text-4xl lg:text-5xl font-light tracking-tight">
             Privacy <span className="italic text-[var(--color-teal-light)]">Policy</span>
           </h1>
-          <p className="mt-4 text-sm text-white/50">Last updated: August 30, 2026</p>
+          <p className="mt-4 text-sm text-white/50">Last updated: December 7, 2026</p>
         </div>
       </section>
 
@@ -67,10 +67,52 @@ export default function PrivacyPage() {
             <li>Schedule showroom visits and home deliveries</li>
             <li>Process and fulfill your requests, orders, and transactions</li>
             <li>Improve our website and user experience</li>
-            <li>Send you relevant information about homes, pricing, and promotions (with your consent)</li>
+            <li>Send you sale alerts, new floor plans, pricing and promotions by call, text, or email, but only if you
+              checked the optional marketing box on one of our forms (see Text Messages &amp; Calls below)</li>
             <li>Analyze website usage to improve our services</li>
             <li>Comply with our legal obligations and enforce our terms</li>
           </ul>
+
+          <H2 id="text-messages" className="font-serif text-2xl font-light mb-4 scroll-mt-28">Text Messages &amp; Calls (Text Message Terms)</H2>
+          <p className="text-[var(--color-gray)] mb-4 leading-relaxed">
+            <strong className="text-[var(--color-charcoal)]">Replies to your request.</strong> When you send us a form,
+            we call, text, or email you about that request at the number and address you give us.
+          </p>
+          <p className="text-[var(--color-gray)] mb-4 leading-relaxed">
+            <strong className="text-[var(--color-charcoal)]">Marketing messages.</strong> Factory Direct Homes Center
+            sends sale alerts, new floor plans, and special offers by call, text, and email only to people who check the
+            optional, unchecked marketing box on one of our forms. Those calls and texts may use an autodialer or a
+            prerecorded or artificial (including AI-generated) voice. Consent is never a condition of buying anything
+            from us. Message frequency varies. Message and data rates may apply. Wireless carriers are not liable for
+            delayed or undelivered messages.
+          </p>
+          <p className="text-[var(--color-gray)] mb-4 leading-relaxed">
+            <strong className="text-[var(--color-charcoal)]">Opting out.</strong> Reply STOP, END, CANCEL, QUIT,
+            REVOKE, OPT OUT, or UNSUBSCRIBE to any text and we will send one message confirming you are opted out. You
+            can also use the unsubscribe link in any marketing email, call{" "}
+            <a href="tel:+12603081457" className="text-[var(--color-teal)] underline">(260) 308-1457</a>, email{" "}
+            <a href="mailto:info@factorydirecthomescenter.com" className="text-[var(--color-teal)] underline">info@factorydirecthomescenter.com</a>,
+            or tell us any other reasonable way. Withdrawing consent for marketing stops all of our marketing calls,
+            texts, and emails to you. We honor opt-outs promptly and within 10 business days, and we keep an internal
+            do-not-call list. Reply HELP to any text, or call us, for help.
+          </p>
+          <p className="text-[var(--color-gray)] mb-4 leading-relaxed">
+            <strong className="text-[var(--color-charcoal)]">Your mobile information is not shared.</strong> We do not
+            sell, rent, or share your mobile phone number, or your text-message opt-in data and consent, with any third
+            party or affiliate for their marketing or promotional purposes. Text-message opt-in data and consent are
+            not shared with any third parties, except the service providers that deliver our messages for us, who may
+            use them only to do so.
+          </p>
+          <p className="text-[var(--color-gray)] mb-4 leading-relaxed">
+            <strong className="text-[var(--color-charcoal)]">Email.</strong> Every marketing email includes our
+            mailing address and an unsubscribe link, and we honor email opt-outs within 10 business days.
+          </p>
+          <p className="text-[var(--color-gray)] mb-8 leading-relaxed">
+            <strong className="text-[var(--color-charcoal)]">Consent records.</strong> When you send a form, we keep a
+            record of whether you checked the marketing box, the exact wording you were shown, the date and time, the
+            form and page, and the IP address and browser used, along with any later opt-out. We keep these records for
+            at least five years so we can show what you agreed to.
+          </p>
 
           <H2 className="font-serif text-2xl font-light mb-4">Cookies &amp; Tracking Technologies</H2>
           <p className="text-[var(--color-gray)] mb-4 leading-relaxed">
@@ -151,7 +193,8 @@ export default function PrivacyPage() {
           <p className="text-[var(--color-gray)] mb-8 leading-relaxed">
             We retain personal information for as long as necessary to fulfill the purposes described in this policy, to
             provide our Services, and to comply with our legal, tax, and accounting obligations, after which we take
-            reasonable steps to delete or de-identify it.
+            reasonable steps to delete or de-identify it. Records of marketing consent and opt-outs are kept for at
+            least five years.
           </p>
 
           <H2 className="font-serif text-2xl font-light mb-4">Children&rsquo;s Privacy</H2>
@@ -166,8 +209,8 @@ export default function PrivacyPage() {
             You may request access to, correction of, or deletion of your personal information at any time by contacting us
             at <a href="mailto:info@factorydirecthomescenter.com" className="text-[var(--color-teal)] underline">info@factorydirecthomescenter.com</a>{" "}
             or by calling <a href="tel:+12603081457" className="text-[var(--color-teal)] underline">(260) 308-1457</a>. You may
-            also opt out of marketing communications at any time by following the unsubscribe instructions in our emails or
-            by contacting us directly.
+            also opt out of marketing communications at any time by replying STOP to a text, following the unsubscribe
+            instructions in our emails, or contacting us directly (see Text Messages &amp; Calls above).
           </p>
           <p className="text-[var(--color-gray)] mb-8 leading-relaxed">
             Depending on where you live, you may have additional rights under state privacy laws (for example, the California

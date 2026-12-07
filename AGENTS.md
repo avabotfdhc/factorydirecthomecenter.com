@@ -2863,3 +2863,15 @@ need it to come over to the dealertide correctly to keep on file."*
   PriceQuoteModal (also Ava's "Get my quote" and the mobile bar), LeadCaptureForm
   (unused). `tests/marketing-consent.test.ts` fails if a component posts to
   `/api/leads` without the box.
+- **Legal review pass (2026-12-07, Kyle: "make sure the legal verbiage covers
+  me for everything").** The v2026-12-07 wording names Factory Direct Homes
+  Center LLC and those acting for it; covers autodialed and prerecorded or
+  artificial incl. AI-generated voice (FCC Feb 2024 ruling); says "even if my
+  number is on a Do Not Call list" (Indiana's do-not-call law exempts calls made
+  at the consumer's express request, IC 24-4.7-1-1); has the subscriber /
+  regular-user confirmation (reassigned numbers); lists the FCC reply words and
+  "any other reasonable means" for withdrawal; and links the privacy policy and
+  `/privacy#text-messages` (Text Message Terms: frequency, rates, HELP/STOP,
+  carriers not liable, mobile opt-in data never shared for third-party
+  marketing, 10-business-day opt-out, five-year consent records). Those
+  promises are operational: DealerTide/Twilio must honor them. Not legal advice.

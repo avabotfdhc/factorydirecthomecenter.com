@@ -12,11 +12,12 @@ import Link from "next/link";
 export function LeadConsent({ className = "" }: { className?: string }) {
   return (
     <p className={`text-xs leading-relaxed text-[var(--color-gray)] ${className}`}>
-      By submitting this form, you agree that Factory Direct Homes Center may
-      call, text and email you at the number and address you provide to answer
-      this request, including by automated technology. Message and data rates
-      may apply. Reply STOP to stop texts. Your information is never sold. See
-      our{" "}
+      By submitting this form, you agree that Factory Direct Homes Center LLC may
+      call, text and email you at the number and address you provide about this
+      request, including by automated technology. Message and data rates may
+      apply. You can opt out at any time by replying STOP, by calling (260)
+      308-1457, or by telling us any other reasonable way. We never sell your
+      information. See our{" "}
       <Link href="/privacy" className="underline hover:text-[var(--color-teal)]">
         Privacy Policy
       </Link>

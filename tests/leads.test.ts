@@ -285,7 +285,7 @@ test("route files marketing consent in the DealerTide note: YES with wording, NO
   await post(lead);
   const notes = received.map((r) => String(r.body.message));
   assert.match(notes[0], /\nMARKETING CONSENT: YES/);
-  assert.match(notes[0], /Consent wording: "Yes, send me sale alerts/);
+  assert.match(notes[0], /Consent wording: "Yes, send me sale alerts.*Do Not Call/);
   assert.match(notes[0], /Contact Form · https:\/\/factorydirecthomescenter\.com\/contact-us/);
   assert.match(notes[1], /\nMARKETING CONSENT: NO \(box left unchecked\)/);
   assert.ok(!notes[1].includes("Consent wording"));

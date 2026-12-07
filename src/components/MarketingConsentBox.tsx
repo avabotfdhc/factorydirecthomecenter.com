@@ -35,11 +35,15 @@ export default function MarketingConsentBox({
       <span className={compact ? "text-[11px] leading-snug" : "text-xs leading-relaxed"}>
         <span className={`block font-semibold ${main}`}>{w.label}</span>
         <span className={fine}>
-          {w.before}
-          <Link href="/privacy" className="underline hover:text-[var(--color-teal)]">
-            {w.linkWords}
-          </Link>
-          {w.after}
+          {w.parts.map((p, i) =>
+            p.href ? (
+              <Link key={i} href={p.href} className="underline hover:text-[var(--color-teal)]">
+                {p.text}
+              </Link>
+            ) : (
+              <span key={i}>{p.text}</span>
+            ),
+          )}
         </span>
       </span>
     </label>
