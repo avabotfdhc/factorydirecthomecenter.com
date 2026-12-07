@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { NO_EMAIL_PLACEHOLDER, pushLeadToDealertide } from "@/lib/dealertide";
-import { leadsStoreConfigured, storeLead } from "@/lib/leads-store";
+import { leadsStoreConfigured, storeConsent, storeLead } from "@/lib/leads-store";
+import { consentNoteLines, resolveMarketingConsent } from "@/lib/marketing-consent";
 import { spamVerdict } from "@/lib/anti-spam";
 import { attributionSummaryLines, readAttributionCookie } from "@/lib/attribution";
 import { verifyTurnstile } from "@/lib/turnstile";
@@ -103,6 +104,17 @@ export async function POST(request: Request) {
   // The instant-quote server action stores its own copy before calling us.
   const skipStore = body.skipStore === true || body.skipStore === "true";
 
+  // Marketing consent (src/lib/marketing-consent.ts): the optional box on the
+  // form. The wording filed is looked up server-side by version; a lead with
+  // no box (Ava's chat tools, an internal caller) is "not-asked", and only a
+  // ticked box of a known version is "yes".
+  const consent = resolveMarketingConsent(body.marketingConsent, {
+    form: lead.source,
+    pageUrl: lead.pageUrl,
+    at: new Date(lead.submittedAt),
+  });
+  const consentLines = consentNoteLines(consent);
+
   // Where this visitor came from. Read from the first-party cookie the browser
   // sends with the POST (src/lib/attribution.ts), NOT from the form body: that
   // way all nine lead entry points — and any tenth one added later — carry
@@ -120,6 +132,9 @@ export async function POST(request: Request) {
   // are guessed at here.
   const dtMessage = [
     `Form: ${lead.source}`,
+    // Marketing consent first after the form name, so it is the first thing a
+    // salesperson (or a DealerTide workflow condition) sees on the record.
+    ...consentLines,
     lead.interest && `Interest: ${lead.interest}`,
     lead.deliveryState && `Delivery: ${lead.deliveryState}`,
     lead.timeframe && `Timeframe: ${lead.timeframe}`,
@@ -167,8 +182,8 @@ export async function POST(request: Request) {
           sourcePage: lead.pageUrl,
           attribution,
         }),
-    sendEmail({ ...lead, attribution: attributionText }),
-    appendToSheet({ ...lead, attribution: attributionText }),
+    sendEmail({ ...lead, attribution: attributionText, consent: consentLines[0] }),
+    appendToSheet({ ...lead, attribution: attributionText, consent: consentLines[0] }),
     // DealerTide CRM — key's inbound-lead automation handles source defaulting,
     // Auburn location assignment, and email/phone dedupe on their side.
     pushLeadToDealertide({
@@ -181,6 +196,26 @@ export async function POST(request: Request) {
       page_url: lead.pageUrl,
     }),
   ]);
+
+  // The consent record, linked to the lead row just written. The instant-quote
+  // action (skipStore) files its own, with the visitor's IP — this request
+  // came from the server there, not the browser.
+  if (!skipStore && leadsStoreConfigured()) {
+    try {
+      await storeConsent({
+        leadId: storeResult.status === "fulfilled" ? storeResult.value : null,
+        consent,
+        fullName: `${lead.firstName} ${lead.lastName}`,
+        phone: lead.phone,
+        email: lead.email,
+        ip: request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || null,
+        userAgent: request.headers.get("user-agent"),
+      });
+    } catch (err) {
+      console.error("[leads] Consent record failed:", err instanceof Error ? err.message : err);
+    }
+  }
+  console.log(`[leads] Marketing consent: ${consent.status} (${lead.source})`);
 
   if (storeResult.status === "rejected") {
     console.error("[leads] Supabase store failed:", storeResult.reason);
@@ -320,6 +355,7 @@ async function sendEmail(rawLead: Record<string, string>) {
       <tr><td><strong>Source</strong></td><td>${lead.source}</td></tr>
       <tr><td><strong>Page</strong></td><td>${lead.pageUrl}</td></tr>
       <tr><td><strong>Campaign</strong></td><td>${lead.attribution || "—"}</td></tr>
+      <tr><td><strong>Marketing consent</strong></td><td>${lead.consent || "—"}</td></tr>
       <tr><td><strong>Submitted</strong></td><td>${lead.submittedAt}</td></tr>
     </table>
   `;
@@ -376,6 +412,7 @@ async function appendToSheet(lead: Record<string, string>) {
     lead.source,
     lead.pageUrl,
     lead.attribution ?? "",
+    lead.consent ?? "",
   ];
 
   const res = await fetch(

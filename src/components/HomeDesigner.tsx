@@ -27,6 +27,8 @@ import {
   type DesignPicks,
 } from "@/lib/design-summary";
 import type { PlanElevation, ViewName } from "@/lib/plan-elevation-types";
+import MarketingConsentBox from "@/components/MarketingConsentBox";
+import { marketingConsentFromForm } from "@/lib/marketing-consent";
 
 // A lightweight "design your home" configurator. It does NOT price anything or
 // claim an exact build — it captures a buyer's preferences (home, floor-plan
@@ -638,6 +640,7 @@ export function HomeDesigner({
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    const marketingConsent = marketingConsentFromForm(e.currentTarget);
     const data = new FormData(e.currentTarget);
     const firstName = (data.get("firstName") as string)?.trim() || "";
     const lastName = (data.get("lastName") as string)?.trim() || "";
@@ -680,6 +683,7 @@ export function HomeDesigner({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...antiSpam.payload(),
+          marketingConsent,
           firstName,
           lastName,
           email,
@@ -1151,6 +1155,8 @@ export function HomeDesigner({
         </div>
         )}
       </fieldset>
+
+      <MarketingConsentBox />
 
       <div className="flex flex-col sm:flex-row items-center gap-4 pt-2">
         <button type="submit" disabled={busy} className="w-full sm:w-auto bg-[var(--color-teal)] text-white px-10 py-4 text-sm font-bold tracking-widest uppercase rounded-lg hover:bg-[var(--color-teal-dark)] transition-colors disabled:opacity-60">

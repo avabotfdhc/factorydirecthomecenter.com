@@ -4,6 +4,8 @@ import { useState, type FormEvent } from "react";
 import { useAntiSpam } from "@/lib/use-anti-spam";
 import Link from "next/link";
 import { trackLeadFormStart, trackLeadFormSubmit } from "@/lib/analytics";
+import MarketingConsentBox from "@/components/MarketingConsentBox";
+import { marketingConsentFromForm } from "@/lib/marketing-consent";
 
 // The sale page's "Sales Alert" sign-up was a bare <form> with an unnamed email
 // input and no submit handler: every address typed into it was discarded on
@@ -30,6 +32,7 @@ export function SalesAlertForm({ tone = "dark" }: { tone?: "dark" | "light" }) {
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    const marketingConsent = marketingConsentFromForm(e.currentTarget);
     const data = new FormData(e.currentTarget);
     const fullName = (data.get("name")?.toString() || "").trim();
     const email = (data.get("email")?.toString() || "").trim();
@@ -50,6 +53,7 @@ export function SalesAlertForm({ tone = "dark" }: { tone?: "dark" | "light" }) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...antiSpam.payload(),
+          marketingConsent,
           firstName,
           lastName,
           email,
@@ -78,7 +82,7 @@ export function SalesAlertForm({ tone = "dark" }: { tone?: "dark" | "light" }) {
 
   return (
     <div className="max-w-lg mx-auto">
-      <form className="flex flex-col sm:flex-row gap-3" onSubmit={handleSubmit} onFocus={onFirstInput}>
+      <form className="flex flex-col sm:flex-row sm:flex-wrap gap-3" onSubmit={handleSubmit} onFocus={onFirstInput}>
         {antiSpam.fields}
         <label htmlFor="alert-name" className="sr-only">
           Your name
@@ -111,6 +115,7 @@ export function SalesAlertForm({ tone = "dark" }: { tone?: "dark" | "light" }) {
         >
           {status === "submitting" ? "Sending…" : "Get Alerts"}
         </button>
+        <MarketingConsentBox tone={onDark ? "dark" : "light"} className="sm:basis-full" />
       </form>
 
       {status === "error" && (

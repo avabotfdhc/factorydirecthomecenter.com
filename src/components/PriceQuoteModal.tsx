@@ -2,9 +2,11 @@
 
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { submitLead } from "@/app/actions/leads";
 import { trackLeadFormStart, trackLeadFormSubmit } from "@/lib/analytics";
+import MarketingConsentBox from "@/components/MarketingConsentBox";
+import { marketingConsentFromForm } from "@/lib/marketing-consent";
 
 // Instant line-item quote request. Opened from the floor-plan cards ("Get
 // Pricing" replaces the old "Call for pricing" label) and the mobile action
@@ -28,6 +30,8 @@ const TIMEFRAMES = [
 
 export default function PriceQuoteModal({ isOpen, onClose, modelName, series = "Champion" }: Props) {
   const t = useTranslations("quote");
+  // The consent box has English and Spanish wording; other locales see English.
+  const consentLang = useLocale() === "es" ? "es" : "en";
   const [status, setStatus] = useState<"idle" | "submitting" | "done" | "error">("idle");
   const [error, setError] = useState("");
   const [started, setStarted] = useState(false);
@@ -62,6 +66,7 @@ export default function PriceQuoteModal({ isOpen, onClose, modelName, series = "
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    const marketingConsent = marketingConsentFromForm(e.currentTarget, consentLang);
     const data = new FormData(e.currentTarget);
     const name = (data.get("name")?.toString() || "").trim();
     const contactValue = (data.get("phone")?.toString() || "").trim();
@@ -88,6 +93,7 @@ export default function PriceQuoteModal({ isOpen, onClose, modelName, series = "
       modelName,
       series,
       sourcePage: window.location.pathname,
+      marketingConsent,
     });
     if (res.success) {
       setContact(contactValue);
@@ -182,6 +188,8 @@ export default function PriceQuoteModal({ isOpen, onClose, modelName, series = "
                 </select>
               </label>
             </div>
+
+            <MarketingConsentBox lang={consentLang} />
 
             {status === "error" && error && <p className="text-sm text-red-600">{error}</p>}
 

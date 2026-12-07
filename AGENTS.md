@@ -2830,3 +2830,48 @@ own `marginTop` is gone. Measured at 1343px and 390px on five page types:
 `<main>` starts at 65px with the bar dismissed and under the bar otherwise.
 `tests/header-offset.test.ts` holds it.
 
+
+# Marketing consent on every lead form (2026-12-07)
+
+Kyle, 2026-12-07: *"add the marketing consent to our website for every form and
+need it to come over to the dealertide correctly to keep on file."*
+
+- **Two permissions, kept apart.** `LeadConsent` (under each submit button) now
+  covers only answering *this* request. Marketing (sale alerts, new floor plans,
+  offers, nurture texts) needs `MarketingConsentBox`: separate, never pre-ticked,
+  never required. Do not let the submit notice grow back into marketing wording.
+- **Wording is versioned** in `src/lib/marketing-consent.ts` (en + es; `my` shows
+  English). Forms send only `marketingConsent: { given, version, lang }`; the
+  server looks the text up by version, so a POST cannot file wording of its own.
+  Change the wording only by adding a new version.
+- **Statuses:** `yes` (box ticked), `no` (box shown, left unticked), `not-asked`
+  (no box: Ava's chat tools, old cached pages, unknown version). Only `yes`
+  permits marketing.
+- **DealerTide:** the partner `POST /leads` schema is unconfirmed, so no new
+  top-level fields. The verdict goes in the lead note right under `Form:` —
+  `MARKETING CONSENT: YES|NO|NOT ASKED` — then time, form, page and wording
+  version, and for YES the full wording. A 202 "duplicate" means DealerTide kept
+  the older contact and the new note (consent included) did not land; Supabase
+  still has it.
+- **Supabase:** `public.lead_consents` (migration `20261207_lead_consents.sql`),
+  one row per lead with status, wording, time, form, page, IP and browser. A
+  separate insert from the lead on purpose, so a missing table can't take leads
+  down. `/api/leads` writes it, except for `skipStore` leads, where `submitLead`
+  writes it with the visitor's own IP.
+- **Forms covered:** ContactForm, QuoteModal (quote + lot visit), SaleClaimForm,
+  SalesAlertForm, EmailBrochureForm, ExitIntentPopup, HomeDesigner,
+  PriceQuoteModal (also Ava's "Get my quote" and the mobile bar), LeadCaptureForm
+  (unused). `tests/marketing-consent.test.ts` fails if a component posts to
+  `/api/leads` without the box.
+- **Legal review pass (2026-12-07, Kyle: "make sure the legal verbiage covers
+  me for everything").** The v2026-12-07 wording names Factory Direct Homes
+  Center LLC and those acting for it; covers autodialed and prerecorded or
+  artificial incl. AI-generated voice (FCC Feb 2024 ruling); says "even if my
+  number is on a Do Not Call list" (Indiana's do-not-call law exempts calls made
+  at the consumer's express request, IC 24-4.7-1-1); has the subscriber /
+  regular-user confirmation (reassigned numbers); lists the FCC reply words and
+  "any other reasonable means" for withdrawal; and links the privacy policy and
+  `/privacy#text-messages` (Text Message Terms: frequency, rates, HELP/STOP,
+  carriers not liable, mobile opt-in data never shared for third-party
+  marketing, 10-business-day opt-out, five-year consent records). Those
+  promises are operational: DealerTide/Twilio must honor them. Not legal advice.

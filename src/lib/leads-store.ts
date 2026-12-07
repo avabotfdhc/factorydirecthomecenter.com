@@ -24,6 +24,7 @@
 // first in the chain; `/api/health` reports whether it is set.
 
 import { type Attribution, attributionColumns } from "./attribution";
+import type { ConsentRecord } from "./marketing-consent";
 
 export interface StoredLead {
   fullName: string;
@@ -91,4 +92,64 @@ export async function storeLead(lead: StoredLead): Promise<string | null> {
   }
   const rows = (await res.json().catch(() => [])) as { id?: string }[];
   return rows?.[0]?.id ?? null;
+}
+
+// ─── Marketing-consent record ─────────────────────────────────────────────
+// One row per lead in `public.lead_consents`
+// (supabase/migrations/20261207_lead_consents.sql): yes / no / not-asked, the
+// exact wording shown, when, which form and page, and the visitor's IP and
+// browser as evidence. A separate table rather than new `leads` columns on
+// purpose: if the migration has not been applied yet this insert fails on its
+// own and is logged, and the lead itself still saves (an unknown column on
+// `leads` would make PostgREST reject the whole lead).
+
+
+export interface StoredConsent {
+  leadId: string | null;
+  consent: ConsentRecord;
+  fullName: string;
+  phone: string;
+  email: string;
+  ip: string | null;
+  userAgent: string | null;
+}
+
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+/** Insert the consent row. Throws on failure; callers run it under
+ *  Promise.allSettled / try and must never let it block the visitor. */
+export async function storeConsent(row: StoredConsent): Promise<void> {
+  if (!SUPABASE_URL || !WRITE_KEY) return;
+  const c = row.consent;
+  const res = await fetch(`${SUPABASE_URL}/rest/v1/lead_consents`, {
+    method: "POST",
+    headers: {
+      apikey: WRITE_KEY,
+      Authorization: `Bearer ${WRITE_KEY}`,
+      "Content-Type": "application/json",
+      Prefer: "return=minimal",
+    },
+    cache: "no-store",
+    signal: AbortSignal.timeout(8_000),
+    body: JSON.stringify({
+      lead_id: row.leadId && UUID_RE.test(row.leadId) ? row.leadId : null,
+      consented_at: c.at,
+      status: c.status,
+      marketing_consent: c.given,
+      consent_version: c.version,
+      consent_language: c.lang,
+      consent_text: c.text,
+      form_name: clean(c.form, 120) || "Unknown form",
+      page_url: clean(c.pageUrl, 500) || null,
+      full_name: clean(row.fullName, 120) || null,
+      phone: clean(row.phone, 60) || null,
+      email: clean(row.email, 160) || null,
+      ip_address: clean(row.ip, 64) || null,
+      user_agent: clean(row.userAgent, 400) || null,
+    }),
+  });
+  if (!res.ok) {
+    const detail = (await res.text().catch(() => "")).replace(/\s+/g, " ").slice(0, 200);
+    throw new Error(`supabase lead_consents insert HTTP ${res.status}${detail ? `: ${detail}` : ""}`);
+  }
 }

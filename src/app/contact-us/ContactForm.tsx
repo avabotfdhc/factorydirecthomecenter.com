@@ -16,6 +16,8 @@ import {
   trackEmailClick,
   FacebookEvents
 } from "@/lib/analytics";
+import MarketingConsentBox from "@/components/MarketingConsentBox";
+import { marketingConsentFromForm } from "@/lib/marketing-consent";
 
 interface FormErrors {
   firstName?: string;
@@ -85,6 +87,7 @@ export default function ContactForm() {
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    const marketingConsent = marketingConsentFromForm(e.currentTarget);
     const errs = validate(e.currentTarget);
     setErrors(errs);
     
@@ -118,6 +121,7 @@ export default function ContactForm() {
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
           ...antiSpam.payload(),
+            marketingConsent,
             firstName,
             lastName,
             email,
@@ -445,6 +449,7 @@ export default function ContactForm() {
                     ></textarea>
                   </div>
 
+                  <MarketingConsentBox className="mb-4" />
                   <LeadUrgency className="mb-3" />
                   <button type="submit" className="btn-primary w-full bg-[var(--color-teal)] text-white px-8 py-4 text-sm font-bold tracking-widest uppercase hover:bg-[var(--color-teal-dark)] transition-colors duration-300 rounded">
                     Send Message

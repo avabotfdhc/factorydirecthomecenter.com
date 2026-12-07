@@ -4,6 +4,8 @@ import { useState } from "react";
 import type { FormEvent } from "react";
 import { useAntiSpam } from "@/lib/use-anti-spam";
 import { trackLeadFormStart, trackLeadFormError, trackLeadFormSubmit } from "@/lib/analytics";
+import MarketingConsentBox from "@/components/MarketingConsentBox";
+import { marketingConsentFromForm } from "@/lib/marketing-consent";
 
 // One-click brochure lead magnet on home detail pages. Deliberately NOT a
 // gate: the brochure/spec download link stays freely clickable next to this —
@@ -27,6 +29,7 @@ export function EmailBrochureForm({
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    const marketingConsent = marketingConsentFromForm(e.currentTarget);
     const data = new FormData(e.currentTarget);
     const firstName = data.get("firstName")?.toString().trim() || "";
     const lastName = data.get("lastName")?.toString().trim() || "";
@@ -51,6 +54,7 @@ export function EmailBrochureForm({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...antiSpam.payload(),
+          marketingConsent,
           firstName,
           lastName,
           email,
@@ -154,6 +158,7 @@ export function EmailBrochureForm({
           className="px-3 py-2.5 border border-[var(--color-charcoal)]/10 rounded text-sm focus:border-[var(--color-teal)] focus:ring-2 focus:ring-[var(--color-teal)]/30 focus:outline-none"
         />
       </div>
+      <MarketingConsentBox className="mb-3" />
       <div className="flex items-center gap-3">
         <button
           type="submit"
