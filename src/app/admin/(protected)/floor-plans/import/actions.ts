@@ -1,5 +1,6 @@
 "use server";
 
+import { requireAdmin } from "@/lib/admin-auth";
 import { revalidatePath } from "next/cache";
 import {
   createSignedUploadUrl,
@@ -23,6 +24,7 @@ export interface PlannedUpload {
 
 /** Step 1: return a signed direct-upload URL for each planned file. */
 export async function prepareImport(items: PlannedUpload[]): Promise<Record<string, string>> {
+  await requireAdmin();
   const out: Record<string, string> = {};
   for (const it of items) {
     out[it.path] = await createSignedUploadUrl(it.path);
@@ -32,6 +34,7 @@ export async function prepareImport(items: PlannedUpload[]): Promise<Record<stri
 
 /** Step 2: after the browser has uploaded the bytes, record them in the DB. */
 export async function finalizeImport(items: PlannedUpload[]): Promise<{ ok: number; failed: string[] }> {
+  await requireAdmin();
   let ok = 0;
   const failed: string[] = [];
   const touchedSlugs = new Set<string>();

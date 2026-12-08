@@ -1,3 +1,5 @@
+import { requireAdmin } from "@/lib/admin-auth";
+
 // Server-only Supabase admin engine for the floor-plan CMS.
 //
 // Uses the SERVICE ROLE key, so it bypasses RLS to read inactive rows, write
@@ -58,6 +60,7 @@ function headers(extra: Record<string, string> = {}): Record<string, string> {
 }
 
 async function rest(path: string, init?: RequestInit): Promise<Response> {
+  await requireAdmin();
   if (!SUPABASE_URL) throw new Error("[supabase-admin] NEXT_PUBLIC_SUPABASE_URL not set");
   return fetch(`${SUPABASE_URL}/rest/v1/${path}`, { cache: "no-store", ...init });
 }
@@ -133,6 +136,7 @@ export async function replaceImages(floorPlanId: string, images: AdminImage[]): 
  * frontend resolves to a public URL). Upserts so re-seeding is idempotent.
  */
 export async function uploadObject(path: string, body: ArrayBuffer | Uint8Array | Buffer, contentType: string): Promise<string> {
+  await requireAdmin();
   if (!SUPABASE_URL) throw new Error("[supabase-admin] NEXT_PUBLIC_SUPABASE_URL not set");
   const key = path.replace(/^\//, "");
   const res = await fetch(`${SUPABASE_URL}/storage/v1/object/${BUCKET}/${key}`, {
@@ -152,6 +156,7 @@ export async function uploadObject(path: string, body: ArrayBuffer | Uint8Array 
  * Returns the absolute URL the client must PUT the file body to.
  */
 export async function createSignedUploadUrl(path: string): Promise<string> {
+  await requireAdmin();
   if (!SUPABASE_URL) throw new Error("[supabase-admin] NEXT_PUBLIC_SUPABASE_URL not set");
   const key = path.replace(/^\//, "");
   const res = await fetch(`${SUPABASE_URL}/storage/v1/object/upload/sign/${BUCKET}/${key}`, {

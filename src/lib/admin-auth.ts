@@ -138,7 +138,7 @@ export async function getAdminRefreshToken(): Promise<string | null> {
  * Verify an access token with Supabase Auth.
  *  - "ok": valid admin session (user returned)
  *  - "expired": Supabase rejected the token (401/403) — try a refresh
- *  - "error": Supabase unreachable — keep the session rather than lock out
+ *  - "error": Supabase unreachable — identity unverified; callers must deny access
  */
 export async function verifyAdmin(
   token: string,
@@ -178,4 +178,9 @@ export async function isAdminRequest(): Promise<boolean> {
   if (!token) return false;
   const { status } = await verifyAdmin(token);
   return status === "ok";
+}
+
+/** Fail closed at every privileged server entry point, not only the layout. */
+export async function requireAdmin(): Promise<void> {
+  if (!(await isAdminRequest())) throw new Error("Unauthorized");
 }
