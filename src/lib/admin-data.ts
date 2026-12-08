@@ -1,3 +1,5 @@
+import { requireAdmin } from "@/lib/admin-auth";
+
 // Server-only reads for the admin dashboard: leads and catalogue counts from
 // Supabase (service role, bypasses RLS). Never import into a client component.
 import type { LeadRow } from "@/app/admin/(protected)/LeadsTable";
@@ -6,6 +8,7 @@ const SUPABASE_URL = (process.env.NEXT_PUBLIC_SUPABASE_URL || "").replace(/\/$/,
 const SERVICE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY || "";
 
 async function rest(path: string, extra: Record<string, string> = {}): Promise<Response> {
+  await requireAdmin();
   return fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
     cache: "no-store",
     headers: { apikey: SERVICE_KEY, Authorization: `Bearer ${SERVICE_KEY}`, ...extra },

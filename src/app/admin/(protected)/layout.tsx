@@ -20,8 +20,8 @@ export default async function AdminLayout({ children }: { children: React.ReactN
 
   const { status, user } = await verifyAdmin(token);
   if (status === "expired") redirect(refresh ? "/api/admin/refresh?next=/admin" : "/admin/login");
-  // status "error" (Supabase unreachable) keeps the session rather than
-  // bouncing a validly signed-in operator into a redirect loop.
+  // An outage is not proof of identity. Never render private children unless verified.
+  if (status !== "ok") redirect("/admin/login");
 
   const userName = user?.name || "Admin";
 

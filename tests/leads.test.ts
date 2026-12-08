@@ -17,6 +17,7 @@ let plan: Step[] = [];
 const received: { body: Record<string, unknown>; headers: http.IncomingHttpHeaders }[] = [];
 let server: http.Server;
 let logs: string[] = [];
+let clientNumber = 0;
 
 const origLog = console.log, origError = console.error;
 function captureConsole() {
@@ -60,11 +61,11 @@ before(async () => {
   ({ POST } = await import("../src/app/api/leads/route"));
 });
 after(() => { server.close(); restoreConsole(); });
-beforeEach(() => { received.length = 0; plan = []; captureConsole(); });
+beforeEach(() => { clientNumber++; received.length = 0; plan = []; captureConsole(); });
 
 const base = { first_name: "Test", last_name: "Lead", phone: "2605551234" };
 const post = (b: object) =>
-  POST(new Request("http://x/api/leads", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(b) }));
+  POST(new Request("http://x/api/leads", { method: "POST", headers: { "Content-Type": "application/json", "x-forwarded-for": `192.0.2.${clientNumber}` }, body: JSON.stringify(b) }));
 
 // ── pushLeadToDealertide ─────────────────────────────────────────────────────
 test("retries once on 5xx and succeeds", async () => {
@@ -155,7 +156,7 @@ test("submitted too fast → 200, nothing forwarded, logged as spam", async () =
   assert.equal(res.status, 200); assert.equal(received.length, 0);
   assert.ok(logged("Dropped as spam (too-fast)"));
 });
-test("no anti-spam signals at all is still accepted (server action / chat path)", async () => {
+test("no anti-spam signals is accepted when Turnstile is not configured", async () => {
   plan = [{ status: 201 }];
   const res = await post({ firstName: "Ava", lastName: "Chat", phone: "2605550000" });
   assert.equal(res.status, 200); assert.equal(received.length, 1);
@@ -300,4 +301,47 @@ test("a forged consent text never reaches DealerTide", async () => {
   await post({ firstName: "A", lastName: "B", phone: "2605550112",
     marketingConsent: { given: true, version: MARKETING_CONSENT_VERSION, lang: "en", text: "I agree to anything" } });
   assert.ok(!String(received[0].body.message).includes("I agree to anything"));
+});
+
+// Public callers cannot select a trusted server path by omitting hp or adding flags.
+test("configured Turnstile rejects missing tokens even without hp or with forged internal flags", async () => {
+  process.env.TURNSTILE_SECRET_KEY = "mock-turnstile-secret";
+  try {
+    for (const extra of [{}, { hp: null }, { hp: 42 }, { skipStore: true, internal: true }]) {
+      const res = await post({ firstName: "Mock", lastName: "Visitor", phone: "2025550100", ...extra });
+      assert.equal(res.status, 400);
+      assert.match((await res.json()).error, /Verification failed/);
+    }
+    assert.equal(received.length, 0, "no CRM requests for unverified submissions");
+  } finally {
+    delete process.env.TURNSTILE_SECRET_KEY;
+  }
+});
+
+test("Turnstile checks supplied tokens without hp: rejected sends nothing; valid delivers consent", async () => {
+  const originalFetch = globalThis.fetch;
+  process.env.TURNSTILE_SECRET_KEY = "mock-turnstile-secret";
+  let verified = false;
+  let checks = 0;
+  globalThis.fetch = async (input, init) => {
+    if (String(input).includes("challenges.cloudflare.com/turnstile/")) {
+      checks++;
+      return Response.json({ success: verified, "error-codes": verified ? [] : ["invalid-input-response"] });
+    }
+    return originalFetch(input, init);
+  };
+  try {
+    const lead = { firstName: "Mock", lastName: "Buyer", phone: "2025550100", turnstileToken: "mock-token" };
+    assert.equal((await post(lead)).status, 400);
+    assert.equal(received.length, 0);
+    verified = true;
+    plan = [{ status: 201 }];
+    assert.equal((await post(lead)).status, 200);
+    assert.equal(received.length, 1);
+    assert.equal(checks, 2);
+    assert.match(String(received[0].body.message), /MARKETING CONSENT: NOT ASKED/);
+  } finally {
+    globalThis.fetch = originalFetch;
+    delete process.env.TURNSTILE_SECRET_KEY;
+  }
 });

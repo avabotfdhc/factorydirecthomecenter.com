@@ -429,8 +429,10 @@ form concern there too.
 - Nothing loads and nothing is enforced until `NEXT_PUBLIC_TURNSTILE_SITE_KEY` (widget) and
   `TURNSTILE_SECRET_KEY` (verification) are both set on Vercel.
 - `appearance: "interaction-only"` — real visitors see no widget at all.
-- Enforced only when the body carries `hp`, i.e. a real browser form. Ava's chat tools and
-  the instant-quote server action post without it, the same exemption the honeypot makes.
+- Enforced on every public `/api/leads` request, even when `hp` is absent. Ava's chat
+  tools and the instant-quote action invoke `receiveLead` in-process after their own
+  per-IP submission limit. Only server code can set the internal/skip-store options;
+  never accept those controls from JSON or headers.
 - **Fails open.** Cloudflare unreachable → the lead is accepted and the reason logged. A
   few spam leads cost a minute each; a lost real lead costs a sale.
 
@@ -2875,3 +2877,15 @@ need it to come over to the dealertide correctly to keep on file."*
   carriers not liable, mobile opt-in data never shared for third-party
   marketing, 10-business-day opt-out, five-year consent records). Those
   promises are operational: DealerTide/Twilio must honor them. Not legal advice.
+
+# Security boundaries (2026-12-08)
+
+- All six admin server actions call `requireAdmin()` before doing any work. It rejects
+  missing, non-admin and unverified sessions, including authentication-service errors.
+- The admin layout fails closed, and privileged data helpers check authentication again
+  so child rendering and direct action requests cannot bypass the layout.
+- `src/lib/lead-intake.ts` is a server implementation, not a `"use server"` action.
+  The public route passes no privileged options. Internal quote/chat calls are in-process,
+  not HTTP self-requests, and are rate limited before storage or notification delivery.
+- Missing/rejected CAPTCHA tokens return an actionable error, never a false thank-you.
+  The existing fail-open policy for an unavailable Cloudflare service is unchanged.

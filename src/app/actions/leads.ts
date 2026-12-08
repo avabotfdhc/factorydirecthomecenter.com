@@ -1,5 +1,8 @@
 "use server";
 
+import { receiveLead } from "@/lib/lead-intake";
+import { allowLeadSubmission } from "@/lib/lead-rate-limit";
+import { SITE_URL } from "@/lib/business";
 import { cookies, headers } from "next/headers";
 import { storeConsent, storeLead } from "@/lib/leads-store";
 import { resolveMarketingConsent, type MarketingConsentPayload } from "@/lib/marketing-consent";
@@ -12,7 +15,7 @@ import { ATTRIBUTION_COOKIE, type Attribution, decodeAttribution } from "@/lib/a
 //   1. Supabase `public.leads` (the owned CMS) — when the Supabase env vars
 //      are set. Server-side we prefer the service-role key; otherwise the
 //      publishable key works through the anon INSERT policy.
-//   2. The existing /api/leads fan-out (email, Google Sheets, legacy CMS,
+//   2. The shared lead fan-out (email, Google Sheets,
 //      DealerTide), so the lead shows up everywhere it always has.
 // Success means at least one destination accepted it.
 
@@ -64,14 +67,10 @@ function insertSupabaseLead(lead: LeadSubmission, attribution: Attribution | nul
 // require an email, which forced a placeholder that DealerTide then deduped
 // every phone-only lead against.
 async function fanOutToLeadsApi(lead: LeadSubmission, attributionCookie: string | null): Promise<void> {
-  const h = await headers();
-  const host = h.get("x-forwarded-host") || h.get("host");
-  if (!host) return;
-  const proto = h.get("x-forwarded-proto") || (host.startsWith("localhost") ? "http" : "https");
   const [firstName, ...rest] = clean(lead.name, 120).split(/\s+/);
   const phone = clean(lead.contact, 60);
   const email = clean(lead.email, 120);
-  const res = await fetch(`${proto}://${host}/api/leads`, {
+  const res = await receiveLead(new Request(`${SITE_URL}/api/leads`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -87,9 +86,6 @@ async function fanOutToLeadsApi(lead: LeadSubmission, attributionCookie: string 
       lastName: rest.join(" ") || "—",
       ...(email ? { email } : {}),
       phone,
-      // This action already stored the lead in Supabase (insertSupabaseLead);
-      // tell the route not to write a second row.
-      skipStore: true,
       interest: clean(lead.modelName, 160),
       deliveryState: clean(lead.county, 120),
       timeframe: clean(lead.timeframe, 60),
@@ -102,7 +98,7 @@ async function fanOutToLeadsApi(lead: LeadSubmission, attributionCookie: string 
       // no consent row for skipStore leads — submitLead does, below.
       ...(lead.marketingConsent ? { marketingConsent: lead.marketingConsent } : {}),
     }),
-  });
+  }), { internal: true, skipStore: true });
   if (!res.ok) throw new Error(`/api/leads HTTP ${res.status}`);
 }
 
@@ -124,6 +120,10 @@ export async function submitLead(payload: LeadSubmission): Promise<LeadResult> {
     return { success: false, error: "Name, a phone number and county are required" };
   }
 
+  if (!allowLeadSubmission(await headers())) {
+    return { success: false, error: "Too many requests. Please call (260) 308-1457." };
+  }
+
   // Where the visitor came from, from the first-party cookie
   // (src/lib/attribution.ts). Absent when they opted out of tracking.
   const attributionCookie = (await cookies()).get(ATTRIBUTION_COOKIE)?.value ?? null;
@@ -135,9 +135,8 @@ export async function submitLead(payload: LeadSubmission): Promise<LeadResult> {
   ]);
   if (db.status === "rejected") console.error("[leads] Supabase insert failed:", db.reason);
 
-  // The consent record for this lead, with the visitor's own IP and browser
-  // (the /api/leads fan-out above is a server-to-server call, so the route
-  // cannot see them for this path and leaves this row to us).
+  // The consent record for this lead, with the visitor's own IP and browser.
+  // The shared intake skips storage for this path; the action files it here.
   try {
     const h = await headers();
     await storeConsent({
