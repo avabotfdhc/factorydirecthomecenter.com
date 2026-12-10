@@ -2949,3 +2949,29 @@ card needs a "shown: the 28×52" label and Kyle's say-so, so it is not done.
 `tests/floor-plan-photos.test.ts` pins the bucket-name case, the photo/drawing
 split, the footprint in alt text, and the migration's rules (only stored
 photos, filename model = plan model, guarded banner updates).
+
+# Champion's own model pages are a photo source (Kyle, 2026-12-09)
+
+Kyle: *"You should be able to find everything you need by going the the
+manufacturer website https://www.championhomes.com/find-manufactured-modular-home/in/fort-wayne"*.
+Each home on Champion's home finder has a page at
+`championhomes.com/models/<page>` that carries its photo shoot on Champion's
+Scene7 library (`s7d9.scene7.com/is/image/championhomes/…`). On 2026-12-10 the
+Fort Wayne finder listed 88 Aspire and Prime homes; 52 had real photos.
+
+- `supabase/functions/champion-media-import` copies a page's photos into the
+  `floor-plans` bucket (`<series>/<MODEL>/photos/champion/…`) and appends them
+  as gallery rows. The caller names each page and its plans
+  (`supabase/data/champion-photo-map-2026-12-10.json`); the function never
+  guesses a mapping. Start it from SQL with `public.champion_media_import(payload)`
+  (`supabase/migrations/20261210_champion_media_import.sql`); it is a dry run
+  unless the payload says `"dry_run": false`.
+- **Filename has to name the home** (its model code or family name). Some
+  Champion pages borrow another model's shoot: Prime Crown's interiors are
+  Churchill photos, the "Community" Summit/Zenith/Barkley/Crest/Peak pages use
+  Spire photos, Aspire Easton's page carries the 2856H32392 Belvidere shoot.
+  Those are never copied onto the page's own plan.
+- **Only plans short of photos.** Champion's names for a shot differ from Box's
+  and DealerTide's (`living-room-1-1` vs `living-room-1`), so a plan that
+  already shows a full shoot is left out rather than risk the same picture
+  twice. Reverse-aisle plans are a different layout and get none.
