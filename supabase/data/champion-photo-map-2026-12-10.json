@@ -1,0 +1,124 @@
+[
+ {
+  "page": "aspire-winston",
+  "slugs": [
+   "aspire-winston-3272h32186",
+   "aspire-winston-3272m32186"
+  ],
+  "match": [
+   "3272h32186",
+   "winston",
+   "winston"
+  ]
+ },
+ {
+  "page": "aspire-verona",
+  "slugs": [
+   "aspire-verona-3276h42179",
+   "aspire-verona-3276m42179"
+  ],
+  "match": [
+   "3276h42179",
+   "vernona",
+   "verona"
+  ]
+ },
+ {
+  "page": "aspire-woodward",
+  "slugs": [
+   "aspire-woodward-2860h32047",
+   "aspire-woodward-2860m32047"
+  ],
+  "match": [
+   "2860h32047"
+  ]
+ },
+ {
+  "page": "aspire-lancaster",
+  "slugs": [
+   "aspire-lancaster-2848h32160",
+   "aspire-lancaster-2848m32160"
+  ],
+  "match": [
+   "2848h32160"
+  ]
+ },
+ {
+  "page": "churchill",
+  "slugs": [
+   "prime-churchill"
+  ],
+  "match": [
+   "2848h32p06",
+   "churchill",
+   "chruchill"
+  ],
+  "banner": true
+ },
+ {
+  "page": "belmont",
+  "slugs": [
+   "prime-belmont"
+  ],
+  "match": [
+   "1676h32p06",
+   "belmont"
+  ],
+  "banner": true
+ },
+ {
+  "page": "prime-crown-043",
+  "slugs": [
+   "prime-crown"
+  ],
+  "match": [
+   "2856h42p01",
+   "crown"
+  ],
+  "banner": true
+ },
+ {
+  "page": "pinnacle",
+  "slugs": [
+   "prime-pinnacle"
+  ],
+  "match": [
+   "2876h53p01",
+   "pinnacle"
+  ],
+  "banner": true
+ },
+ {
+  "page": "apex",
+  "slugs": [
+   "prime-apex"
+  ],
+  "match": [
+   "2856h32p01",
+   "apex"
+  ],
+  "banner": true
+ },
+ {
+  "page": "pike",
+  "slugs": [
+   "prime-pike"
+  ],
+  "match": [
+   "1636h11p01",
+   "pike"
+  ],
+  "banner": true
+ },
+ {
+  "page": "prime-ridge-043",
+  "slugs": [
+   "prime-ridge"
+  ],
+  "match": [
+   "1676h32p01",
+   "ridge"
+  ],
+  "banner": true
+ }
+]
