@@ -26,6 +26,9 @@ export const SERVICE_AREA_LINKS: ServiceAreaLink[] = [
   { href: "/locations/columbia-city", label: "Columbia City, IN" },
   { href: "/locations/kosciusko-county", label: "Warsaw & Kosciusko County" },
   { href: "/locations/elkhart-county", label: "Goshen & Elkhart County" },
+  // Kyle, 2026-12-12: every Ohio and Michigan county within about 100 miles.
+  { href: "/locations/ohio", label: "Northwest Ohio" },
+  { href: "/locations/michigan", label: "Southern Michigan" },
   { href: "/locations", label: "All areas we serve" },
 ];
 

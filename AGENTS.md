@@ -2949,3 +2949,36 @@ card needs a "shown: the 28×52" label and Kyle's say-so, so it is not done.
 `tests/floor-plan-photos.test.ts` pins the bucket-name case, the photo/drawing
 split, the footprint in alt text, and the migration's rules (only stored
 photos, filename model = plan model, guarded banner updates).
+
+
+# Home-size pages, Ohio and Michigan pages (competitor review, 2026-12-12)
+
+From the 2026-12-11 competitor review: Champion Homes Center (Topeka) takes size
+searches ("14x60", "double wide floor plans") and "clearance mobile homes" with
+thin pages. Kyle (2026-12-12): build all the website changes, and we deliver to
+every Ohio and Michigan county within about 100 miles.
+
+- **`/home-sizes` and `/home-sizes/<WxL>`** (`src/lib/home-sizes.ts`). A size gets
+  a page only with three or more HUD-code plans in the catalogue (counted
+  2026-12-12; 14×60 has three). Box size comes from the CMS width/length, else
+  the first four digits of the Champion model code; a plan with neither (some
+  named Prime rows) is left out rather than guessed. Every number on the pages
+  is computed from the plans; copy is written per width class, never per size.
+  Linked from the homepage ("Mobile Homes for Sale in Indiana, by Size"), the
+  single/double-wide pages ("Shop by size"), the footer and Ava. Do not add a
+  size with one or two plans: that is a doorway page.
+- **`/locations/ohio` and `/locations/michigan`** (`StateServicePage.tsx`): one
+  page per state, never one per county. Counties are those whose seat is within
+  about 100 miles in a straight line; no per-county mileage is published.
+  Ohio: the Division of Industrial Compliance (since 2018-01-21, replacing the
+  Ohio Manufactured Homes Commission) licenses installers and inspects; zoning
+  is local. Michigan: new HUD-code homes are installed under HUD's installation
+  program (since 2017-05-15), the installer pulls local permits, LARA's Mobile
+  Home Section runs the state act. Sources are in each page's header comment.
+- **Clearance page title** now reads "Clearance & Overstock Mobile Homes in
+  Indiana"; the page itself (the Churchill) is unchanged.
+- `tests/home-sizes.test.ts` holds the box-size rules, the registry entries, no
+  dollar figures or site-work claims, and the state pages' sources and notice.
+- **Waiting on Kyle:** walk-through videos of the lot's model homes (the plan and
+  showroom pages will embed them), and the Google listing work in the strategy
+  doc (reviews, photos, categories, Ohio/Michigan service areas).

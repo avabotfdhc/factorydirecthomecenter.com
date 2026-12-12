@@ -2,6 +2,7 @@ import { generateMetadata as genMeta } from "@/lib/seo";
 import { getApiFloorPlans } from "@/lib/api-content";
 import { isSingleSectionHud } from "@/lib/grid-plan";
 import { HomeTypeLanding, homeTypeFacts } from "@/components/HomeTypeLanding";
+import { sizeLinksFor } from "@/lib/home-sizes";
 
 export const metadata = genMeta({
   title: "Factory Direct Single Wide Mobile Homes in Indiana",
@@ -32,6 +33,7 @@ export default async function SingleWideHomesPage() {
       headingAccent="in Indiana"
       intro={`Every Champion single wide HUD-code home we sell, ordered from Champion's Indiana plants: Topeka, about 30 miles from our Auburn showroom, for Aspire and Redman, and Decatur for Prime. Filter by size and bedrooms, compare up to three, and ask for a line-item quote on any plan.`}
       plans={plans}
+      sizeLinks={sizeLinksFor(plans)}
       points={[
         {
           title: "What makes a home a single wide",
@@ -71,6 +73,7 @@ export default async function SingleWideHomesPage() {
         },
       ]}
       related={[
+        { href: "/home-sizes", label: "Every home size" },
         { href: "/guides/single-wide-vs-double-wide", label: "Single wide vs. double wide" },
         { href: "/double-wide-homes", label: "Double wide homes" },
         { href: "/homes-on-sale", label: "Homes on sale" },

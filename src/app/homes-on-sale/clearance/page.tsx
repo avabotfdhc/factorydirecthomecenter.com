@@ -28,9 +28,12 @@ export const revalidate = 300;
 const HAS_HOMES = OVERSTOCK_HOMES.length > 0;
 
 export const metadata = genMeta({
-  title: HAS_HOMES ? "Overstock & Clearance Homes" : "Clearance Homes",
+  // "Clearance mobile homes" and "closeout mobile homes" are searches Champion
+  // Homes Center holds #1 for with one page (competitor review, 2026-12-11);
+  // the title and description say what this page is in those words.
+  title: HAS_HOMES ? "Clearance & Overstock Mobile Homes in Indiana" : "Clearance Homes",
   description: HAS_HOMES
-    ? "Overstock Champion homes at Factory Direct Homes Center in Auburn, IN: on the line at the plant with options included and no build wait, delivered in Indiana, Ohio and Michigan."
+    ? "Clearance and closeout Champion mobile homes: built with their options included, no build wait, delivered across Indiana, Ohio and Michigan from Auburn, IN."
     : "Shop clearance manufactured homes at Factory Direct Homes Center. Homes available for quick delivery are listed here when we have them. Subject to availability.",
   url: "/homes-on-sale/clearance",
   // With no home listed the page says "No Clearance Inventory at This Time",

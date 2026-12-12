@@ -5,7 +5,7 @@ import { getApiFloorPlanBySlug, getApiFloorPlans, getFeaturedHomes, type ApiFloo
 import { FeaturedHomes } from "@/components/FeaturedHomes";
 import { DesignerPromo, pickDesignerExample } from "@/components/DesignerPromo";
 import { HomeSearchBar } from "@/components/HomeSearchBar";
-import { H2 } from "@/components/Heading";
+import { H2, H3 } from "@/components/Heading";
 import { AnimatedHomeSections, TrustAndProcess } from "./HomeSections";
 import { getSaleStatus, saleAmount, saleDeadlineLabel, saleScope } from "@/lib/sale";
 import { FaqJsonLd, type FaqItem } from "@/components/JsonLd";
@@ -19,6 +19,7 @@ import type { Metadata } from "next";
 import { jsonLdScript } from "@/lib/json-ld";
 import { businessRef } from "@/lib/business";
 import { MORE_SERVICE_AREA_LINKS, SERVICE_AREA_LINKS } from "@/lib/service-area-links";
+import { HOME_SIZES, isSingleWideSize, sizeLabel } from "@/lib/home-sizes";
 import { FACTORY_DIRECT_FAQ, FACTORY_DIRECT_STEPS } from "@/lib/factory-direct";
 import { ShowroomVisitButton } from "@/components/QuoteModal";
 
@@ -243,6 +244,55 @@ export default async function Home() {
 
       <AnimatedHomeSections planCount={planCount} />
 
+      {/* Shop by size: "14x60", "16x76" and "double wide floor plans" are the
+          size searches Champion Homes Center (Topeka) wins with thin pages
+          (competitor review, 2026-12-11). The homepage links every size page
+          so Google sees them as part of the site's main offer. */}
+      <section className="py-10 lg:py-14 bg-[var(--color-cream)]" aria-labelledby="shop-by-size">
+        <div className="max-w-5xl mx-auto px-6 lg:px-8 text-center">
+          <H2 id="shop-by-size" className="text-2xl lg:text-3xl font-bold tracking-tight uppercase mb-3">
+            Mobile Homes for Sale in Indiana, by Size
+          </H2>
+          <div className="w-16 h-1 bg-[var(--color-lime)] mx-auto" />
+          <p className="text-base text-[var(--color-gray)] mt-4 max-w-2xl mx-auto">
+            Know the size you need? Every Champion single wide and double wide we sell in that size, with floor plans and square feet.
+          </p>
+          {[
+            { title: "Single wides", sizes: HOME_SIZES.filter((s) => isSingleWideSize(s)), all: { href: "/single-wide-homes", label: "All single wides" } },
+            { title: "Double wides", sizes: HOME_SIZES.filter((s) => !isSingleWideSize(s)), all: { href: "/double-wide-homes", label: "All double wides" } },
+          ].map((group) => (
+            <div key={group.title} className="mt-8">
+              <H3 className="text-sm font-bold tracking-wider uppercase text-[var(--color-charcoal)] mb-3">{group.title}</H3>
+              <ul className="flex flex-wrap justify-center gap-3">
+                {group.sizes.map((s) => (
+                  <li key={s.slug}>
+                    <Link
+                      href={`/home-sizes/${s.slug}`}
+                      className="inline-flex min-h-11 items-center rounded border border-[var(--color-charcoal)]/15 bg-white px-4 text-sm font-semibold text-[var(--color-teal)] hover:bg-[var(--color-cream-dark)] transition-colors"
+                    >
+                      {sizeLabel(s)} {isSingleWideSize(s) ? "single wide" : "double wide"}
+                    </Link>
+                  </li>
+                ))}
+                <li>
+                  <Link
+                    href={group.all.href}
+                    className="inline-flex min-h-11 items-center rounded border border-[var(--color-teal)] bg-white px-4 text-sm font-semibold text-[var(--color-teal)] hover:bg-[var(--color-cream-dark)] transition-colors"
+                  >
+                    {group.all.label}
+                  </Link>
+                </li>
+              </ul>
+            </div>
+          ))}
+          <p className="mt-6 text-sm">
+            <Link href="/home-sizes" className="text-[var(--color-teal)] font-semibold underline underline-offset-4">
+              See every size we sell
+            </Link>
+          </p>
+        </div>
+      </section>
+
       {/* Areas we serve: the homepage is the strongest page on the site and,
           until 2026-10-13, linked none of the town pages. See
           src/lib/service-area-links.ts. */}
@@ -253,7 +303,7 @@ export default async function Home() {
           </H2>
           <div className="w-16 h-1 bg-[var(--color-lime)] mx-auto" />
           <p className="text-base text-[var(--color-gray)] mt-4 max-w-2xl mx-auto">
-            New Champion single wides and double wides for buyers across northeast Indiana, from our Auburn showroom on State Road 8.
+            New Champion single wides and double wides for buyers across northeast Indiana, northwest Ohio and southern Michigan, from our Auburn showroom on State Road 8.
           </p>
           <ul className="mt-8 flex flex-wrap justify-center gap-3">
             {[...SERVICE_AREA_LINKS.filter((a) => a.href !== "/locations"), ...MORE_SERVICE_AREA_LINKS, ...SERVICE_AREA_LINKS.filter((a) => a.href === "/locations")].map((area) => (
