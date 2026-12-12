@@ -66,7 +66,9 @@ const cities: ServedCity[] = [
   { name: "St. Joseph County", miles: null, distanceLabel: "Freight quoted per route", slug: "st-joseph-county", state: "Indiana" },
   { name: "Delaware County", miles: null, distanceLabel: "Freight quoted per route", slug: "delaware-county", state: "Indiana" },
   { name: "Randolph County", miles: null, distanceLabel: "Freight quoted per route", slug: "randolph-county", state: "Indiana" },
+  { name: "Northwest Ohio", miles: null, distanceLabel: "Counties within about 100 miles", slug: "ohio", state: "Ohio" },
   { name: "Toledo", miles: 75, slug: "toledo", state: "Ohio" },
+  { name: "Southern Michigan", miles: null, distanceLabel: "Counties within about 100 miles", slug: "michigan", state: "Michigan" },
   { name: "Kalamazoo", miles: 95, slug: "kalamazoo", state: "Michigan" },
   { name: "Indianapolis", miles: 110, slug: "indianapolis", state: "Indiana" },
 ];

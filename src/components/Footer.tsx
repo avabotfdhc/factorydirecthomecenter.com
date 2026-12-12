@@ -68,6 +68,7 @@ export function Footer() {
               {[
                 { href: "/single-wide-homes", label: "Single Wide Homes" },
                 { href: "/double-wide-homes", label: "Double Wide Homes" },
+                { href: "/home-sizes", label: "Home Sizes" },
                 { href: "/guides/manufactured-vs-modular", label: "Modular Homes" },
                 // The series hubs are the 301 targets for 186 retired
                 // Paramount URLs and were linked only from plan-page prose.

@@ -2,6 +2,7 @@ import { generateMetadata as genMeta } from "@/lib/seo";
 import { getApiFloorPlans } from "@/lib/api-content";
 import { isMultiSectionHud } from "@/lib/grid-plan";
 import { HomeTypeLanding, homeTypeFacts } from "@/components/HomeTypeLanding";
+import { sizeLinksFor } from "@/lib/home-sizes";
 
 export const metadata = genMeta({
   title: "Factory Direct Double Wide Mobile Homes in Indiana",
@@ -32,6 +33,7 @@ export default async function DoubleWideHomesPage() {
         headingAccent="in Indiana"
         intro={`Every Champion double wide and multi-section HUD-code home we sell, ordered from Champion's Indiana plants: Topeka, about 30 miles from our Auburn showroom, for Aspire and Redman, and Decatur for Prime. Filter by size and bedrooms, compare up to three, and ask for a line-item quote on any plan.`}
         plans={plans}
+        sizeLinks={sizeLinksFor(plans)}
         points={[
           {
             title: "What makes a home a double wide",
@@ -71,6 +73,7 @@ export default async function DoubleWideHomesPage() {
           },
         ]}
         related={[
+          { href: "/home-sizes", label: "Every home size" },
           { href: "/guides/single-wide-vs-double-wide", label: "Single wide vs. double wide" },
           { href: "/single-wide-homes", label: "Single wide homes" },
           { href: "/guides/manufactured-vs-modular", label: "Manufactured vs. modular" },

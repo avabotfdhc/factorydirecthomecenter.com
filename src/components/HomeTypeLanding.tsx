@@ -22,6 +22,8 @@ export interface HomeTypeLandingProps {
   points: { title: string; body: string }[];
   faqs: { question: string; answer: string }[];
   related: { href: string; label: string }[];
+  /** Links to the home-size pages for the sizes on this page (/home-sizes/16x76). */
+  sizeLinks?: { href: string; label: string; count: number }[];
 }
 
 function range(values: number[]): string {
@@ -41,7 +43,7 @@ export function homeTypeFacts(plans: ApiFloorPlan[]) {
   };
 }
 
-export function HomeTypeLanding({ eyebrow, heading, headingAccent, intro, plans, points, faqs, related }: HomeTypeLandingProps) {
+export function HomeTypeLanding({ eyebrow, heading, headingAccent, intro, plans, points, faqs, related, sizeLinks }: HomeTypeLandingProps) {
   const facts = homeTypeFacts(plans);
   const stats = [
     { value: String(facts.count), label: "Plans to choose from" },
@@ -84,6 +86,24 @@ export function HomeTypeLanding({ eyebrow, heading, headingAccent, intro, plans,
             // After the third home, as on /floor-plans.
             promo={<DesignerPromo example={pickDesignerExample(plans)} location="home_type_landing" />}
           />
+        )}
+        {sizeLinks && sizeLinks.length > 0 && (
+          <nav aria-label="Shop by size" className="mt-10">
+            <h2 className="font-serif text-2xl font-light mb-3">Shop by size</h2>
+            <ul className="flex flex-wrap gap-2 text-sm">
+              {sizeLinks.map((s) => (
+                <li key={s.href}>
+                  <Link
+                    href={s.href}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-charcoal)]/15 bg-white px-3 py-1.5 font-semibold text-[var(--color-teal)] hover:border-[var(--color-teal)]"
+                  >
+                    {s.label}
+                    <span className="text-xs font-normal text-[var(--color-charcoal)]/70">{s.count} {s.count === 1 ? "plan" : "plans"}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
         )}
         <SpecsDisclaimer className="mt-12" />
         <PricingDisclaimer variant="short" className="mt-6 max-w-3xl" />

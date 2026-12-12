@@ -2,6 +2,7 @@
 // Used by: sitemap.ts, PageFooter (related pages, breadcrumbs), /llms.txt (src/app/llms.txt/route.ts)
 
 import { OVERSTOCK_HOMES } from "./overstock-homes";
+import { HOME_SIZES, isSingleWideSize, sizeLabel } from "./home-sizes";
 
 export interface SitePage {
   url: string;
@@ -66,6 +67,29 @@ export const sitePages: SitePage[] = [
     changeFrequency: "weekly",
   },
   {
+    url: "/home-sizes",
+    title: "Mobile Home Sizes: Single & Double Wide Dimensions",
+    shortTitle: "Home Sizes",
+    description: "Every Champion single wide and double wide size we sell, with the number of floor plans and the square feet in each size.",
+    topics: ["floor-plans", "home-sizes", "single-wide", "double-wide"],
+    cluster: "products",
+    pillar: "/floor-plans",
+    priority: 0.8,
+    changeFrequency: "weekly",
+  },
+  // One page per common box size; the list and why are in src/lib/home-sizes.ts.
+  ...HOME_SIZES.map((s) => ({
+    url: `/home-sizes/${s.slug}`,
+    title: `${s.slug} ${isSingleWideSize(s) ? "Single Wide" : "Double Wide"} Mobile Homes for Sale`,
+    shortTitle: `${sizeLabel(s)} Homes`,
+    description: `Every Champion ${sizeLabel(s)} ${isSingleWideSize(s) ? "single wide" : "double wide"} we sell, with square feet, bedrooms and floor plans for each.`,
+    topics: ["floor-plans", "home-sizes", isSingleWideSize(s) ? "single-wide" : "double-wide"],
+    cluster: "products" as const,
+    pillar: "/home-sizes",
+    priority: 0.7,
+    changeFrequency: "weekly" as const,
+  })),
+  {
     url: "/homes-on-sale",
     title: "Homes On Sale",
     description: "Current sale and promotional homes at factory-direct pricing on select Champion manufactured and modular models.",
@@ -80,7 +104,7 @@ export const sitePages: SitePage[] = [
     ? [
         {
           url: "/homes-on-sale/clearance",
-          title: "Overstock & Clearance Homes",
+          title: "Clearance & Overstock Mobile Homes in Indiana",
           shortTitle: "Overstock",
           description:
             "Champion homes already on the line at the plant with their options included, delivered in Indiana, Ohio and Michigan.",
@@ -372,6 +396,30 @@ export const sitePages: SitePage[] = [
     pillar: "/locations",
     priority: 0.8,
     changeFrequency: "monthly",
+  },
+  {
+    url: "/locations/ohio",
+    title: "Manufactured Homes Delivered to Northwest Ohio",
+    shortTitle: "Ohio",
+    description: "Champion homes delivered to northwest Ohio counties within about 100 miles of Auburn, with who licenses Ohio installers and who inspects.",
+    topics: ["locations", "ohio", "toledo", "lucas-county", "installation"],
+    cluster: "locations",
+    pillar: "/locations",
+    priority: 0.8,
+    changeFrequency: "monthly",
+    updated: "2026-12-12",
+  },
+  {
+    url: "/locations/michigan",
+    title: "Manufactured Homes Delivered to Southern Michigan",
+    shortTitle: "Michigan",
+    description: "Champion homes delivered to southern Michigan counties within about 100 miles of Auburn, with who licenses the installer and who issues permits.",
+    topics: ["locations", "michigan", "kalamazoo", "installation"],
+    cluster: "locations",
+    pillar: "/locations",
+    priority: 0.8,
+    changeFrequency: "monthly",
+    updated: "2026-12-12",
   },
   {
     url: "/locations/toledo",
